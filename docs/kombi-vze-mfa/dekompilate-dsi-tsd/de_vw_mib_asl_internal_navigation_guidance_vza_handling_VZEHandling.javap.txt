@@ -1,0 +1,605 @@
+public class de.vw.mib.asl.internal.navigation.guidance.vza.handling.VZEHandling {
+  private de.vw.mib.asl.internal.navigation.guidance.vza.HsmTargetVZA target;
+
+  private de.vw.mib.asl.internal.navigation.guidance.transformer.VZAIconsCollector[] signs;
+
+  private de.vw.mib.dynamicresourcedata.DynamicResourceData mapVZE;
+
+  static java.lang.Class class$de$vw$mib$asl$internal$navigation$guidance$vza$HsmTargetVZA;
+
+  public de.vw.mib.asl.internal.navigation.guidance.vza.handling.VZEHandling(de.vw.mib.asl.internal.navigation.guidance.vza.HsmTargetVZA);
+    Code:
+       0: aload_0
+       1: invokespecial #86                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_3
+       6: anewarray     #5                  // class de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector
+       9: putfield      #102                // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+      12: aload_0
+      13: aconst_null
+      14: putfield      #103                // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.mapVZE:Lde/vw/mib/dynamicresourcedata/DynamicResourceData;
+      17: aload_0
+      18: aload_1
+      19: putfield      #104                // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+      22: iconst_0
+      23: istore_2
+      24: iload_2
+      25: aload_0
+      26: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+      29: arraylength
+      30: if_icmpge     52
+      33: aload_0
+      34: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+      37: iload_2
+      38: new           #101                // class de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector
+      41: dup
+      42: invokespecial #87                 // Method de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector."<init>":()V
+      45: aastore
+      46: iinc          2, 1
+      49: goto          24
+      52: aload_0
+      53: aload_0
+      54: invokespecial #88                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.createVZEDynamicResourceData:()Lde/vw/mib/dynamicresourcedata/DynamicResourceData;
+      57: putfield      #103                // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.mapVZE:Lde/vw/mib/dynamicresourcedata/DynamicResourceData;
+      60: return
+
+  public void updateTSDSign1(org.dsi.ifc.cardriverassistance.TSDSignFct);
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+       4: ldc           #6                  // String updateTSDSign1 -- Country Dependent VZEVZA
+       6: invokevirtual #55                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA.traceState:(Ljava/lang/String;)V
+       9: aload_0
+      10: aload_1
+      11: iconst_0
+      12: invokespecial #89                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.setSign:(Lorg/dsi/ifc/cardriverassistance/TSDSignFct;I)V
+      15: aload_0
+      16: invokespecial #90                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.updateModel:()V
+      19: return
+
+  public void updateTSDSign2(org.dsi.ifc.cardriverassistance.TSDSignFct);
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+       4: ldc           #7                  // String updateTSDSign2 -- Country Dependent VZEVZA
+       6: invokevirtual #55                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA.traceState:(Ljava/lang/String;)V
+       9: aload_0
+      10: aload_1
+      11: iconst_1
+      12: invokespecial #89                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.setSign:(Lorg/dsi/ifc/cardriverassistance/TSDSignFct;I)V
+      15: aload_0
+      16: invokespecial #90                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.updateModel:()V
+      19: return
+
+  public void updateTSDSign3(org.dsi.ifc.cardriverassistance.TSDSignFct);
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+       4: ldc           #8                  // String updateTSDSign3 -- Country Dependent VZEVZA
+       6: invokevirtual #55                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA.traceState:(Ljava/lang/String;)V
+       9: aload_0
+      10: aload_1
+      11: iconst_2
+      12: invokespecial #89                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.setSign:(Lorg/dsi/ifc/cardriverassistance/TSDSignFct;I)V
+      15: aload_0
+      16: invokespecial #90                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.updateModel:()V
+      19: return
+
+  private de.vw.mib.dynamicresourcedata.DynamicResourceData createVZEDynamicResourceData();
+    Code:
+       0: getstatic     #9                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.configManagerDiag:Lde/vw/mib/configuration/ConfigurationManagerDiag;
+       3: invokeinterface #105,  1          // InterfaceMethod de/vw/mib/configuration/ConfigurationManagerDiag.getVzeMappingDescription:()Lde/vw/mib/dynamicresourcedata/DynamicResourceDataDescription;
+       8: astore_1
+       9: aload_1
+      10: ldc           #10                 // String TrafficSignID_AddSign
+      12: invokeinterface #106,  2          // InterfaceMethod de/vw/mib/dynamicresourcedata/DynamicResourceDataDescription.input:(Ljava/lang/String;)Lde/vw/mib/dynamicresourcedata/DynamicResourceDataDescription;
+      17: ldc           #11                 // String TrafficSignID_MainSign
+      19: invokeinterface #106,  2          // InterfaceMethod de/vw/mib/dynamicresourcedata/DynamicResourceDataDescription.input:(Ljava/lang/String;)Lde/vw/mib/dynamicresourcedata/DynamicResourceDataDescription;
+      24: ldc           #12                 // String MainSign_DynamicValue
+      26: invokeinterface #106,  2          // InterfaceMethod de/vw/mib/dynamicresourcedata/DynamicResourceDataDescription.input:(Ljava/lang/String;)Lde/vw/mib/dynamicresourcedata/DynamicResourceDataDescription;
+      31: pop
+      32: aload_1
+      33: ldc           #13                 // String MainSign
+      35: iconst_m1
+      36: invokeinterface #107,  3          // InterfaceMethod de/vw/mib/dynamicresourcedata/DynamicResourceDataDescription.output:(Ljava/lang/String;I)Lde/vw/mib/dynamicresourcedata/DynamicResourceDataDescription;
+      41: ldc           #14                 // String MainSign_StackBG_DisplayMode
+      43: iconst_m1
+      44: invokeinterface #107,  3          // InterfaceMethod de/vw/mib/dynamicresourcedata/DynamicResourceDataDescription.output:(Ljava/lang/String;I)Lde/vw/mib/dynamicresourcedata/DynamicResourceDataDescription;
+      49: ldc           #15                 // String MainSign_StackBG_InteractiveMode
+      51: iconst_m1
+      52: invokeinterface #107,  3          // InterfaceMethod de/vw/mib/dynamicresourcedata/DynamicResourceDataDescription.output:(Ljava/lang/String;I)Lde/vw/mib/dynamicresourcedata/DynamicResourceDataDescription;
+      57: ldc           #16                 // String MainSign_Dynamic
+      59: iconst_m1
+      60: invokeinterface #107,  3          // InterfaceMethod de/vw/mib/dynamicresourcedata/DynamicResourceDataDescription.output:(Ljava/lang/String;I)Lde/vw/mib/dynamicresourcedata/DynamicResourceDataDescription;
+      65: ldc           #17                 // String AddSign
+      67: iconst_m1
+      68: invokeinterface #107,  3          // InterfaceMethod de/vw/mib/dynamicresourcedata/DynamicResourceDataDescription.output:(Ljava/lang/String;I)Lde/vw/mib/dynamicresourcedata/DynamicResourceDataDescription;
+      73: pop
+      74: aload_1
+      75: invokeinterface #108,  1          // InterfaceMethod de/vw/mib/dynamicresourcedata/DynamicResourceDataDescription.create:()Lde/vw/mib/dynamicresourcedata/DynamicResourceData;
+      80: astore_2
+      81: aload_2
+      82: areturn
+
+  private java.lang.String[] getImagePaths(int, int, int);
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+       4: ldc           #18                 // String getImagePaths
+       6: invokevirtual #55                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA.traceState:(Ljava/lang/String;)V
+       9: aload_0
+      10: getfield      #53                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.mapVZE:Lde/vw/mib/dynamicresourcedata/DynamicResourceData;
+      13: iconst_3
+      14: newarray       int
+      16: dup
+      17: iconst_0
+      18: iload_1
+      19: iastore
+      20: dup
+      21: iconst_1
+      22: iload_2
+      23: iastore
+      24: dup
+      25: iconst_2
+      26: iload_3
+      27: iastore
+      28: invokeinterface #109,  2          // InterfaceMethod de/vw/mib/dynamicresourcedata/DynamicResourceData.map:([I)[I
+      33: astore        4
+      35: aload         4
+      37: arraylength
+      38: anewarray     #19                 // class java/lang/String
+      41: astore        5
+      43: iconst_0
+      44: istore        6
+      46: iload         6
+      48: aload         4
+      50: arraylength
+      51: if_icmpge     79
+      54: aload         5
+      56: iload         6
+      58: aload_0
+      59: getfield      #53                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.mapVZE:Lde/vw/mib/dynamicresourcedata/DynamicResourceData;
+      62: aload         4
+      64: iload         6
+      66: iaload
+      67: invokeinterface #110,  2          // InterfaceMethod de/vw/mib/dynamicresourcedata/DynamicResourceData.mapImagePath:(I)Ljava/lang/String;
+      72: aastore
+      73: iinc          6, 1
+      76: goto          46
+      79: aload_0
+      80: aload         5
+      82: invokespecial #91                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.traceImagePaths:([Ljava/lang/String;)V
+      85: aload         5
+      87: areturn
+
+  private void updateModel();
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+       4: ldc           #20                 // String updateModel()
+       6: invokevirtual #55                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA.traceState:(Ljava/lang/String;)V
+       9: new           #111                // class java/util/ArrayList
+      12: dup
+      13: invokespecial #92                 // Method java/util/ArrayList."<init>":()V
+      16: astore_1
+      17: aload_0
+      18: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+      21: ifnull        64
+      24: iconst_0
+      25: istore_2
+      26: iload_2
+      27: aload_0
+      28: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+      31: arraylength
+      32: if_icmpge     64
+      35: aload_0
+      36: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+      39: iload_2
+      40: aaload
+      41: getfield      #56                 // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.isMainIconActive:Z
+      44: ifeq          58
+      47: aload_1
+      48: aload_0
+      49: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+      52: iload_2
+      53: aaload
+      54: invokevirtual #57                 // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      57: pop
+      58: iinc          2, 1
+      61: goto          26
+      64: aload_0
+      65: getfield      #54                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+      68: new           #113                // class java/lang/StringBuffer
+      71: dup
+      72: ldc           #23                 // String Begin size check:
+      74: invokespecial #93                 // Method java/lang/StringBuffer."<init>":(Ljava/lang/String;)V
+      77: aload_1
+      78: invokevirtual #58                 // Method java/util/ArrayList.size:()I
+      81: invokevirtual #59                 // Method java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;
+      84: invokevirtual #60                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+      87: invokevirtual #55                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA.traceState:(Ljava/lang/String;)V
+      90: aload_1
+      91: invokevirtual #58                 // Method java/util/ArrayList.size:()I
+      94: iconst_3
+      95: if_icmpge     130
+      98: iconst_3
+      99: aload_1
+     100: invokevirtual #58                 // Method java/util/ArrayList.size:()I
+     103: isub
+     104: istore_2
+     105: iconst_0
+     106: istore_3
+     107: iload_3
+     108: iload_2
+     109: if_icmpge     130
+     112: aload_1
+     113: new           #101                // class de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector
+     116: dup
+     117: invokespecial #87                 // Method de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector."<init>":()V
+     120: invokevirtual #57                 // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+     123: pop
+     124: iinc          3, 1
+     127: goto          107
+     130: aload_0
+     131: getfield      #54                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+     134: new           #113                // class java/lang/StringBuffer
+     137: dup
+     138: ldc           #24                 // String End size check:
+     140: invokespecial #93                 // Method java/lang/StringBuffer."<init>":(Ljava/lang/String;)V
+     143: aload_1
+     144: invokevirtual #58                 // Method java/util/ArrayList.size:()I
+     147: invokevirtual #59                 // Method java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;
+     150: invokevirtual #60                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+     153: invokevirtual #55                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA.traceState:(Ljava/lang/String;)V
+     156: ldc           #25                 // int 1110144
+     158: invokestatic  #26                 // Method generated/de/vw/mib/asl/internal/ListManager.getGenericASLList:(I)Lde/vw/mib/asl/internal/list/impl/GenericASLList;
+     161: aload_1
+     162: invokevirtual #61                 // Method java/util/ArrayList.toArray:()[Ljava/lang/Object;
+     165: invokevirtual #62                 // Method de/vw/mib/asl/internal/list/impl/GenericASLList.updateList:([Ljava/lang/Object;)V
+     168: aload_0
+     169: aload_1
+     170: invokevirtual #61                 // Method java/util/ArrayList.toArray:()[Ljava/lang/Object;
+     173: invokespecial #94                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.updateInternalAPI:([Ljava/lang/Object;)V
+     176: return
+
+  private void setSign(org.dsi.ifc.cardriverassistance.TSDSignFct, int);
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+       4: ldc           #27                 // String setSign()
+       6: invokevirtual #55                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA.traceState:(Ljava/lang/String;)V
+       9: aload_0
+      10: aload_1
+      11: invokevirtual #63                 // Method org/dsi/ifc/cardriverassistance/TSDSignFct.getAddSign:()I
+      14: aload_1
+      15: invokevirtual #64                 // Method org/dsi/ifc/cardriverassistance/TSDSignFct.getSign:()I
+      18: aload_1
+      19: invokevirtual #65                 // Method org/dsi/ifc/cardriverassistance/TSDSignFct.getSignDynamicValue:()I
+      22: invokespecial #95                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.getImagePaths:(III)[Ljava/lang/String;
+      25: astore_3
+      26: aload_0
+      27: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+      30: iload_2
+      31: aaload
+      32: ifnonnull     57
+      35: aload_0
+      36: getfield      #54                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+      39: ldc           #28                 // String No existing sign available -> create new one
+      41: invokevirtual #55                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA.traceState:(Ljava/lang/String;)V
+      44: aload_0
+      45: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+      48: iload_2
+      49: new           #101                // class de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector
+      52: dup
+      53: invokespecial #87                 // Method de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector."<init>":()V
+      56: aastore
+      57: aload_0
+      58: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+      61: iload_2
+      62: aaload
+      63: aload_3
+      64: iconst_0
+      65: aaload
+      66: putfield      #114                // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.mainIcons:Ljava/lang/String;
+      69: aload_0
+      70: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+      73: iload_2
+      74: aaload
+      75: aload_3
+      76: iconst_1
+      77: aaload
+      78: putfield      #115                // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.bgDisplayMode:Ljava/lang/String;
+      81: aload_0
+      82: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+      85: iload_2
+      86: aaload
+      87: aload_3
+      88: iconst_2
+      89: aaload
+      90: putfield      #116                // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.bgInteractiveMode:Ljava/lang/String;
+      93: aload_0
+      94: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+      97: iload_2
+      98: aaload
+      99: aload_3
+     100: iconst_3
+     101: aaload
+     102: putfield      #117                // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.speedIcons:Ljava/lang/String;
+     105: aload_0
+     106: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+     109: iload_2
+     110: aaload
+     111: aload_3
+     112: iconst_4
+     113: aaload
+     114: putfield      #118                // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.additionalIcons:Ljava/lang/String;
+     117: aload_0
+     118: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+     121: iload_2
+     122: aaload
+     123: aload_0
+     124: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+     127: iload_2
+     128: aaload
+     129: getfield      #66                 // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.mainIcons:Ljava/lang/String;
+     132: ldc           #29                 // String
+     134: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     137: ifeq          144
+     140: iconst_0
+     141: goto          145
+     144: iconst_1
+     145: putfield      #112                // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.isMainIconActive:Z
+     148: aload_0
+     149: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+     152: iload_2
+     153: aaload
+     154: aload_0
+     155: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+     158: iload_2
+     159: aaload
+     160: getfield      #68                 // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.additionalIcons:Ljava/lang/String;
+     163: ldc           #29                 // String
+     165: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     168: ifeq          175
+     171: iconst_0
+     172: goto          176
+     175: iconst_1
+     176: putfield      #119                // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.isAdditionalIconActive:Z
+     179: aload_0
+     180: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+     183: iload_2
+     184: aaload
+     185: aload_0
+     186: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+     189: iload_2
+     190: aaload
+     191: getfield      #67                 // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.speedIcons:Ljava/lang/String;
+     194: ldc           #29                 // String
+     196: invokevirtual #69                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     199: ifeq          206
+     202: iconst_0
+     203: goto          207
+     206: iconst_1
+     207: putfield      #120                // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.isSpeedIconActive:Z
+     210: aload_0
+     211: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+     214: iload_2
+     215: aaload
+     216: aload_0
+     217: aload_1
+     218: invokevirtual #65                 // Method org/dsi/ifc/cardriverassistance/TSDSignFct.getSignDynamicValue:()I
+     221: invokespecial #96                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.roundSpeedValue:(I)I
+     224: putfield      #121                // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.speedLimitKmh:I
+     227: aload_0
+     228: getfield      #54                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+     231: invokevirtual #72                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA.isTraceEnabled:()Z
+     234: ifeq          331
+     237: aload_0
+     238: getfield      #54                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+     241: invokevirtual #73                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA.trace:()Lde/vw/mib/log4mib/LogMessage;
+     244: astore        4
+     246: aload         4
+     248: getstatic     #30                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.class$de$vw$mib$asl$internal$navigation$guidance$vza$HsmTargetVZA:Ljava/lang/Class;
+     251: ifnonnull     266
+     254: ldc           #31                 // String de.vw.mib.asl.internal.navigation.guidance.vza.HsmTargetVZA
+     256: invokestatic  #32                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.class$:(Ljava/lang/String;)Ljava/lang/Class;
+     259: dup
+     260: putstatic     #97                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.class$de$vw$mib$asl$internal$navigation$guidance$vza$HsmTargetVZA:Ljava/lang/Class;
+     263: goto          269
+     266: getstatic     #30                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.class$de$vw$mib$asl$internal$navigation$guidance$vza$HsmTargetVZA:Ljava/lang/Class;
+     269: invokevirtual #74                 // Method java/lang/Class.getName:()Ljava/lang/String;
+     272: invokeinterface #122,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     277: pop
+     278: aload         4
+     280: ldc           #33                 // String VZE sign
+     282: invokeinterface #122,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     287: pop
+     288: aload         4
+     290: iload_2
+     291: invokeinterface #123,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(I)Lde/vw/mib/log4mib/LogMessage;
+     296: pop
+     297: aload         4
+     299: ldc           #34                 // String :
+     301: invokeinterface #122,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     306: pop
+     307: aload         4
+     309: aload_0
+     310: getfield      #52                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.signs:[Lde/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector;
+     313: iload_2
+     314: aaload
+     315: invokevirtual #75                 // Method de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.toString:()Ljava/lang/String;
+     318: invokeinterface #122,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     323: pop
+     324: aload         4
+     326: invokeinterface #124,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+     331: return
+
+  private int roundSpeedValue(int);
+    Code:
+       0: iload_1
+       1: bipush        100
+       3: if_icmpge     12
+       6: iconst_5
+       7: iload_1
+       8: iconst_5
+       9: idiv
+      10: imul
+      11: ireturn
+      12: iload_1
+      13: sipush        170
+      16: if_icmpge     27
+      19: bipush        10
+      21: iload_1
+      22: bipush        10
+      24: idiv
+      25: imul
+      26: ireturn
+      27: iload_1
+      28: sipush        200
+      31: if_icmpge     38
+      34: sipush        160
+      37: ireturn
+      38: iload_1
+      39: sipush        250
+      42: if_icmpge     49
+      45: sipush        200
+      48: ireturn
+      49: sipush        250
+      52: ireturn
+
+  private void traceImagePaths(java.lang.String[]);
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+       4: ldc           #35                 // String traceImagePaths
+       6: invokevirtual #55                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA.traceState:(Ljava/lang/String;)V
+       9: iconst_0
+      10: istore_2
+      11: iload_2
+      12: aload_1
+      13: arraylength
+      14: if_icmpge     51
+      17: aload_0
+      18: getfield      #54                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+      21: new           #113                // class java/lang/StringBuffer
+      24: dup
+      25: invokespecial #98                 // Method java/lang/StringBuffer."<init>":()V
+      28: aload_1
+      29: iload_2
+      30: aaload
+      31: invokevirtual #76                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      34: ldc           #36                 // String
+      36: invokevirtual #76                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      39: invokevirtual #60                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+      42: invokevirtual #55                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA.traceState:(Ljava/lang/String;)V
+      45: iinc          2, 1
+      48: goto          11
+      51: return
+
+  private void updateInternalAPI(java.lang.Object[]);
+    Code:
+       0: iconst_3
+       1: anewarray     #37                 // class de/vw/mib/asl/api/navigation/guidance/ASLGuidanceVZAVZEIcons
+       4: dup
+       5: iconst_0
+       6: new           #125                // class de/vw/mib/asl/api/navigation/guidance/ASLGuidanceVZAVZEIcons
+       9: dup
+      10: invokespecial #99                 // Method de/vw/mib/asl/api/navigation/guidance/ASLGuidanceVZAVZEIcons."<init>":()V
+      13: aastore
+      14: dup
+      15: iconst_1
+      16: new           #125                // class de/vw/mib/asl/api/navigation/guidance/ASLGuidanceVZAVZEIcons
+      19: dup
+      20: invokespecial #99                 // Method de/vw/mib/asl/api/navigation/guidance/ASLGuidanceVZAVZEIcons."<init>":()V
+      23: aastore
+      24: dup
+      25: iconst_2
+      26: new           #125                // class de/vw/mib/asl/api/navigation/guidance/ASLGuidanceVZAVZEIcons
+      29: dup
+      30: invokespecial #99                 // Method de/vw/mib/asl/api/navigation/guidance/ASLGuidanceVZAVZEIcons."<init>":()V
+      33: aastore
+      34: astore_2
+      35: iconst_0
+      36: istore_3
+      37: iload_3
+      38: iconst_3
+      39: if_icmpge     138
+      42: aload_2
+      43: iload_3
+      44: aaload
+      45: aload_1
+      46: iload_3
+      47: aaload
+      48: checkcast     #5                  // class de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector
+      51: getfield      #68                 // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.additionalIcons:Ljava/lang/String;
+      54: invokevirtual #77                 // Method de/vw/mib/asl/api/navigation/guidance/ASLGuidanceVZAVZEIcons.setAdditionalIcon:(Ljava/lang/String;)V
+      57: aload_2
+      58: iload_3
+      59: aaload
+      60: aload_1
+      61: iload_3
+      62: aaload
+      63: checkcast     #5                  // class de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector
+      66: getfield      #70                 // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.isAdditionalIconActive:Z
+      69: invokevirtual #78                 // Method de/vw/mib/asl/api/navigation/guidance/ASLGuidanceVZAVZEIcons.setAdditionalIconActive:(Z)V
+      72: aload_2
+      73: iload_3
+      74: aaload
+      75: aload_1
+      76: iload_3
+      77: aaload
+      78: checkcast     #5                  // class de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector
+      81: getfield      #66                 // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.mainIcons:Ljava/lang/String;
+      84: invokevirtual #79                 // Method de/vw/mib/asl/api/navigation/guidance/ASLGuidanceVZAVZEIcons.setMainIcon:(Ljava/lang/String;)V
+      87: aload_2
+      88: iload_3
+      89: aaload
+      90: aload_1
+      91: iload_3
+      92: aaload
+      93: checkcast     #5                  // class de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector
+      96: getfield      #56                 // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.isMainIconActive:Z
+      99: invokevirtual #80                 // Method de/vw/mib/asl/api/navigation/guidance/ASLGuidanceVZAVZEIcons.setMainIconActive:(Z)V
+     102: aload_2
+     103: iload_3
+     104: aaload
+     105: aload_1
+     106: iload_3
+     107: aaload
+     108: checkcast     #5                  // class de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector
+     111: getfield      #67                 // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.speedIcons:Ljava/lang/String;
+     114: invokevirtual #81                 // Method de/vw/mib/asl/api/navigation/guidance/ASLGuidanceVZAVZEIcons.setSpeedIcon:(Ljava/lang/String;)V
+     117: aload_2
+     118: iload_3
+     119: aaload
+     120: aload_1
+     121: iload_3
+     122: aaload
+     123: checkcast     #5                  // class de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector
+     126: getfield      #71                 // Field de/vw/mib/asl/internal/navigation/guidance/transformer/VZAIconsCollector.isSpeedIconActive:Z
+     129: invokevirtual #82                 // Method de/vw/mib/asl/api/navigation/guidance/ASLGuidanceVZAVZEIcons.setSpeedIconActive:(Z)V
+     132: iinc          3, 1
+     135: goto          37
+     138: aload_0
+     139: getfield      #54                 // Field de/vw/mib/asl/internal/navigation/guidance/vza/handling/VZEHandling.target:Lde/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA;
+     142: invokevirtual #83                 // Method de/vw/mib/asl/internal/navigation/guidance/vza/HsmTargetVZA.getGuidanceAPINotifier:()Lde/vw/mib/asl/internal/navigation/guidance/GuidanceInternalAPINotifier;
+     145: aload_2
+     146: invokevirtual #84                 // Method de/vw/mib/asl/internal/navigation/guidance/GuidanceInternalAPINotifier.sendEvVZAVZEUpdate:([Lde/vw/mib/asl/api/navigation/guidance/ASLGuidanceVZAVZEIcons;)V
+     149: return
+
+  static java.lang.Class class$(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #2                  // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+       4: areturn
+       5: astore_1
+       6: new           #100                // class java/lang/NoClassDefFoundError
+       9: dup
+      10: invokespecial #85                 // Method java/lang/NoClassDefFoundError."<init>":()V
+      13: aload_1
+      14: invokevirtual #51                 // Method java/lang/NoClassDefFoundError.initCause:(Ljava/lang/Throwable;)Ljava/lang/Throwable;
+      17: athrow
+    Exception table:
+       from    to  target type
+           0     4     5   Class java/lang/ClassNotFoundException
+}
