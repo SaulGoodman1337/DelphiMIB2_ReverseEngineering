@@ -172,6 +172,7 @@ Nicht enthalten: Logs, Geraetedumps (fs0*, mmc0t177 u. a.).
 - [docs/kombi-vze-mfa/aa-cluster-navigation-hmi.md](docs/kombi-vze-mfa/aa-cluster-navigation-hmi.md)
 - [docs/kombi-vze-mfa/aa-cluster-navigation-trace-design.md](docs/kombi-vze-mfa/aa-cluster-navigation-trace-design.md)
 - [docs/kombi-vze-mfa/aa-cluster-navigation.md](docs/kombi-vze-mfa/aa-cluster-navigation.md)
+- [docs/kombi-vze-mfa/dekompilate-dsi-tsd/README.md](docs/kombi-vze-mfa/dekompilate-dsi-tsd/README.md) (DSI-TSD und VZEHandling: javap-Dekompilate, Schildcode-Vokabular)
 - [docs/kombi-vze-mfa/gateway-nachladbares-routing.md](docs/kombi-vze-mfa/gateway-nachladbares-routing.md)
 - [docs/kombi-vze-mfa/mfa-tempolimit-schild-befund.md](docs/kombi-vze-mfa/mfa-tempolimit-schild-befund.md)
 - [docs/kombi-vze-mfa/mfa-vze-schild-wege-stufenplan.md](docs/kombi-vze-mfa/mfa-vze-schild-wege-stufenplan.md)
