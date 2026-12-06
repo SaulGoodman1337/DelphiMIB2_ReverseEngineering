@@ -1,0 +1,11 @@
+#!/bin/sh
+# CS317: CPU-Governor dauerhaft auf performance (1512 MHz). Braucht die opp950-DTB.
+# Liegt als /etc/init.d/S99cpufreq (Upper-Layer /data/etc, uebersteht Neustarts).
+p=/sys/devices/system/cpu/cpufreq/policy0
+case "$1" in
+  start|"")
+    [ -w $p/scaling_governor ] && echo performance > $p/scaling_governor
+    echo "governor=$(cat $p/scaling_governor 2>/dev/null) cur=$(cat $p/scaling_cur_freq 2>/dev/null)" | logger -t S99cpufreq
+    ;;
+esac
+exit 0

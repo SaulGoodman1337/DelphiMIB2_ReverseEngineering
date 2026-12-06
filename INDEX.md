@@ -1,11 +1,22 @@
 # Index: DelphiMIB2 Reverse Engineering
 
-Stand 06.12.2026. Sortiert nach Themen. Firmware MST2_EU_VW_P0879D, HMI H29.319.115, QNX 6.5 ARMv7.
+Stand 06.12.2026. Firmware MST2_EU_VW_P0879D, HMI H29.319.115, QNX 6.5 ARMv7.
+Herkunft: Mib2DelphiAppconnect60fpsmod (main und PR-Branches), MIB2toDevUnit, mib2patch.
+Nicht enthalten: Logs, Geraetedumps, Firmware-Images.
 
-Herkunft: Mib2DelphiAppconnect60fpsmod (Altrepo), MIB2toDevUnit, mib2patch, DelphiMIB2_AppConnectPlus.
-Nicht enthalten: Logs, Geraetedumps, Firmware-Images (in mib2patch nur LFS-Verweise, kein Inhalt).
-
-## android-auto: Android Auto: Protokoll, OEM-Binary, RC-Patchlinie, Videopfad, AA6-Roadmap
+## android-auto: Android Auto: Protokoll, OEM-Binary, RC-Patchlinie, Videopfad, Machbarkeiten
+- [docs/android-auto/BACKLOG.md](docs/android-auto/BACKLOG.md)
+- [docs/android-auto/DCAN_LIVE_READ_2026-12-01.md](docs/android-auto/DCAN_LIVE_READ_2026-12-01.md)
+- [docs/android-auto/FEATURE-BACKLOG.md](docs/android-auto/FEATURE-BACKLOG.md)
+- [docs/android-auto/OVERVIEW.md](docs/android-auto/OVERVIEW.md)
+- [docs/android-auto/README.md](docs/android-auto/README.md)
+- [docs/android-auto/VIP_CAN_FILTER_20191212.md](docs/android-auto/VIP_CAN_FILTER_20191212.md)
+- [docs/android-auto/VIP_CAN_FILTER_20191212_PHASE2.md](docs/android-auto/VIP_CAN_FILTER_20191212_PHASE2.md)
+- [docs/android-auto/VIP_CAN_FILTER_20191212_PHASE3.md](docs/android-auto/VIP_CAN_FILTER_20191212_PHASE3.md)
+- [docs/android-auto/VIP_CAN_FILTER_20191212_PHASE4.md](docs/android-auto/VIP_CAN_FILTER_20191212_PHASE4.md)
+- [docs/android-auto/VIP_CAN_FILTER_20191212_PHASE5.md](docs/android-auto/VIP_CAN_FILTER_20191212_PHASE5.md)
+- [docs/android-auto/VIP_QNX_DCAN_FEASIBILITY.md](docs/android-auto/VIP_QNX_DCAN_FEASIBILITY.md)
+- [docs/android-auto/aa-kompaktanzeige-wetterkachel.md](docs/android-auto/aa-kompaktanzeige-wetterkachel.md)
 - [docs/android-auto/aa-link-app-radio.md](docs/android-auto/aa-link-app-radio.md)
 - [docs/android-auto/aa-link-bidirectional.md](docs/android-auto/aa-link-bidirectional.md)
 - [docs/android-auto/aa-media-display-path.md](docs/android-auto/aa-media-display-path.md)
@@ -13,11 +24,16 @@ Nicht enthalten: Logs, Geraetedumps, Firmware-Images (in mib2patch nur LFS-Verwe
 - [docs/android-auto/aa-media-metadata.md](docs/android-auto/aa-media-metadata.md)
 - [docs/android-auto/aa-private-apps-dhu.md](docs/android-auto/aa-private-apps-dhu.md)
 - [docs/android-auto/aa-protocol-upgrade.md](docs/android-auto/aa-protocol-upgrade.md)
+- [docs/android-auto/aa-proxy-export-befund.md](docs/android-auto/aa-proxy-export-befund.md)
+- [docs/android-auto/aa-tastatur-skalierung.md](docs/android-auto/aa-tastatur-skalierung.md)
 - [docs/android-auto/aa6-protokoll-funktionen.md](docs/android-auto/aa6-protokoll-funktionen.md)
 - [docs/android-auto/aa6-roadmap-vollausbau.md](docs/android-auto/aa6-roadmap-vollausbau.md)
 - [docs/android-auto/aawireless-7.1.2-fps-research.md](docs/android-auto/aawireless-7.1.2-fps-research.md)
 - [docs/android-auto/aawireless-companion-8.9.2844-analysis.md](docs/android-auto/aawireless-companion-8.9.2844-analysis.md)
+- [docs/android-auto/android-automotive-machbarkeit.md](docs/android-auto/android-automotive-machbarkeit.md)
 - [docs/android-auto/androidauto-oem-binary-atlas.md](docs/android-auto/androidauto-oem-binary-atlas.md)
+- [docs/android-auto/navi-ansagen-spotify-mischen.md](docs/android-auto/navi-ansagen-spotify-mischen.md)
+- [docs/android-auto/proximity-sensor-aa.md](docs/android-auto/proximity-sensor-aa.md)
 - [docs/android-auto/rc1-first-device-test-display-refresh.md](docs/android-auto/rc1-first-device-test-display-refresh.md)
 - [docs/android-auto/rc1-validation-graphics.md](docs/android-auto/rc1-validation-graphics.md)
 - [docs/android-auto/rc2-one-credit-hmi-research.md](docs/android-auto/rc2-one-credit-hmi-research.md)
@@ -30,6 +46,8 @@ Nicht enthalten: Logs, Geraetedumps, Firmware-Images (in mib2patch nur LFS-Verwe
 - [docs/android-auto/rc5-bench-identity.md](docs/android-auto/rc5-bench-identity.md)
 - [docs/android-auto/rc6-autostart-research.md](docs/android-auto/rc6-autostart-research.md)
 - [docs/android-auto/rc6-video-focus-capability-audit.md](docs/android-auto/rc6-video-focus-capability-audit.md)
+- [docs/android-auto/test-20261203-2233-jitter-rc48.md](docs/android-auto/test-20261203-2233-jitter-rc48.md)
+- [docs/android-auto/test-20261203-rc46-fluessigkeit.md](docs/android-auto/test-20261203-rc46-fluessigkeit.md)
 - [docs/android-auto/v0.2-latency-audit.md](docs/android-auto/v0.2-latency-audit.md)
 - [docs/android-auto/v0.2.1-mcp-decoder.md](docs/android-auto/v0.2.1-mcp-decoder.md)
 - [docs/android-auto/v0.2.2-flow-control-quality.md](docs/android-auto/v0.2.2-flow-control-quality.md)
@@ -40,20 +58,48 @@ Nicht enthalten: Logs, Geraetedumps, Firmware-Images (in mib2patch nur LFS-Verwe
 - [docs/android-auto/v0.2.7-qnx-target-gate.md](docs/android-auto/v0.2.7-qnx-target-gate.md)
 - [docs/android-auto/v0.2.8-screen-external-buffers.md](docs/android-auto/v0.2.8-screen-external-buffers.md)
 - [docs/android-auto/v0.2.9-screen-server-sdk.md](docs/android-auto/v0.2.9-screen-server-sdk.md)
+- [docs/android-auto/vip-sop41-debug-state.md](docs/android-auto/vip-sop41-debug-state.md)
+- [docs/android-auto/wireless-aa-machbarkeit.md](docs/android-auto/wireless-aa-machbarkeit.md)
+- [docs/android-auto/changelog/sd-overlay-CHANGELOG.txt](docs/android-auto/changelog/sd-overlay-CHANGELOG.txt)
+- [docs/android-auto/findings/GEM-Menue-Befund.md](docs/android-auto/findings/GEM-Menue-Befund.md)
+- [docs/android-auto/findings/SSH-WLAN-Befund.md](docs/android-auto/findings/SSH-WLAN-Befund.md)
+- [docs/android-auto/img/aakompakt-rahmen.png](docs/android-auto/img/aakompakt-rahmen.png)
+- [docs/android-auto/img/aakompakt-vorschau.png](docs/android-auto/img/aakompakt-vorschau.png)
+- [docs/android-auto/logs/chipid-2026-12-01.log](docs/android-auto/logs/chipid-2026-12-01.log)
+- [docs/android-auto/logs/dcan-2026-12-01.log](docs/android-auto/logs/dcan-2026-12-01.log)
 
 ## fahrten-auswertung: Auswertungen von Testfahrten und Tests
+- [docs/fahrten-auswertung/BACKLOG.md](docs/fahrten-auswertung/BACKLOG.md)
+- [docs/fahrten-auswertung/bt-audio-wideband.md](docs/fahrten-auswertung/bt-audio-wideband.md)
 - [docs/fahrten-auswertung/fahrt-20261202-auswertung.md](docs/fahrten-auswertung/fahrt-20261202-auswertung.md)
+- [docs/fahrten-auswertung/fahrt-20261205-auswertung.md](docs/fahrten-auswertung/fahrt-20261205-auswertung.md)
+- [docs/fahrten-auswertung/plan-naechste-versionen-20261205.md](docs/fahrten-auswertung/plan-naechste-versionen-20261205.md)
 - [docs/fahrten-auswertung/test-20261202-1526-auswertung.md](docs/fahrten-auswertung/test-20261202-1526-auswertung.md)
 - [docs/fahrten-auswertung/test-20261202-1925-gps-karte.md](docs/fahrten-auswertung/test-20261202-1925-gps-karte.md)
 
-## firmware-system: Firmware, AP-Schutz, QNX, SD-Karte, Boot; Unterordner mib2todevunit und mib2patch
+## firmware-system: Firmware, AP-Schutz, VIP, QNX, SD-Karte, Boot, Debug-Unit
+- [docs/firmware-system/BACKLOG.md](docs/firmware-system/BACKLOG.md)
+- [docs/firmware-system/ROADMAP.md](docs/firmware-system/ROADMAP.md)
 - [docs/firmware-system/ap-protection-ausloeser.md](docs/firmware-system/ap-protection-ausloeser.md)
 - [docs/firmware-system/full-backup.md](docs/firmware-system/full-backup.md)
+- [docs/firmware-system/ioc-routing-pruefung.md](docs/firmware-system/ioc-routing-pruefung.md)
 - [docs/firmware-system/native-coverage.md](docs/firmware-system/native-coverage.md)
 - [docs/firmware-system/p0-ap-protection-audit.md](docs/firmware-system/p0-ap-protection-audit.md)
 - [docs/firmware-system/qnx-sdk.md](docs/firmware-system/qnx-sdk.md)
 - [docs/firmware-system/sd-karte-struktur.md](docs/firmware-system/sd-karte-struktur.md)
 - [docs/firmware-system/sd-overlay-boot.md](docs/firmware-system/sd-overlay-boot.md)
+- [docs/firmware-system/vip-bap-fsg-einsprung.md](docs/firmware-system/vip-bap-fsg-einsprung.md)
+- [docs/firmware-system/vip-firmware-weg-vorbereitung.md](docs/firmware-system/vip-firmware-weg-vorbereitung.md)
+- [docs/firmware-system/vip-kombi-gateway-direkt.md](docs/firmware-system/vip-kombi-gateway-direkt.md)
+- [docs/firmware-system/vip-raw-can-variante-b.md](docs/firmware-system/vip-raw-can-variante-b.md)
+- [docs/firmware-system/debug-unit/README.md](docs/firmware-system/debug-unit/README.md)
+- [docs/firmware-system/debug-unit/ap-protection-pruefpunkt.md](docs/firmware-system/debug-unit/ap-protection-pruefpunkt.md)
+- [docs/firmware-system/debug-unit/boot-und-recovery.md](docs/firmware-system/debug-unit/boot-und-recovery.md)
+- [docs/firmware-system/debug-unit/can-filter.md](docs/firmware-system/debug-unit/can-filter.md)
+- [docs/firmware-system/debug-unit/dcan-ap-zugriff.md](docs/firmware-system/debug-unit/dcan-ap-zugriff.md)
+- [docs/firmware-system/debug-unit/freischaltung.md](docs/firmware-system/debug-unit/freischaltung.md)
+- [docs/firmware-system/debug-unit/risiko-und-naechste-schritte.md](docs/firmware-system/debug-unit/risiko-und-naechste-schritte.md)
+- [docs/firmware-system/debug-unit/updater-pfad.md](docs/firmware-system/debug-unit/updater-pfad.md)
 - [docs/firmware-system/mib2patch/README.md](docs/firmware-system/mib2patch/README.md)
 - [docs/firmware-system/mib2patch/TODO.md](docs/firmware-system/mib2patch/TODO.md)
 - [docs/firmware-system/mib2patch/docs/CODEX-HANDOFF.md](docs/firmware-system/mib2patch/docs/CODEX-HANDOFF.md)
@@ -72,33 +118,94 @@ Nicht enthalten: Logs, Geraetedumps, Firmware-Images (in mib2patch nur LFS-Verwe
 - [docs/firmware-system/mib2todevunit/originals/SHA256SUMS.txt](docs/firmware-system/mib2todevunit/originals/SHA256SUMS.txt)
 - [docs/firmware-system/mib2todevunit/originals/delphi.sh](docs/firmware-system/mib2todevunit/originals/delphi.sh)
 - [docs/firmware-system/mib2todevunit/originals/metainfo2(8).txt](docs/firmware-system/mib2todevunit/originals/metainfo2(8).txt)
+- [docs/firmware-system/vip/README.md](docs/firmware-system/vip/README.md)
+- [docs/firmware-system/vip/befehle.md](docs/firmware-system/vip/befehle.md)
+- [docs/firmware-system/vip/hisip.md](docs/firmware-system/vip/hisip.md)
+- [docs/firmware-system/vip/data/events.txt](docs/firmware-system/vip/data/events.txt)
+- [docs/firmware-system/vip/data/hisip_tx.csv](docs/firmware-system/vip/data/hisip_tx.csv)
+- [docs/firmware-system/vip/data/sections.txt](docs/firmware-system/vip/data/sections.txt)
+- [docs/firmware-system/vip/data/shell_commands.tsv](docs/firmware-system/vip/data/shell_commands.tsv)
+- [docs/firmware-system/vip/data/tables.txt](docs/firmware-system/vip/data/tables.txt)
 
-## kombi-vze-mfa: Kombi, MFA, Navigation im Kombi, Verkehrszeichen
+## hardware: Hardware: CD-Laufwerk, Luefter/HKP, ALPS-Modul, RFCOMM, USB-WLAN, CS317-Dongle, PAN/5 GHz
+- [docs/hardware/BACKLOG.md](docs/hardware/BACKLOG.md)
+- [docs/hardware/README.md](docs/hardware/README.md)
+- [docs/hardware/bt-modul-flash-plan.md](docs/hardware/bt-modul-flash-plan.md)
+- [docs/hardware/bt-pan-5ghz-direktverbindung.md](docs/hardware/bt-pan-5ghz-direktverbindung.md)
+- [docs/hardware/bt-rfcomm-freischaltung.md](docs/hardware/bt-rfcomm-freischaltung.md)
+- [docs/hardware/bt-wlan-modulfirmware-mods.md](docs/hardware/bt-wlan-modulfirmware-mods.md)
+- [docs/hardware/cd-laufwerk-festplatte.md](docs/hardware/cd-laufwerk-festplatte.md)
+- [docs/hardware/luefter-thermik.md](docs/hardware/luefter-thermik.md)
+- [docs/hardware/test-20261204-2209-nettest-wlanhold.md](docs/hardware/test-20261204-2209-nettest-wlanhold.md)
+- [docs/hardware/usb-wlan-mt7921au-machbarkeit.md](docs/hardware/usb-wlan-mt7921au-machbarkeit.md)
+- [docs/hardware/aa-proxy-cs317/EINSPIELEN-opp950.md](docs/hardware/aa-proxy-cs317/EINSPIELEN-opp950.md)
+- [docs/hardware/aa-proxy-cs317/README.md](docs/hardware/aa-proxy-cs317/README.md)
+- [docs/hardware/aa-proxy-cs317/S99cpufreq](docs/hardware/aa-proxy-cs317/S99cpufreq)
+- [docs/hardware/aa-proxy-cs317/UNDERVOLTING.md](docs/hardware/aa-proxy-cs317/UNDERVOLTING.md)
+- [docs/hardware/aa-proxy-cs317/cs317-info-20261203.txt](docs/hardware/aa-proxy-cs317/cs317-info-20261203.txt)
+- [docs/hardware/aa-proxy-cs317/cs317-live-fdt-20261203.dtb](docs/hardware/aa-proxy-cs317/cs317-live-fdt-20261203.dtb)
+- [docs/hardware/aa-proxy-cs317/cs317-live-fdt-20261203.dts](docs/hardware/aa-proxy-cs317/cs317-live-fdt-20261203.dts)
+- [docs/hardware/aa-proxy-cs317/cs317-live-fdt-opp950-REFERENZ.dtb](docs/hardware/aa-proxy-cs317/cs317-live-fdt-opp950-REFERENZ.dtb)
+- [docs/hardware/aa-proxy-cs317/cs317-takt-20261204.txt](docs/hardware/aa-proxy-cs317/cs317-takt-20261204.txt)
+- [docs/hardware/aa-proxy-cs317/jitter-20261204-vorher.md](docs/hardware/aa-proxy-cs317/jitter-20261204-vorher.md)
+- [docs/hardware/aa-proxy-cs317/opp950.diff](docs/hardware/aa-proxy-cs317/opp950.diff)
+- [docs/hardware/aa-proxy-cs317/patch-opp950.sh](docs/hardware/aa-proxy-cs317/patch-opp950.sh)
+- [docs/hardware/aa-proxy-cs317/rv1109-cs317-opp950-uv100.dtb](docs/hardware/aa-proxy-cs317/rv1109-cs317-opp950-uv100.dtb)
+- [docs/hardware/aa-proxy-cs317/rv1109-cs317-opp950-uv25.dtb](docs/hardware/aa-proxy-cs317/rv1109-cs317-opp950-uv25.dtb)
+- [docs/hardware/aa-proxy-cs317/rv1109-cs317-opp950-uv50.dtb](docs/hardware/aa-proxy-cs317/rv1109-cs317-opp950-uv50.dtb)
+- [docs/hardware/aa-proxy-cs317/rv1109-cs317-opp950-uv75.dtb](docs/hardware/aa-proxy-cs317/rv1109-cs317-opp950-uv75.dtb)
+- [docs/hardware/aa-proxy-cs317/rv1109-cs317-opp950.dtb](docs/hardware/aa-proxy-cs317/rv1109-cs317-opp950.dtb)
+- [docs/hardware/aa-proxy-cs317/rv1109-cs317.dtb.orig](docs/hardware/aa-proxy-cs317/rv1109-cs317.dtb.orig)
+- [docs/hardware/aa-proxy-cs317/upstream-pr-entwurf.md](docs/hardware/aa-proxy-cs317/upstream-pr-entwurf.md)
+- [docs/hardware/aa-proxy-cs317/upstream-pr-text-final.md](docs/hardware/aa-proxy-cs317/upstream-pr-text-final.md)
+- [docs/hardware/aa-proxy-cs317/uv-stabtest.sh](docs/hardware/aa-proxy-cs317/uv-stabtest.sh)
+- [docs/hardware/cd-laufwerk/devb-cd-strings.txt](docs/hardware/cd-laufwerk/devb-cd-strings.txt)
+- [docs/hardware/cd-laufwerk/mediahandler-cd-strings.txt](docs/hardware/cd-laufwerk/mediahandler-cd-strings.txt)
+
+## kombi-vze-mfa: Kombi, MFA, Navigation im Kombi, VZE-Schild, Gateway
+- [docs/kombi-vze-mfa/BACKLOG.md](docs/kombi-vze-mfa/BACKLOG.md)
 - [docs/kombi-vze-mfa/aa-cluster-navigation-hmi.md](docs/kombi-vze-mfa/aa-cluster-navigation-hmi.md)
 - [docs/kombi-vze-mfa/aa-cluster-navigation-trace-design.md](docs/kombi-vze-mfa/aa-cluster-navigation-trace-design.md)
 - [docs/kombi-vze-mfa/aa-cluster-navigation.md](docs/kombi-vze-mfa/aa-cluster-navigation.md)
+- [docs/kombi-vze-mfa/gateway-nachladbares-routing.md](docs/kombi-vze-mfa/gateway-nachladbares-routing.md)
+- [docs/kombi-vze-mfa/mfa-tempolimit-schild-befund.md](docs/kombi-vze-mfa/mfa-tempolimit-schild-befund.md)
+- [docs/kombi-vze-mfa/mfa-vze-schild-wege-stufenplan.md](docs/kombi-vze-mfa/mfa-vze-schild-wege-stufenplan.md)
+- [docs/kombi-vze-mfa/vze-weact-kombi-can.md](docs/kombi-vze-mfa/vze-weact-kombi-can.md)
+- [docs/kombi-vze-mfa/wican-pro-vze-firmware.md](docs/kombi-vze-mfa/wican-pro-vze-firmware.md)
+- [docs/kombi-vze-mfa/wican-pro-vze-ohne-firmware-mod.md](docs/kombi-vze-mfa/wican-pro-vze-ohne-firmware-mod.md)
+- [docs/kombi-vze-mfa/anleitungen/vcds-kombi-vze-freischalten.md](docs/kombi-vze-mfa/anleitungen/vcds-kombi-vze-freischalten.md)
+- [docs/kombi-vze-mfa/anleitungen/vze-kamera-emulator-esp32-bauteile.md](docs/kombi-vze-mfa/anleitungen/vze-kamera-emulator-esp32-bauteile.md)
+- [docs/kombi-vze-mfa/wican-pro-vze/0001-vze-kamera-pipeline.patch](docs/kombi-vze-mfa/wican-pro-vze/0001-vze-kamera-pipeline.patch)
 
-## projektstand: Backlog, Roadmap, Faehigkeiten, Archiv
+## projektstand: Backlog, Roadmap, Faehigkeiten, Archiv, Nachzug
 - [docs/projektstand/BACKLOG.md](docs/projektstand/BACKLOG.md)
 - [docs/projektstand/CAPABILITIES.md](docs/projektstand/CAPABILITIES.md)
+- [docs/projektstand/DCAN_LIVE_READ_2026-12-01.md](docs/projektstand/DCAN_LIVE_READ_2026-12-01.md)
 - [docs/projektstand/FEATURE-BACKLOG.md](docs/projektstand/FEATURE-BACKLOG.md)
+- [docs/projektstand/OVERVIEW.md](docs/projektstand/OVERVIEW.md)
 - [docs/projektstand/ROADMAP.md](docs/projektstand/ROADMAP.md)
 - [docs/projektstand/archiv/README-original.md](docs/projektstand/archiv/README-original.md)
 - [docs/projektstand/archiv/README.md](docs/projektstand/archiv/README.md)
+- [docs/projektstand/changelog/sd-overlay-CHANGELOG.txt](docs/projektstand/changelog/sd-overlay-CHANGELOG.txt)
+- [docs/projektstand/findings/GEM-Menue-Befund.md](docs/projektstand/findings/GEM-Menue-Befund.md)
+- [docs/projektstand/findings/SSH-WLAN-Befund.md](docs/projektstand/findings/SSH-WLAN-Befund.md)
+- [docs/projektstand/logs/chipid-2026-12-01.log](docs/projektstand/logs/chipid-2026-12-01.log)
+- [docs/projektstand/logs/dcan-2026-12-01.log](docs/projektstand/logs/dcan-2026-12-01.log)
 
-## radio-hmi: Radio, HMI, GEM-Menue, Tasten, Touch, CarPlay, Medien
+## radio-hmi: Radio, HMI, GEM-Menue, Tasten, Touch, Helligkeit, CarPlay
 - [docs/radio-hmi/button-remapping.md](docs/radio-hmi/button-remapping.md)
 - [docs/radio-hmi/carplay-optimierung.md](docs/radio-hmi/carplay-optimierung.md)
+- [docs/radio-hmi/display-helligkeit.md](docs/radio-hmi/display-helligkeit.md)
 - [docs/radio-hmi/gem-menu.md](docs/radio-hmi/gem-menu.md)
 - [docs/radio-hmi/hmi-autostart.md](docs/radio-hmi/hmi-autostart.md)
 - [docs/radio-hmi/touch-latenz-hmi.md](docs/radio-hmi/touch-latenz-hmi.md)
 
-## sonstiges: Uebersicht und Archiv der Analysen, Konfig-DB des ALPS-Moduls
+## sonstiges: Uebersicht und Archiv der Analysen, ALPS-Konfig-DB
 - [docs/sonstiges/ARCHIVE.md](docs/sonstiges/ARCHIVE.md)
 - [docs/sonstiges/README.md](docs/sonstiges/README.md)
 - [docs/sonstiges/alps-d409-konfig-db.txt](docs/sonstiges/alps-d409-konfig-db.txt)
 
-## telefon: Telefon, Bluetooth, HFP, Telefonstatus (DSI)
+## telefon: Telefon, Bluetooth, HFP, Telefonstatus
 - [docs/telefon/aa-phone-status-dsi-abi.md](docs/telefon/aa-phone-status-dsi-abi.md)
 - [docs/telefon/aa-phone-status-dsi-layout.md](docs/telefon/aa-phone-status-dsi-layout.md)
 - [docs/telefon/aa-phone-status-elf-symbols.md](docs/telefon/aa-phone-status-elf-symbols.md)
@@ -111,6 +218,7 @@ Nicht enthalten: Logs, Geraetedumps, Firmware-Images (in mib2patch nur LFS-Verwe
 - [docs/telefon/aa-phone-status-registration.md](docs/telefon/aa-phone-status-registration.md)
 - [docs/telefon/aa-phone-status.md](docs/telefon/aa-phone-status.md)
 - [docs/telefon/bt-audio-wideband.md](docs/telefon/bt-audio-wideband.md)
+- [docs/telefon/telefonie-ohne-bluetooth.md](docs/telefon/telefonie-ohne-bluetooth.md)
 
 ## werkzeuge-re: Reverse-Engineering-Werkzeuge und Phasenberichte
 - [docs/werkzeuge-re/VIP_CAN_FILTER_20191212.md](docs/werkzeuge-re/VIP_CAN_FILTER_20191212.md)
@@ -121,8 +229,8 @@ Nicht enthalten: Logs, Geraetedumps, Firmware-Images (in mib2patch nur LFS-Verwe
 - [docs/werkzeuge-re/VIP_QNX_DCAN_FEASIBILITY.md](docs/werkzeuge-re/VIP_QNX_DCAN_FEASIBILITY.md)
 - [docs/werkzeuge-re/vip-sop41-debug-state.md](docs/werkzeuge-re/vip-sop41-debug-state.md)
 
+## tools
+- tools/: QNX-Helfer, Jitter-Auswertung, dcan2read, gw-routing, hkp, vip
+
 ## research
-- research/androidauto-oem: Disassembly, ELF-Inventar, Symbole, Ghidra-Export der OEM-AndroidAuto
-- research/video-codecs: Video-Codec- und Notification-ABI
-- research/profiler: nativer Profiler
-- research/mib2patch: SD-Runtime, SD-Preflight, ProjectionKeys-Quellen
+- research/androidauto-oem, research/video-codecs, research/profiler, research/mib2patch

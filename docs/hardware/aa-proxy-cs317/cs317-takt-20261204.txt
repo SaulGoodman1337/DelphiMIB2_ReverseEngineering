@@ -1,0 +1,489 @@
+== Takt
+    tmclk_ddr_mon                     0        0        0    24000000          0     0  50000
+    pll_dpll                          1        1        0   462000000          0     0  50000
+       dpll                           1        1        0   462000000          0     0  50000
+          clk_ddrphy                  1        1        0   462000000          0     0  50000
+             clk_ddr_mon              0        0        0   462000000          0     0  50000
+             aclk_ddr_split           0        0        0   462000000          0     0  50000
+             clk_ddr_standby          0        0        0   462000000          0     0  50000
+             clk_ddr_dfictl           0        0        0   462000000          0     0  50000
+             clk_ddr_msch             0        0        0   462000000          0     0  50000
+          sclk_ddrc                   0        0        0   924000000          0     0  50000
+    pll_apll                          1        1        0   600000000          0     0  50000
+       apll                           1        1        0   600000000          0     0  50000
+          armclk                      2        2        0   600000000          0     0  50000
+    pll_gpll                          1        1        0  1188000000          0     0  50000
+       gpll                          12       30        0  1188000000          0     0  50000
+          pclk_pdddr_pre              1        1        0    99000000          0     0  50000
+             pclk_pdddr               1        1        0    99000000          0     0  50000
+                pclk_ddr_mon          0        0        0    99000000          0     0  50000
+                pclk_ddr_grf          0        0        0    99000000          0     0  50000
+                pclk_ddr_standby       0        0        0    99000000          0     0  50000
+                pclk_ddr_dfictl       0        0        0    99000000          0     0  50000
+                pclk_ddr_msch         0        0        0    99000000          0     0  50000
+                   pclk_ddrphy        0        0        0    99000000          0     0  50000
+0x00004064
+0x00001441
+0x00000000
+== DTB-Ort
+/dev/root on / type ext4 (rw,relatime)
+devtmpfs on /dev type devtmpfs (rw,relatime,size=115240k,nr_inodes=28810,mode=755)
+/dev/mmcblk0p3 on /data type ext4 (rw,noatime)
+overlay on /etc type overlay (rw,relatime,lowerdir=/etc,upperdir=/data/etc,workdir=/data/.etc-work)
+overlay on /var type overlay (rw,relatime,lowerdir=/var,upperdir=/data/var,workdir=/data/.var-work)
+proc on /proc type proc (rw,relatime)
+devpts on /dev/pts type devpts (rw,relatime,gid=5,mode=620,ptmxmode=666)
+tmpfs on /dev/shm type tmpfs (rw,relatime)
+tmpfs on /tmp type tmpfs (rw,relatime)
+tmpfs on /run type tmpfs (rw,nosuid,nodev,relatime,mode=755)
+sysfs on /sys type sysfs (rw,relatime)
+configfs on /sys/kernel/config type configfs (rw,relatime)
+usb-gadget0-0 on /dev/ffs-usb-gadget0-0 type functionfs (rw,relatime)
+none on /sys/kernel/debug type debugfs (rw,relatime)
+-rw-r--r--    1 root     root          1029 Nov 26 06:53 /boot/boot.scr
+-rwxr-xr-x    1 root     root         87111 Nov 26 07:03 /boot/rv1109-cs317.dtb
+-rw-r--r--    1 root     root       4095472 Nov 26 07:03 /boot/zImage
+
+/boot:
+total 4090
+drwxr-xr-x    2 root     root          1024 Nov 26 07:17 .
+drwxr-xr-x   21 root     root          1024 Nov 26 07:17 ..
+-rw-r--r--    1 root     root          1029 Nov 26 06:53 boot.scr
+-rwxr-xr-x    1 root     root         87111 Nov 26 07:03 rv1109-cs317.dtb
+-rw-r--r--    1 root     root       4095472 Nov 26 07:03 zImage
+/sys/block/mmcblk0/mmcblk0p1 32768 507904
+/sys/block/mmcblk0/mmcblk0p2 540672 507904
+/sys/block/mmcblk0/mmcblk0p3 1048576 1048576
+mmcblk0boot0
+mmcblk0boot1
+globals :
+{
+    loglevel = 4;
+    syslog = true;
+    postupdatecmd = "(sleep 3 && reboot) &";
+};
+
+webserver :
+{
+    document_root = "/www";
+    userid = 0;
+    groupid = 0;
+    run-postupdate = true;
+};
+altbootcmd=if test ${bootpart} -eq 1; then setenv bootpart 2; else setenv bootpart 1; fi; setenv upgrade_available 0; setenv bootcount 0; saveenv; run bootcmd;
+arch=arm
+baudrate=1500000
+board=evb_rv1126
+board_name=evb_rv1126
+bootargs=storagemedia=emmc androidboot.storagemedia=emmc androidboot.mode=normal 
+bootcmd=if test ${env_saved} -eq 0; then echo Environment not saved yet, saving...; setenv env_saved 1; saveenv; fi; echo Booting from ${devtype} ${devnum}:${bootpart}; load ${devtype} ${devnum}:${bootpart} ${scriptaddr} ${prefix}boot.scr; source ${scriptaddr}
+bootcount=1
+bootlimit=5
+bootpart=1
+cpu=armv7
+cpuid#=4b4135303537000000000000000a210c
+devnum=0
+devtype=mmc
+env_saved=1
+ethaddr=ee:9d:b1:97:cf:0e
+fdt_addr_r=0x08300000
+fdtcontroladdr=0x1bcf8c38
+kernel_addr_r=0x02008000
+prefix=/boot/
+pxefile_addr_r=0x00100000
+ramdisk_addr_r=0x0a200000
+rkimg_bootdev=if mmc dev 1 && rkimgtest mmc 1; then setenv devtype mmc; setenv devnum 1; echo Boot from SDcard;elif mmc dev 0; then setenv devtype mmc; setenv devnum 0;elif mtd_blk dev 0; then setenv devtype mtd; setenv devnum 0;elif mtd_blk dev 1; then setenv devtype mtd; setenv devnum 1;elif mtd_blk dev 2; then setenv devtype mtd; setenv devnum 2;elif rknand dev 0; then setenv devtype rknand; setenv devnum 0;elif rksfc dev 0; then setenv devtype spinand; setenv devnum 0;elif rksfc dev 1; then setenv devtype spinor; setenv devnum 1;fi; 
+scriptaddr=0x00000000
+serial#=e5ce991da772f495
+soc=rockchip
+stderr=serial
+stdin=serial
+stdout=serial
+upgrade_available=0
+vendor=rockchip
+EFI PART
+oY	@
+-=BG
+== WLAN
+ctrl_interface=/var/run/hostapd
+interface=wlan0
+
+hw_mode=a
+ieee80211be=0
+ieee80211ax=0
+ieee80211ac=1
+ieee80211n=1
+channel=36
+
+auth_algs=1
+wpa=2
+#wpa_pairwise=TKIP
+rsn_pairwise=CCMP
+wmm_enabled=1
+
+ssid=aa-proxy
+
+country_code=US
+== Last unter AA
+CPU:   4% usr   8% sys   0% nic  83% idle   0% io   4% irq   0% sirq
+   98     2 root     SW       0   0%   4% [dhd_watchdog_th]
+  209     1 root     S    73592  32%   0% /usr/bin/aa-proxy-rs
+  273   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%   0% /usr/bin/aa-proxy-rs
+  277   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   4% usr   4% sys   0% nic  91% idle   0% io   0% irq   0% sirq
+   98     2 root     SW       0   0%   4% [dhd_watchdog_th]
+  209     1 root     S    73592  32%   0% /usr/bin/aa-proxy-rs
+  281   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%   0% /usr/bin/aa-proxy-rs
+  285   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   4% usr   4% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%   0% /usr/bin/aa-proxy-rs
+  289   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   0% usr   8% sys   0% nic  91% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%   0% /usr/bin/aa-proxy-rs
+  293   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   0% usr   4% sys   0% nic  95% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%   2% /usr/bin/aa-proxy-rs
+  297   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   0% usr   8% sys   0% nic  91% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%   0% /usr/bin/aa-proxy-rs
+  301   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   8% usr   0% sys   0% nic  91% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%   0% /usr/bin/aa-proxy-rs
+  305   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   0% usr   4% sys   0% nic  95% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%   0% /usr/bin/aa-proxy-rs
+  309   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   0% usr   0% sys   0% nic  95% idle   0% io   4% irq   0% sirq
+  209     1 root     S    73592  32%   0% /usr/bin/aa-proxy-rs
+  313   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   0% usr   4% sys   0% nic  87% idle   0% io   4% irq   4% sirq
+  209     1 root     S    73592  32%   0% /usr/bin/aa-proxy-rs
+  317   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   0% usr   4% sys   0% nic  95% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%   0% /usr/bin/aa-proxy-rs
+  321   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   0% usr   9% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%   0% /usr/bin/aa-proxy-rs
+  325   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   4% usr   4% sys   0% nic  91% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%   0% /usr/bin/aa-proxy-rs
+  329   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   9% usr   0% sys   0% nic  90% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%   5% /usr/bin/aa-proxy-rs
+  333   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+45600
+CPU:   8% usr  12% sys   0% nic  76% idle   0% io   0% irq   4% sirq
+  209     1 root     S    73592  32%   8% /usr/bin/aa-proxy-rs
+  337   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+46000
+CPU:  13% usr  13% sys   0% nic  72% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%  14% /usr/bin/aa-proxy-rs
+   99     2 root     SW       0   0%   5% [dhd_dpc]
+  341   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+46000
+CPU:  12% usr  12% sys   0% nic  70% idle   0% io   0% irq   4% sirq
+  209     1 root     S    73592  32%   8% /usr/bin/aa-proxy-rs
+   99     2 root     SW       0   0%   4% [dhd_dpc]
+  345   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+46000
+CPU:   9% usr  13% sys   0% nic  72% idle   0% io   4% irq   0% sirq
+  209     1 root     S    73592  32%  14% /usr/bin/aa-proxy-rs
+   99     2 root     SW       0   0%   9% [dhd_dpc]
+  349   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+46000
+CPU:   4% usr  20% sys   0% nic  68% idle   0% io   4% irq   4% sirq
+  209     1 root     S    73592  32%  12% /usr/bin/aa-proxy-rs
+   99     2 root     SW       0   0%   4% [dhd_dpc]
+  353   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+46000
+CPU:  12% usr  16% sys   0% nic  66% idle   0% io   4% irq   0% sirq
+  209     1 root     S    73592  32%   4% /usr/bin/aa-proxy-rs
+   99     2 root     SW       0   0%   4% [dhd_dpc]
+  357   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+46000
+CPU:   9% usr  13% sys   0% nic  77% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%   9% /usr/bin/aa-proxy-rs
+  100     2 root     SW       0   0%   5% [dhd_rxf]
+  361   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   99     2 root     SW       0   0%   0% [dhd_dpc]
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+46500
+CPU:   0% usr  18% sys   0% nic  77% idle   0% io   4% irq   0% sirq
+  209     1 root     S    73592  32%   8% /usr/bin/aa-proxy-rs
+   99     2 root     SW       0   0%   8% [dhd_dpc]
+  365   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+46500
+CPU:   4% usr  16% sys   0% nic  70% idle   0% io   4% irq   4% sirq
+  209     1 root     S    73592  32%  12% /usr/bin/aa-proxy-rs
+   99     2 root     SW       0   0%   4% [dhd_dpc]
+  369   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+46500
+CPU:   4% usr  20% sys   0% nic  70% idle   0% io   4% irq   0% sirq
+  209     1 root     S    73592  32%   8% /usr/bin/aa-proxy-rs
+   99     2 root     SW       0   0%   4% [dhd_dpc]
+   98     2 root     SW       0   0%   4% [dhd_watchdog_th]
+  373   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+46500
+CPU:  13% usr  17% sys   0% nic  69% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%  13% /usr/bin/aa-proxy-rs
+   99     2 root     RW       0   0%   4% [dhd_dpc]
+  377   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+46500
+CPU:  12% usr  12% sys   0% nic  70% idle   0% io   4% irq   0% sirq
+  209     1 root     S    73592  32%  15% /usr/bin/aa-proxy-rs
+   99     2 root     SW       0   0%   4% [dhd_dpc]
+  381   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+46500
+CPU:   4% usr  21% sys   0% nic  73% idle   0% io   0% irq   0% sirq
+  209     1 root     S    73592  32%   9% /usr/bin/aa-proxy-rs
+   99     2 root     SW       0   0%   4% [dhd_dpc]
+  385   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+46500
+CPU:   4% usr  18% sys   0% nic  72% idle   0% io   0% irq   4% sirq
+  209     1 root     S    73592  32%  14% /usr/bin/aa-proxy-rs
+   99     2 root     SW       0   0%   9% [dhd_dpc]
+  389   248 root     S     2820   1%   0% grep -E ^CPU:|aa-proxy|ksoftirq|dhd
+   98     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  100     2 root     SW       0   0%   0% [dhd_rxf]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+46500
+== Bench
+2f282b84e7e608d5852449ed940bfc51  -
