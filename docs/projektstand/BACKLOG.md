@@ -107,3 +107,4 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 | Repo-Doku nachziehen, Übersicht | erledigt | PR #69, `OVERVIEW.md`, dieses Backlog | Branch-Kette nach Freigabe nach `main` mergen |
 | Funktionsatlas, Bibliotheken | offen | #6, #7 | – |
 | Release-Kandidaten reproduzierbar | offen | #24 | nach Merge der Branches |
+| Steuergeräte-Firmware Golf 7 GTD sortiert und entschlüsselt (06.12.) | erledigt, Reste offen | Repo [Golf7GTD_Steuerger-te_Firmwarefiles](https://github.com/SaulGoodman1337/Golf7GTD_Steuerger-te_Firmwarefiles), Submodul `steuergeraete-firmware/` in AppConnect+ | Offen: Motor 04L906026BS (Methode AA) und Kombi 5G1920757A (Methoden 11/01) bleiben verschlüsselt, kein öffentliches Verfahren; Firmware fehlt für 08, 15, 16, 20, 47, A9, C0 und Kombi-Stand 6420; Original-Datensatz Gateway V03935232TG fehlt |
