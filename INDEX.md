@@ -2,7 +2,12 @@
 
 Stand 06.12.2026. Firmware MST2_EU_VW_P0879D, HMI H29.319.115, QNX 6.5 ARMv7.
 Herkunft: Mib2DelphiAppconnect60fpsmod (main und PR-Branches), MIB2toDevUnit, mib2patch.
-Nicht enthalten: Logs, Geraetedumps, Firmware-Images.
+Nicht enthalten: Logs, Geraetedumps (fs0*, mmc0t177 u. a.).
+
+## firmware/ und toolchain/: Original-Firmware und QNX-SDK (geteilt, 40-MiB-Teile)
+- [firmware/mib2/README.md](firmware/mib2/README.md): Update-Paket MST2_EU_VW_P0879D (Teile, Kerndateien, Inventar)
+- [firmware/auto-golf7-gtd/README.md](firmware/auto-golf7-gtd/README.md)
+- [toolchain/qnx-sdp/README.md](toolchain/qnx-sdp/README.md): QNX SDP 6.5.0 DVD-ISO
 
 ## android-auto: Android Auto: Protokoll, OEM-Binary, RC-Patchlinie, Videopfad, Machbarkeiten
 - [docs/android-auto/BACKLOG.md](docs/android-auto/BACKLOG.md)
