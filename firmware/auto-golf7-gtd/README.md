@@ -19,3 +19,6 @@ Zusammensetzen und prüfen (Linux/macOS/Git-Bash):
 
 SHA-256 der Originale (vor gzip): FL_5F0920790A_1710___S.odx `c51f91c1…88e8`, FL_5Q0980653G__0060.odx `dd7cdc67…916f`.
 Herkunft: OEM-Dateien des Fahrzeugbesitzers, Stand 02./03.12.2026.
+
+Sortierte, je Steuergerät zugeordnete und entschlüsselte Fassung (ODX, Flash-Blöcke, Steuergeräteliste aus dem VCDS-Autoscan):
+[Golf7GTD_Steuerger-te_Firmwarefiles](https://github.com/SaulGoodman1337/Golf7GTD_Steuerger-te_Firmwarefiles).
