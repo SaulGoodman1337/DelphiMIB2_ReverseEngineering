@@ -1,0 +1,745 @@
+Linux aa-proxy 4.19.111 #1 SMP PREEMPT Thu Nov 26 06:59:27 UTC 2026 armv7l GNU/Linux
+NAME=Buildroot
+VERSION=-g52ee2f56-dirty
+ID=buildroot
+VERSION_ID=2026.02
+PRETTY_NAME="Buildroot 2026.02"
+processor	: 0
+model name	: ARMv7 Processor rev 5 (v7l)
+BogoMIPS	: 48.00
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xc07
+CPU revision	: 5
+
+processor	: 1
+model name	: ARMv7 Processor rev 5 (v7l)
+BogoMIPS	: 48.00
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xc07
+CPU revision	: 5
+
+Hardware	: Generic DT based system
+Revision	: 0000
+Serial		: e5ce991da772f495
+MemTotal:         231504 kB
+MemFree:          162528 kB
+MemAvailable:     197980 kB
+Buffers:            1960 kB
+Cached:            37352 kB
+SwapCached:            0 kB
+Active:            24296 kB
+Inactive:          27084 kB
+Active(anon):      12172 kB
+Inactive(anon):       64 kB
+Active(file):      12124 kB
+Inactive(file):    27020 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+HighTotal:             0 kB
+HighFree:              0 kB
+LowTotal:         231504 kB
+LowFree:          162528 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:                40 kB
+Writeback:             0 kB
+AnonPages:         12068 kB
+Mapped:            28600 kB
+Shmem:               172 kB
+KReclaimable:       3688 kB
+Slab:              13360 kB
+SReclaimable:       3688 kB
+SUnreclaim:         9672 kB
+KernelStack:         936 kB
+PageTables:          516 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:      115752 kB
+Committed_AS:     122428 kB
+VmallocTotal:     770048 kB
+VmallocUsed:          44 kB
+VmallocChunk:          0 kB
+Percpu:              288 kB
+CmaTotal:         270336 kB
+CmaFree:               0 kB
+== /sys/devices/system/cpu/cpu*/cpufreq
+== /sys/devices/system/cpu/cpufreq/policy*
+== /sys/class/devfreq/*
+== /sys/class/thermal/thermal_zone0 cpu-thermal 47800
+2000
+75000
+passive
+2000
+85000
+passive
+2000
+115000
+critical
+== /sys/class/thermal/thermal_zone1 npu-thermal 47500
+rockchip,rv1109-CS317 rockchip,rv1126 
+[    0.077059] rockchip-pm rockchip-suspend: not set pwm-regulator-config
+[    0.080321] of_get_named_gpiod_flags: can't parse 'gpio' property of node '/vdd-logic[0]'
+[    0.090171] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 6144 bytes)
+[    0.108254] phy phy-ff4c0000.usb2-phy.0: Failed to get VBUS supply regulator
+[    0.116599] mpp_rkvenc ffbb0000.rkvenc: no regulator, devfreq is disabled
+[    0.125139] pwm-regulator vdd-arm: GPIO lookup for consumer enable
+[    0.125149] pwm-regulator vdd-arm: using device tree for GPIO lookup
+[    0.125177] of_get_named_gpiod_flags: can't parse 'enable-gpios' property of node '/vdd-arm[0]'
+[    0.125199] of_get_named_gpiod_flags: can't parse 'enable-gpio' property of node '/vdd-arm[0]'
+[    0.125212] pwm-regulator vdd-arm: using lookup tables for GPIO lookup
+[    0.125223] pwm-regulator vdd-arm: No GPIO consumer enable found
+[    0.125257] pwm-regulator: supplied by vcc5v0_sys
+[    0.125783] pwm-regulator vdd-npu: GPIO lookup for consumer enable
+[    0.125793] pwm-regulator vdd-npu: using device tree for GPIO lookup
+[    0.125817] of_get_named_gpiod_flags: can't parse 'enable-gpios' property of node '/vdd-npu[0]'
+[    0.125839] of_get_named_gpiod_flags: can't parse 'enable-gpio' property of node '/vdd-npu[0]'
+[    0.125850] pwm-regulator vdd-npu: using lookup tables for GPIO lookup
+[    0.125860] pwm-regulator vdd-npu: No GPIO consumer enable found
+[    0.125893] pwm-regulator: supplied by vcc5v0_sys
+[    0.126155] vdd_npu: Failed to create debugfs directory
+[    0.126324] pwm-regulator vdd-vepu: Failed to get PWM: -16
+[    0.126359] pwm-regulator: probe of vdd-vepu failed with error -16
+[    0.324729] rockchip-iodomain fe020000.syscon:io-domains: Linked as a consumer to regulator.3
+[    0.325567] rockchip-iodomain fe020000.syscon:io-domains: Linked as a consumer to regulator.5
+[    0.326545] rockchip-iodomain fe020000.syscon:io-domains: Linked as a consumer to regulator.2
+[    0.329567] rockchip-thermal ff5f0000.tsadc: tsadc trimmed value = -10
+[    0.330558] rockchip-thermal ff5f0000.tsadc: tsadc is probed successfully!
+[    0.331609] rockchip-thermal ff5f8000.tsadc: tsadc trimmed value = -5
+[    0.332435] rockchip-thermal ff5f8000.tsadc: tsadc is probed successfully!
+[    0.335722] cpu cpu0: leakage=2.125
+[    0.336145] cpu cpu0: Linked as a consumer to regulator.7
+[    0.348263] cpu cpu0: temp=48300, pvtm=113386 (113243 + 143)
+[    0.348857] cpu cpu0: pvtm-volt-sel=4
+[    0.349305] cpu cpu0: Dropping the link to regulator.7
+[    0.350488] cpu cpu0: Linked as a consumer to regulator.7
+[    0.351034] cpu cpu0: Dropping the link to regulator.7
+[    0.351714] cpu cpu0: Linked as a consumer to regulator.7
+[    0.352361] core: _opp_supported_by_regulators: OPP minuV: 725000 maxuV: 1000000, not supported by regulator
+[    0.353238] cpu cpu0: _opp_add: OPP not supported by regulators (408000000)
+[    0.355113] core: _opp_supported_by_regulators: OPP minuV: 725000 maxuV: 1000000, not supported by regulator
+[    0.355992] cpu cpu0: _opp_add: OPP not supported by regulators (600000000)
+[    0.356734] core: _opp_supported_by_regulators: OPP minuV: 725000 maxuV: 1000000, not supported by regulator
+[    0.357686] cpu cpu0: _opp_add: OPP not supported by regulators (816000000)
+[    0.358454] core: _opp_supported_by_regulators: OPP minuV: 725000 maxuV: 1000000, not supported by regulator
+[    0.359330] cpu cpu0: _opp_add: OPP not supported by regulators (1008000000)
+[    0.360080] core: _opp_supported_by_regulators: OPP minuV: 800000 maxuV: 1000000, not supported by regulator
+[    0.361029] cpu cpu0: _opp_add: OPP not supported by regulators (1200000000)
+[    0.361805] core: _opp_supported_by_regulators: OPP minuV: 825000 maxuV: 1000000, not supported by regulator
+[    0.362679] cpu cpu0: _opp_add: OPP not supported by regulators (1296000000)
+[    0.363425] core: _opp_supported_by_regulators: OPP minuV: 875000 maxuV: 1000000, not supported by regulator
+[    0.364332] cpu cpu0: _opp_add: OPP not supported by regulators (1416000000)
+[    0.365108] core: _opp_supported_by_regulators: OPP minuV: 900000 maxuV: 1000000, not supported by regulator
+[    0.366026] cpu cpu0: _opp_add: OPP not supported by regulators (1512000000)
+[    0.367954] cpu cpu0: Dropping the link to regulator.7
+[    0.368601] cpu cpu1: opp_list_debug_create_link: Failed to create link
+[    0.369198] cpu cpu1: _add_opp_dev: Failed to register opp debugfs (-12)
+[    0.369838] cpu cpu3: opp_list_debug_create_link: Failed to create link
+[    0.370471] cpu cpu3: _add_opp_dev: Failed to register opp debugfs (-12)
+[    0.371363] cpu cpu1: target_scale=5, opp-scale=0
+[    0.371791] cpu cpu1: Failed to adjust opp table
+[    0.377521] dwmmc_rockchip ffc50000.dwmmc: IDMAC supports 32-bit address mode.
+[    0.408162] dwmmc_rockchip ffc70000.dwmmc: IDMAC supports 32-bit address mode.
+[    0.443345] mmc0: new HS200 MMC card at address 0001
+[    0.445694] rockchip-saradc ff5e0000.saradc: Linked as a consumer to regulator.3
+[    0.542851] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    0.792694] mmc1: new ultra high speed SDR104 SDIO card at address 0001
+major minor  #blocks  name
+
+ 179        0    3817472 mmcblk0
+ 179        1     253952 mmcblk0p1
+ 179        2     253952 mmcblk0p2
+ 179        3     524288 mmcblk0p3
+user_debug=31 init=/etc/overlay_init console=ttyS2,1500000n8 rw root=/dev/mmcblk0p1 rootfstype=ext4 rootwait systemd.machine_id=4b4135303537000000000000000a210c
+Mem: 69136K used, 162368K free, 180K shrd, 1960K buff, 37376K cached
+CPU:   0% usr   4% sys   0% nic  95% idle   0% io   0% irq   0% sirq
+Load average: 0.01 0.03 0.00 1/114 272
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  209     1 root     S    69628  30%   2% /usr/bin/aa-proxy-rs
+  272   249 root     R     2820   1%   2% top -b -n 5 -d 1
+  226   201 root     S    51576  22%   0% /usr/bin/swupdate -e stable part2 -f /etc/swupdate.cfg -w -r /var/www/swupdate -p 8080
+  201     1 root     S    51576  22%   0% /usr/bin/swupdate -e stable part2 -f /etc/swupdate.cfg -w -r /var/www/swupdate -p 8080
+  182     1 root     S     8740   4%   0% hostapd -B -t -f /var/log/hostapd /var/run/hostapd.conf
+  153     1 root     S     4916   2%   0% /usr/libexec/bluetooth/bluetoothd -n
+  144     1 dbus     S     2976   1%   0% /usr/bin/dbus-daemon --system --syslog
+    1     0 root     S     2820   1%   0% init
+  249   248 root     S     2820   1%   0% -sh
+  108     1 root     S     2820   1%   0% /sbin/syslogd -n
+  112     1 root     S     2820   1%   0% /sbin/klogd -n
+  219     1 root     S     2820   1%   0% /sbin/getty -L ttyS2 0 vt100
+  138   137 root     S     2632   1%   0% /usr/sbin/haveged -w 1024 -r 0
+  197     1 nobody   S     2568   1%   0% /usr/sbin/dnsmasq --pid-file=/var/run/dnsmasq.pid
+  248   193 root     S     2536   1%   0% /usr/sbin/dropbear -b /etc/issue -R -2 9
+  193     1 root     S     2536   1%   0% /usr/sbin/dropbear -b /etc/issue -R
+  137     1 root     S     2052   1%   0% /usr/sbin/haveged -w 1024 -r 0
+  216   201 root     S     1952   1%   0% /usr/bin/swupdate-progress -w -r
+  132     1 root     S     1804   1%   0% /usr/bin/brcm_patchram_plus --bd_addr ee:9d:b1:97:cf:0e --enable_hci --no2bytes --use_baudrate_for_download --tosleep 200000 --baudrate 1500000 --patchram /system/etc/firmware/ap6255.hcd /dev/ttyS0
+   93     2 root     SW       0   0%   0% [dhd_dpc]
+   56     2 root     SW       0   0%   0% [irq/32-rockchip]
+   95     2 root     SW       0   0%   0% [dhd_rxf]
+   92     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  161     2 root     IW       0   0%   0% [kworker/u8:2-us]
+  245     2 root     SW       0   0%   0% [irq/55-dwc3]
+   31     2 root     IW       0   0%   0% [kworker/u8:1-us]
+   57     2 root     IW       0   0%   0% [kworker/1:2-pm]
+   60     2 root     IW<      0   0%   0% [kworker/1:1H-kb]
+   61     2 root     IW<      0   0%   0% [kworker/0:1H-mm]
+   10     2 root     IW       0   0%   0% [rcu_preempt]
+  173     2 root     IW       0   0%   0% [kworker/0:2-pm]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   33     2 root     IW       0   0%   0% [kworker/0:1-eve]
+   50     2 root     IW       0   0%   0% [kworker/1:1-eve]
+   76     2 root     SW       0   0%   0% [jbd2/mmcblk0p3-]
+  174     2 root     IW<      0   0%   0% [kworker/u9:1-hc]
+  175     2 root     IW<      0   0%   0% [kworker/u9:2-hc]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     IW<      0   0%   0% [rcu_gp]
+    4     2 root     IW<      0   0%   0% [rcu_par_gp]
+    5     2 root     IW       0   0%   0% [kworker/0:0-eve]
+    6     2 root     IW<      0   0%   0% [kworker/0:0H-mm]
+    7     2 root     IW       0   0%   0% [kworker/u8:0-us]
+    8     2 root     IW<      0   0%   0% [mm_percpu_wq]
+   11     2 root     IW       0   0%   0% [rcu_sched]
+   12     2 root     IW       0   0%   0% [rcu_bh]
+   13     2 root     SW       0   0%   0% [migration/0]
+   14     2 root     SW       0   0%   0% [cpuhp/0]
+   15     2 root     SW       0   0%   0% [cpuhp/1]
+   16     2 root     SW       0   0%   0% [migration/1]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   18     2 root     IW       0   0%   0% [kworker/1:0-pm]
+   19     2 root     IW<      0   0%   0% [kworker/1:0H-kb]
+   20     2 root     PW       0   0%   0% [cpuhp/2]
+   21     2 root     PW       0   0%   0% [migration/2]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   23     2 root     IW       0   0%   0% [kworker/2:0]
+   24     2 root     IW<      0   0%   0% [kworker/2:0H]
+   25     2 root     PW       0   0%   0% [cpuhp/3]
+   26     2 root     PW       0   0%   0% [migration/3]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+   28     2 root     IW       0   0%   0% [kworker/3:0]
+   29     2 root     IW<      0   0%   0% [kworker/3:0H]
+   30     2 root     SW       0   0%   0% [kdevtmpfs]
+   32     2 root     SW       0   0%   0% [rcu_tasks_kthre]
+   34     2 root     SW       0   0%   0% [oom_reaper]
+   35     2 root     IW<      0   0%   0% [writeback]
+   36     2 root     SW       0   0%   0% [kcompactd0]
+   37     2 root     SWN      0   0%   0% [ksmd]
+   38     2 root     IW<      0   0%   0% [crypto]
+   39     2 root     IW<      0   0%   0% [kblockd]
+   40     2 root     IW<      0   0%   0% [devfreq_wq]
+   41     2 root     SW       0   0%   0% [watchdogd]
+   42     2 root     IW<      0   0%   0% [cfg80211]
+   43     2 root     SW       0   0%   0% [kswapd0]
+   44     2 root     SW       0   0%   0% [irq/51-rockchip]
+   45     2 root     SW       0   0%   0% [irq/52-rockchip]
+   46     2 root     SW       0   0%   0% [irq/53-rockchip]
+   47     2 root     SW       0   0%   0% [irq/54-rockchip]
+   48     2 root     IW<      0   0%   0% [rkvdec]
+   49     2 root     SW       0   0%   0% [irq/35-ffb80000]
+   51     2 root     IW<      0   0%   0% [rkvenc]
+   52     2 root     IW<      0   0%   0% [iommu_wq]
+   53     2 root     SW       0   0%   0% [irq/37-ffbb0000]
+   54     2 root     SW       0   0%   0% [hwrng]
+   55     2 root     SW       0   0%   0% [irq/31-rockchip]
+   58     2 root     IW       0   0%   0% [kworker/1:3]
+   59     2 root     IW<      0   0%   0% [mmc_complete]
+   62     2 root     IW<      0   0%   0% [ipv6_addrconf]
+   63     2 root     SW<      0   0%   0% [krfcommd]
+   66     2 root     SW       0   0%   0% [irq/34-rga]
+   71     2 root     IW<      0   0%   0% [kworker/0:2H-mm]
+   72     2 root     SW       0   0%   0% [jbd2/mmcblk0p1-]
+   73     2 root     IW<      0   0%   0% [ext4-rsv-conver]
+   74     2 root     IW<      0   0%   0% [kworker/1:2H]
+   77     2 root     IW<      0   0%   0% [ext4-rsv-conver]
+   91     2 root     IW<      0   0%   0% [ext_eventd]
+  172     2 root     IW<      0   0%   0% [kworker/u9:0-hc]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+Mem: 69196K used, 162308K free, 188K shrd, 1960K buff, 37384K cached
+CPU:   0% usr   1% sys   0% nic  95% idle   0% io   1% irq   0% sirq
+Load average: 0.01 0.03 0.00 1/114 272
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  209     1 root     S    69628  30%   1% /usr/bin/aa-proxy-rs
+  272   249 root     R     2820   1%   1% top -b -n 5 -d 1
+   93     2 root     SW       0   0%   0% [dhd_dpc]
+  226   201 root     S    51576  22%   0% /usr/bin/swupdate -e stable part2 -f /etc/swupdate.cfg -w -r /var/www/swupdate -p 8080
+  201     1 root     S    51576  22%   0% /usr/bin/swupdate -e stable part2 -f /etc/swupdate.cfg -w -r /var/www/swupdate -p 8080
+  182     1 root     S     8740   4%   0% hostapd -B -t -f /var/log/hostapd /var/run/hostapd.conf
+  153     1 root     S     4916   2%   0% /usr/libexec/bluetooth/bluetoothd -n
+  144     1 dbus     S     2976   1%   0% /usr/bin/dbus-daemon --system --syslog
+    1     0 root     S     2820   1%   0% init
+  249   248 root     S     2820   1%   0% -sh
+  108     1 root     S     2820   1%   0% /sbin/syslogd -n
+  112     1 root     S     2820   1%   0% /sbin/klogd -n
+  219     1 root     S     2820   1%   0% /sbin/getty -L ttyS2 0 vt100
+  138   137 root     S     2632   1%   0% /usr/sbin/haveged -w 1024 -r 0
+  197     1 nobody   S     2568   1%   0% /usr/sbin/dnsmasq --pid-file=/var/run/dnsmasq.pid
+  248   193 root     S     2536   1%   0% /usr/sbin/dropbear -b /etc/issue -R -2 9
+  193     1 root     S     2536   1%   0% /usr/sbin/dropbear -b /etc/issue -R
+  137     1 root     S     2052   1%   0% /usr/sbin/haveged -w 1024 -r 0
+  216   201 root     S     1952   1%   0% /usr/bin/swupdate-progress -w -r
+  132     1 root     S     1804   1%   0% /usr/bin/brcm_patchram_plus --bd_addr ee:9d:b1:97:cf:0e --enable_hci --no2bytes --use_baudrate_for_download --tosleep 200000 --baudrate 1500000 --patchram /system/etc/firmware/ap6255.hcd /dev/ttyS0
+   56     2 root     SW       0   0%   0% [irq/32-rockchip]
+   95     2 root     SW       0   0%   0% [dhd_rxf]
+   92     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  161     2 root     IW       0   0%   0% [kworker/u8:2-us]
+  245     2 root     SW       0   0%   0% [irq/55-dwc3]
+   31     2 root     IW       0   0%   0% [kworker/u8:1-us]
+   57     2 root     IW       0   0%   0% [kworker/1:2-pm]
+   60     2 root     IW<      0   0%   0% [kworker/1:1H-kb]
+   61     2 root     IW<      0   0%   0% [kworker/0:1H-mm]
+   10     2 root     IW       0   0%   0% [rcu_preempt]
+  173     2 root     IW       0   0%   0% [kworker/0:2-pm]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   33     2 root     IW       0   0%   0% [kworker/0:1-eve]
+   50     2 root     IW       0   0%   0% [kworker/1:1-eve]
+   76     2 root     SW       0   0%   0% [jbd2/mmcblk0p3-]
+  174     2 root     IW<      0   0%   0% [kworker/u9:1-hc]
+  175     2 root     IW<      0   0%   0% [kworker/u9:2-hc]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     IW<      0   0%   0% [rcu_gp]
+    4     2 root     IW<      0   0%   0% [rcu_par_gp]
+    5     2 root     IW       0   0%   0% [kworker/0:0-eve]
+    6     2 root     IW<      0   0%   0% [kworker/0:0H-mm]
+    7     2 root     IW       0   0%   0% [kworker/u8:0-us]
+    8     2 root     IW<      0   0%   0% [mm_percpu_wq]
+   11     2 root     IW       0   0%   0% [rcu_sched]
+   12     2 root     IW       0   0%   0% [rcu_bh]
+   13     2 root     SW       0   0%   0% [migration/0]
+   14     2 root     SW       0   0%   0% [cpuhp/0]
+   15     2 root     SW       0   0%   0% [cpuhp/1]
+   16     2 root     SW       0   0%   0% [migration/1]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   18     2 root     IW       0   0%   0% [kworker/1:0-pm]
+   19     2 root     IW<      0   0%   0% [kworker/1:0H-kb]
+   20     2 root     PW       0   0%   0% [cpuhp/2]
+   21     2 root     PW       0   0%   0% [migration/2]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   23     2 root     IW       0   0%   0% [kworker/2:0]
+   24     2 root     IW<      0   0%   0% [kworker/2:0H]
+   25     2 root     PW       0   0%   0% [cpuhp/3]
+   26     2 root     PW       0   0%   0% [migration/3]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+   28     2 root     IW       0   0%   0% [kworker/3:0]
+   29     2 root     IW<      0   0%   0% [kworker/3:0H]
+   30     2 root     SW       0   0%   0% [kdevtmpfs]
+   32     2 root     SW       0   0%   0% [rcu_tasks_kthre]
+   34     2 root     SW       0   0%   0% [oom_reaper]
+   35     2 root     IW<      0   0%   0% [writeback]
+   36     2 root     SW       0   0%   0% [kcompactd0]
+   37     2 root     SWN      0   0%   0% [ksmd]
+   38     2 root     IW<      0   0%   0% [crypto]
+   39     2 root     IW<      0   0%   0% [kblockd]
+   40     2 root     IW<      0   0%   0% [devfreq_wq]
+   41     2 root     SW       0   0%   0% [watchdogd]
+   42     2 root     IW<      0   0%   0% [cfg80211]
+   43     2 root     SW       0   0%   0% [kswapd0]
+   44     2 root     SW       0   0%   0% [irq/51-rockchip]
+   45     2 root     SW       0   0%   0% [irq/52-rockchip]
+   46     2 root     SW       0   0%   0% [irq/53-rockchip]
+   47     2 root     SW       0   0%   0% [irq/54-rockchip]
+   48     2 root     IW<      0   0%   0% [rkvdec]
+   49     2 root     SW       0   0%   0% [irq/35-ffb80000]
+   51     2 root     IW<      0   0%   0% [rkvenc]
+   52     2 root     IW<      0   0%   0% [iommu_wq]
+   53     2 root     SW       0   0%   0% [irq/37-ffbb0000]
+   54     2 root     SW       0   0%   0% [hwrng]
+   55     2 root     SW       0   0%   0% [irq/31-rockchip]
+   58     2 root     IW       0   0%   0% [kworker/1:3]
+   59     2 root     IW<      0   0%   0% [mmc_complete]
+   62     2 root     IW<      0   0%   0% [ipv6_addrconf]
+   63     2 root     SW<      0   0%   0% [krfcommd]
+   66     2 root     SW       0   0%   0% [irq/34-rga]
+   71     2 root     IW<      0   0%   0% [kworker/0:2H-mm]
+   72     2 root     SW       0   0%   0% [jbd2/mmcblk0p1-]
+   73     2 root     IW<      0   0%   0% [ext4-rsv-conver]
+   74     2 root     IW<      0   0%   0% [kworker/1:2H]
+   77     2 root     IW<      0   0%   0% [ext4-rsv-conver]
+   91     2 root     IW<      0   0%   0% [ext_eventd]
+  172     2 root     IW<      0   0%   0% [kworker/u9:0-hc]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+Mem: 69204K used, 162300K free, 196K shrd, 1960K buff, 37392K cached
+CPU:   0% usr   2% sys   0% nic  95% idle   0% io   0% irq   0% sirq
+Load average: 0.01 0.03 0.00 1/114 272
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  209     1 root     S    69628  30%   2% /usr/bin/aa-proxy-rs
+  272   249 root     R     2820   1%   1% top -b -n 5 -d 1
+   93     2 root     SW       0   0%   0% [dhd_dpc]
+   56     2 root     SW       0   0%   0% [irq/32-rockchip]
+   92     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  226   201 root     S    51576  22%   0% /usr/bin/swupdate -e stable part2 -f /etc/swupdate.cfg -w -r /var/www/swupdate -p 8080
+  201     1 root     S    51576  22%   0% /usr/bin/swupdate -e stable part2 -f /etc/swupdate.cfg -w -r /var/www/swupdate -p 8080
+  182     1 root     S     8740   4%   0% hostapd -B -t -f /var/log/hostapd /var/run/hostapd.conf
+  153     1 root     S     4916   2%   0% /usr/libexec/bluetooth/bluetoothd -n
+  144     1 dbus     S     2976   1%   0% /usr/bin/dbus-daemon --system --syslog
+    1     0 root     S     2820   1%   0% init
+  249   248 root     S     2820   1%   0% -sh
+  108     1 root     S     2820   1%   0% /sbin/syslogd -n
+  112     1 root     S     2820   1%   0% /sbin/klogd -n
+  219     1 root     S     2820   1%   0% /sbin/getty -L ttyS2 0 vt100
+  138   137 root     S     2632   1%   0% /usr/sbin/haveged -w 1024 -r 0
+  197     1 nobody   S     2568   1%   0% /usr/sbin/dnsmasq --pid-file=/var/run/dnsmasq.pid
+  248   193 root     S     2536   1%   0% /usr/sbin/dropbear -b /etc/issue -R -2 9
+  193     1 root     S     2536   1%   0% /usr/sbin/dropbear -b /etc/issue -R
+  137     1 root     S     2052   1%   0% /usr/sbin/haveged -w 1024 -r 0
+  216   201 root     S     1952   1%   0% /usr/bin/swupdate-progress -w -r
+  132     1 root     S     1804   1%   0% /usr/bin/brcm_patchram_plus --bd_addr ee:9d:b1:97:cf:0e --enable_hci --no2bytes --use_baudrate_for_download --tosleep 200000 --baudrate 1500000 --patchram /system/etc/firmware/ap6255.hcd /dev/ttyS0
+   95     2 root     SW       0   0%   0% [dhd_rxf]
+  161     2 root     IW       0   0%   0% [kworker/u8:2-us]
+  245     2 root     SW       0   0%   0% [irq/55-dwc3]
+   31     2 root     IW       0   0%   0% [kworker/u8:1-us]
+   57     2 root     IW       0   0%   0% [kworker/1:2-pm]
+   60     2 root     IW<      0   0%   0% [kworker/1:1H-kb]
+   61     2 root     IW<      0   0%   0% [kworker/0:1H-mm]
+   10     2 root     IW       0   0%   0% [rcu_preempt]
+  173     2 root     IW       0   0%   0% [kworker/0:2-eve]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   33     2 root     IW       0   0%   0% [kworker/0:1-eve]
+   50     2 root     IW       0   0%   0% [kworker/1:1-eve]
+   76     2 root     SW       0   0%   0% [jbd2/mmcblk0p3-]
+  174     2 root     IW<      0   0%   0% [kworker/u9:1-hc]
+  175     2 root     IW<      0   0%   0% [kworker/u9:2-hc]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     IW<      0   0%   0% [rcu_gp]
+    4     2 root     IW<      0   0%   0% [rcu_par_gp]
+    5     2 root     IW       0   0%   0% [kworker/0:0-eve]
+    6     2 root     IW<      0   0%   0% [kworker/0:0H-mm]
+    7     2 root     IW       0   0%   0% [kworker/u8:0-us]
+    8     2 root     IW<      0   0%   0% [mm_percpu_wq]
+   11     2 root     IW       0   0%   0% [rcu_sched]
+   12     2 root     IW       0   0%   0% [rcu_bh]
+   13     2 root     SW       0   0%   0% [migration/0]
+   14     2 root     SW       0   0%   0% [cpuhp/0]
+   15     2 root     SW       0   0%   0% [cpuhp/1]
+   16     2 root     SW       0   0%   0% [migration/1]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   18     2 root     IW       0   0%   0% [kworker/1:0-pm]
+   19     2 root     IW<      0   0%   0% [kworker/1:0H-kb]
+   20     2 root     PW       0   0%   0% [cpuhp/2]
+   21     2 root     PW       0   0%   0% [migration/2]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   23     2 root     IW       0   0%   0% [kworker/2:0]
+   24     2 root     IW<      0   0%   0% [kworker/2:0H]
+   25     2 root     PW       0   0%   0% [cpuhp/3]
+   26     2 root     PW       0   0%   0% [migration/3]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+   28     2 root     IW       0   0%   0% [kworker/3:0]
+   29     2 root     IW<      0   0%   0% [kworker/3:0H]
+   30     2 root     SW       0   0%   0% [kdevtmpfs]
+   32     2 root     SW       0   0%   0% [rcu_tasks_kthre]
+   34     2 root     SW       0   0%   0% [oom_reaper]
+   35     2 root     IW<      0   0%   0% [writeback]
+   36     2 root     SW       0   0%   0% [kcompactd0]
+   37     2 root     SWN      0   0%   0% [ksmd]
+   38     2 root     IW<      0   0%   0% [crypto]
+   39     2 root     IW<      0   0%   0% [kblockd]
+   40     2 root     IW<      0   0%   0% [devfreq_wq]
+   41     2 root     SW       0   0%   0% [watchdogd]
+   42     2 root     IW<      0   0%   0% [cfg80211]
+   43     2 root     SW       0   0%   0% [kswapd0]
+   44     2 root     SW       0   0%   0% [irq/51-rockchip]
+   45     2 root     SW       0   0%   0% [irq/52-rockchip]
+   46     2 root     SW       0   0%   0% [irq/53-rockchip]
+   47     2 root     SW       0   0%   0% [irq/54-rockchip]
+   48     2 root     IW<      0   0%   0% [rkvdec]
+   49     2 root     SW       0   0%   0% [irq/35-ffb80000]
+   51     2 root     IW<      0   0%   0% [rkvenc]
+   52     2 root     IW<      0   0%   0% [iommu_wq]
+   53     2 root     SW       0   0%   0% [irq/37-ffbb0000]
+   54     2 root     SW       0   0%   0% [hwrng]
+   55     2 root     SW       0   0%   0% [irq/31-rockchip]
+   58     2 root     IW       0   0%   0% [kworker/1:3]
+   59     2 root     IW<      0   0%   0% [mmc_complete]
+   62     2 root     IW<      0   0%   0% [ipv6_addrconf]
+   63     2 root     SW<      0   0%   0% [krfcommd]
+   66     2 root     SW       0   0%   0% [irq/34-rga]
+   71     2 root     IW<      0   0%   0% [kworker/0:2H-mm]
+   72     2 root     SW       0   0%   0% [jbd2/mmcblk0p1-]
+   73     2 root     IW<      0   0%   0% [ext4-rsv-conver]
+   74     2 root     IW<      0   0%   0% [kworker/1:2H]
+   77     2 root     IW<      0   0%   0% [ext4-rsv-conver]
+   91     2 root     IW<      0   0%   0% [ext_eventd]
+  172     2 root     IW<      0   0%   0% [kworker/u9:0-hc]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+Mem: 69204K used, 162300K free, 200K shrd, 1960K buff, 37396K cached
+CPU:   0% usr   1% sys   0% nic  97% idle   0% io   1% irq   0% sirq
+Load average: 0.01 0.03 0.00 1/114 272
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  209     1 root     S    69628  30%   1% /usr/bin/aa-proxy-rs
+   93     2 root     SW       0   0%   1% [dhd_dpc]
+  272   249 root     R     2820   1%   1% top -b -n 5 -d 1
+  226   201 root     S    51576  22%   0% /usr/bin/swupdate -e stable part2 -f /etc/swupdate.cfg -w -r /var/www/swupdate -p 8080
+  201     1 root     S    51576  22%   0% /usr/bin/swupdate -e stable part2 -f /etc/swupdate.cfg -w -r /var/www/swupdate -p 8080
+  182     1 root     S     8740   4%   0% hostapd -B -t -f /var/log/hostapd /var/run/hostapd.conf
+  153     1 root     S     4916   2%   0% /usr/libexec/bluetooth/bluetoothd -n
+  144     1 dbus     S     2976   1%   0% /usr/bin/dbus-daemon --system --syslog
+    1     0 root     S     2820   1%   0% init
+  249   248 root     S     2820   1%   0% -sh
+  108     1 root     S     2820   1%   0% /sbin/syslogd -n
+  112     1 root     S     2820   1%   0% /sbin/klogd -n
+  219     1 root     S     2820   1%   0% /sbin/getty -L ttyS2 0 vt100
+  138   137 root     S     2632   1%   0% /usr/sbin/haveged -w 1024 -r 0
+  197     1 nobody   S     2568   1%   0% /usr/sbin/dnsmasq --pid-file=/var/run/dnsmasq.pid
+  248   193 root     S     2536   1%   0% /usr/sbin/dropbear -b /etc/issue -R -2 9
+  193     1 root     S     2536   1%   0% /usr/sbin/dropbear -b /etc/issue -R
+  137     1 root     S     2052   1%   0% /usr/sbin/haveged -w 1024 -r 0
+  216   201 root     S     1952   1%   0% /usr/bin/swupdate-progress -w -r
+  132     1 root     S     1804   1%   0% /usr/bin/brcm_patchram_plus --bd_addr ee:9d:b1:97:cf:0e --enable_hci --no2bytes --use_baudrate_for_download --tosleep 200000 --baudrate 1500000 --patchram /system/etc/firmware/ap6255.hcd /dev/ttyS0
+   56     2 root     SW       0   0%   0% [irq/32-rockchip]
+   95     2 root     SW       0   0%   0% [dhd_rxf]
+   92     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  161     2 root     IW       0   0%   0% [kworker/u8:2-us]
+  245     2 root     SW       0   0%   0% [irq/55-dwc3]
+   31     2 root     IW       0   0%   0% [kworker/u8:1-us]
+   57     2 root     IW       0   0%   0% [kworker/1:2-pm]
+   60     2 root     IW<      0   0%   0% [kworker/1:1H-kb]
+   61     2 root     IW<      0   0%   0% [kworker/0:1H-mm]
+   10     2 root     IW       0   0%   0% [rcu_preempt]
+  173     2 root     IW       0   0%   0% [kworker/0:2-eve]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   33     2 root     IW       0   0%   0% [kworker/0:1-eve]
+   50     2 root     IW       0   0%   0% [kworker/1:1-eve]
+   76     2 root     SW       0   0%   0% [jbd2/mmcblk0p3-]
+  174     2 root     IW<      0   0%   0% [kworker/u9:1-hc]
+  175     2 root     IW<      0   0%   0% [kworker/u9:2-hc]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     IW<      0   0%   0% [rcu_gp]
+    4     2 root     IW<      0   0%   0% [rcu_par_gp]
+    5     2 root     IW       0   0%   0% [kworker/0:0-eve]
+    6     2 root     IW<      0   0%   0% [kworker/0:0H-mm]
+    7     2 root     IW       0   0%   0% [kworker/u8:0-us]
+    8     2 root     IW<      0   0%   0% [mm_percpu_wq]
+   11     2 root     IW       0   0%   0% [rcu_sched]
+   12     2 root     IW       0   0%   0% [rcu_bh]
+   13     2 root     SW       0   0%   0% [migration/0]
+   14     2 root     SW       0   0%   0% [cpuhp/0]
+   15     2 root     SW       0   0%   0% [cpuhp/1]
+   16     2 root     SW       0   0%   0% [migration/1]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   18     2 root     IW       0   0%   0% [kworker/1:0-pm]
+   19     2 root     IW<      0   0%   0% [kworker/1:0H-kb]
+   20     2 root     PW       0   0%   0% [cpuhp/2]
+   21     2 root     PW       0   0%   0% [migration/2]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   23     2 root     IW       0   0%   0% [kworker/2:0]
+   24     2 root     IW<      0   0%   0% [kworker/2:0H]
+   25     2 root     PW       0   0%   0% [cpuhp/3]
+   26     2 root     PW       0   0%   0% [migration/3]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+   28     2 root     IW       0   0%   0% [kworker/3:0]
+   29     2 root     IW<      0   0%   0% [kworker/3:0H]
+   30     2 root     SW       0   0%   0% [kdevtmpfs]
+   32     2 root     SW       0   0%   0% [rcu_tasks_kthre]
+   34     2 root     SW       0   0%   0% [oom_reaper]
+   35     2 root     IW<      0   0%   0% [writeback]
+   36     2 root     SW       0   0%   0% [kcompactd0]
+   37     2 root     SWN      0   0%   0% [ksmd]
+   38     2 root     IW<      0   0%   0% [crypto]
+   39     2 root     IW<      0   0%   0% [kblockd]
+   40     2 root     IW<      0   0%   0% [devfreq_wq]
+   41     2 root     SW       0   0%   0% [watchdogd]
+   42     2 root     IW<      0   0%   0% [cfg80211]
+   43     2 root     SW       0   0%   0% [kswapd0]
+   44     2 root     SW       0   0%   0% [irq/51-rockchip]
+   45     2 root     SW       0   0%   0% [irq/52-rockchip]
+   46     2 root     SW       0   0%   0% [irq/53-rockchip]
+   47     2 root     SW       0   0%   0% [irq/54-rockchip]
+   48     2 root     IW<      0   0%   0% [rkvdec]
+   49     2 root     SW       0   0%   0% [irq/35-ffb80000]
+   51     2 root     IW<      0   0%   0% [rkvenc]
+   52     2 root     IW<      0   0%   0% [iommu_wq]
+   53     2 root     SW       0   0%   0% [irq/37-ffbb0000]
+   54     2 root     SW       0   0%   0% [hwrng]
+   55     2 root     SW       0   0%   0% [irq/31-rockchip]
+   58     2 root     IW       0   0%   0% [kworker/1:3]
+   59     2 root     IW<      0   0%   0% [mmc_complete]
+   62     2 root     IW<      0   0%   0% [ipv6_addrconf]
+   63     2 root     SW<      0   0%   0% [krfcommd]
+   66     2 root     SW       0   0%   0% [irq/34-rga]
+   71     2 root     IW<      0   0%   0% [kworker/0:2H-mm]
+   72     2 root     SW       0   0%   0% [jbd2/mmcblk0p1-]
+   73     2 root     IW<      0   0%   0% [ext4-rsv-conver]
+   74     2 root     IW<      0   0%   0% [kworker/1:2H]
+   77     2 root     IW<      0   0%   0% [ext4-rsv-conver]
+   91     2 root     IW<      0   0%   0% [ext_eventd]
+  172     2 root     IW<      0   0%   0% [kworker/u9:0-hc]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+Mem: 69204K used, 162300K free, 208K shrd, 1960K buff, 37404K cached
+CPU:   0% usr   1% sys   0% nic  95% idle   0% io   0% irq   0% sirq
+Load average: 0.01 0.03 0.00 1/114 272
+  PID  PPID USER     STAT   VSZ %VSZ %CPU COMMAND
+  209     1 root     S    69628  30%   2% /usr/bin/aa-proxy-rs
+  272   249 root     R     2820   1%   1% top -b -n 5 -d 1
+   93     2 root     SW       0   0%   0% [dhd_dpc]
+   92     2 root     SW       0   0%   0% [dhd_watchdog_th]
+  245     2 root     SW       0   0%   0% [irq/55-dwc3]
+   10     2 root     IW       0   0%   0% [rcu_preempt]
+  226   201 root     S    51576  22%   0% /usr/bin/swupdate -e stable part2 -f /etc/swupdate.cfg -w -r /var/www/swupdate -p 8080
+  201     1 root     S    51576  22%   0% /usr/bin/swupdate -e stable part2 -f /etc/swupdate.cfg -w -r /var/www/swupdate -p 8080
+  182     1 root     S     8740   4%   0% hostapd -B -t -f /var/log/hostapd /var/run/hostapd.conf
+  153     1 root     S     4916   2%   0% /usr/libexec/bluetooth/bluetoothd -n
+  144     1 dbus     S     2976   1%   0% /usr/bin/dbus-daemon --system --syslog
+    1     0 root     S     2820   1%   0% init
+  249   248 root     S     2820   1%   0% -sh
+  108     1 root     S     2820   1%   0% /sbin/syslogd -n
+  112     1 root     S     2820   1%   0% /sbin/klogd -n
+  219     1 root     S     2820   1%   0% /sbin/getty -L ttyS2 0 vt100
+  138   137 root     S     2632   1%   0% /usr/sbin/haveged -w 1024 -r 0
+  197     1 nobody   S     2568   1%   0% /usr/sbin/dnsmasq --pid-file=/var/run/dnsmasq.pid
+  248   193 root     S     2536   1%   0% /usr/sbin/dropbear -b /etc/issue -R -2 9
+  193     1 root     S     2536   1%   0% /usr/sbin/dropbear -b /etc/issue -R
+  137     1 root     S     2052   1%   0% /usr/sbin/haveged -w 1024 -r 0
+  216   201 root     S     1952   1%   0% /usr/bin/swupdate-progress -w -r
+  132     1 root     S     1804   1%   0% /usr/bin/brcm_patchram_plus --bd_addr ee:9d:b1:97:cf:0e --enable_hci --no2bytes --use_baudrate_for_download --tosleep 200000 --baudrate 1500000 --patchram /system/etc/firmware/ap6255.hcd /dev/ttyS0
+   56     2 root     SW       0   0%   0% [irq/32-rockchip]
+   95     2 root     SW       0   0%   0% [dhd_rxf]
+  161     2 root     IW       0   0%   0% [kworker/u8:2-us]
+   31     2 root     IW       0   0%   0% [kworker/u8:1-us]
+   57     2 root     IW       0   0%   0% [kworker/1:2-pm]
+   60     2 root     IW<      0   0%   0% [kworker/1:1H-kb]
+   61     2 root     IW<      0   0%   0% [kworker/0:1H-mm]
+  173     2 root     IW       0   0%   0% [kworker/0:2-pm]
+    9     2 root     SW       0   0%   0% [ksoftirqd/0]
+   33     2 root     IW       0   0%   0% [kworker/0:1-eve]
+   50     2 root     IW       0   0%   0% [kworker/1:1-eve]
+   76     2 root     SW       0   0%   0% [jbd2/mmcblk0p3-]
+  174     2 root     IW<      0   0%   0% [kworker/u9:1-hc]
+  175     2 root     IW<      0   0%   0% [kworker/u9:2-hc]
+    2     0 root     SW       0   0%   0% [kthreadd]
+    3     2 root     IW<      0   0%   0% [rcu_gp]
+    4     2 root     IW<      0   0%   0% [rcu_par_gp]
+    5     2 root     IW       0   0%   0% [kworker/0:0-eve]
+    6     2 root     IW<      0   0%   0% [kworker/0:0H-mm]
+    7     2 root     IW       0   0%   0% [kworker/u8:0-us]
+    8     2 root     IW<      0   0%   0% [mm_percpu_wq]
+   11     2 root     IW       0   0%   0% [rcu_sched]
+   12     2 root     IW       0   0%   0% [rcu_bh]
+   13     2 root     SW       0   0%   0% [migration/0]
+   14     2 root     SW       0   0%   0% [cpuhp/0]
+   15     2 root     SW       0   0%   0% [cpuhp/1]
+   16     2 root     SW       0   0%   0% [migration/1]
+   17     2 root     SW       0   0%   0% [ksoftirqd/1]
+   18     2 root     IW       0   0%   0% [kworker/1:0-pm]
+   19     2 root     IW<      0   0%   0% [kworker/1:0H-kb]
+   20     2 root     PW       0   0%   0% [cpuhp/2]
+   21     2 root     PW       0   0%   0% [migration/2]
+   22     2 root     PW       0   0%   0% [ksoftirqd/2]
+   23     2 root     IW       0   0%   0% [kworker/2:0]
+   24     2 root     IW<      0   0%   0% [kworker/2:0H]
+   25     2 root     PW       0   0%   0% [cpuhp/3]
+   26     2 root     PW       0   0%   0% [migration/3]
+   27     2 root     PW       0   0%   0% [ksoftirqd/3]
+   28     2 root     IW       0   0%   0% [kworker/3:0]
+   29     2 root     IW<      0   0%   0% [kworker/3:0H]
+   30     2 root     SW       0   0%   0% [kdevtmpfs]
+   32     2 root     SW       0   0%   0% [rcu_tasks_kthre]
+   34     2 root     SW       0   0%   0% [oom_reaper]
+   35     2 root     IW<      0   0%   0% [writeback]
+   36     2 root     SW       0   0%   0% [kcompactd0]
+   37     2 root     SWN      0   0%   0% [ksmd]
+   38     2 root     IW<      0   0%   0% [crypto]
+   39     2 root     IW<      0   0%   0% [kblockd]
+   40     2 root     IW<      0   0%   0% [devfreq_wq]
+   41     2 root     SW       0   0%   0% [watchdogd]
+   42     2 root     IW<      0   0%   0% [cfg80211]
+   43     2 root     SW       0   0%   0% [kswapd0]
+   44     2 root     SW       0   0%   0% [irq/51-rockchip]
+   45     2 root     SW       0   0%   0% [irq/52-rockchip]
+   46     2 root     SW       0   0%   0% [irq/53-rockchip]
+   47     2 root     SW       0   0%   0% [irq/54-rockchip]
+   48     2 root     IW<      0   0%   0% [rkvdec]
+   49     2 root     SW       0   0%   0% [irq/35-ffb80000]
+   51     2 root     IW<      0   0%   0% [rkvenc]
+   52     2 root     IW<      0   0%   0% [iommu_wq]
+   53     2 root     SW       0   0%   0% [irq/37-ffbb0000]
+   54     2 root     SW       0   0%   0% [hwrng]
+   55     2 root     SW       0   0%   0% [irq/31-rockchip]
+   58     2 root     IW       0   0%   0% [kworker/1:3]
+   59     2 root     IW<      0   0%   0% [mmc_complete]
+   62     2 root     IW<      0   0%   0% [ipv6_addrconf]
+   63     2 root     SW<      0   0%   0% [krfcommd]
+   66     2 root     SW       0   0%   0% [irq/34-rga]
+   71     2 root     IW<      0   0%   0% [kworker/0:2H-mm]
+   72     2 root     SW       0   0%   0% [jbd2/mmcblk0p1-]
+   73     2 root     IW<      0   0%   0% [ext4-rsv-conver]
+   74     2 root     IW<      0   0%   0% [kworker/1:2H]
+   77     2 root     IW<      0   0%   0% [ext4-rsv-conver]
+   91     2 root     IW<      0   0%   0% [ext_eventd]
+  172     2 root     IW<      0   0%   0% [kworker/u9:0-hc]
+  181     2 root     IW<      0   0%   0% [dhd_eventd]
+
+                    CPU0       CPU1       CPU2       CPU3       
+          HI:          4          0          0          0
+       TIMER:      31381      23860          0          0
+      NET_TX:        171       2989          0          0
+      NET_RX:       9198       1077          0          0
+       BLOCK:          0          0          0          0
+    IRQ_POLL:          0          0          0          0
+     TASKLET:      56806          0          0          0
+       SCHED:      20860      18146          0          0
+     HRTIMER:          0          0          0          0
+         RCU:       3116       7708          0          0
+           CPU0       CPU1       
+ 19:      27719      13079     GIC-0  27 Level     arch_timer
+ 21:      30978      24125     GIC-0  56 Level     rk_timer
+ 22:          0          0     GIC-0 155 Level     arm-pmu
+ 23:          0          0     GIC-0 156 Level     arm-pmu
+ 24:          0          0     GIC-0 157 Level     arm-pmu
+ 25:          0          0     GIC-0 158 Level     arm-pmu
+ 26:          0          0     GIC-0  33 Level     ff4e0000.dma-controller
+ 27:          0          0     GIC-0  34 Level     ff4e0000.dma-controller
+ 28:       2029          0     GIC-0  44 Level     ttyS0
+ 29:         72          0     GIC-0  46 Level     ttyS2
+ 30:          0          0     GIC-0  72 Level     ff5e0000.saradc
+ 31:          0          0     GIC-0  71 Level     rockchip_thermal
+ 32:      28814          0     GIC-0 145 Level     rockchip_thermal
+ 34:          0          0     GIC-0  94 Level     rga
+ 35:          0          0     GIC-0 103 Level     ffb80000.rkvdec
+ 36:          0          0     GIC-0 104 Level     ffb80480.iommu
+ 37:          0          0     GIC-0 100 Level     ffbb0000.rkvenc
+ 38:          0          0     GIC-0 101 Level     ffbb0f00.iommu
+ 39:          0          0     GIC-0 102 Level     ffbb0f00.iommu
+ 40:       6867          0     GIC-0 110 Level     dw-mci
+ 41:      56668          0     GIC-0 109 Level     dw-mci
+ 42:          0          0     GIC-0 112 Level     rksfc
+ 44:          0          0     GIC-0 114 Level     ehci_hcd:usb1
+ 45:          0          0     GIC-0 115 Level     ohci_hcd:usb2
+ 51:          0          0     GIC-0 149 Level     rockchip_usb2phy
+ 52:          0          0     GIC-0 148 Level     rockchip_usb2phy_id
+ 53:          1          0     GIC-0 151 Level     rockchip_usb2phy
+ 54:          0          0     GIC-0 150 Level     rockchip_usb2phy
+ 55:      17342          0     GIC-0 117 Level     dwc3
+ 56:          0          0     gpio3   4 Edge      bt_default_wake_host_irq
+ 57:          0          0     gpio3  24 Edge      GPIO Key F15
+ 58:       5683          0     gpio1  25 Level     bcmsdh_sdmmc
+ 59:          0          0     gpio3  25 Edge      GPIO Key F16
+IPI0:          0          0  CPU wakeup interrupts
+IPI1:       3589       1252  Timer broadcast interrupts
+IPI2:      19728      67673  Rescheduling interrupts
+IPI3:        148         63  Function call interrupts
+IPI4:          0          0  CPU stop interrupts
+IPI5:         68          3  IRQ work interrupts
+IPI6:          0          0  completion interrupts
+Err:          0
+phy#0
+	Interface wlan0
+		ifindex 3
+		wdev 0x1
+		addr a8:41:f4:78:72:2d
+		ssid aa-proxy
+		type AP
+		txpower 31.00 dBm
+Interface wlan0
+	ifindex 3
+	wdev 0x1
+	addr a8:41:f4:78:72:2d
+	ssid aa-proxy
+	type AP
+	wiphy 0
+	txpower 31.00 dBm
+Not connected.

@@ -1,0 +1,72 @@
+# Auszug: strings MediaHandler (CD/ATAPI-Zweig), aus EXTBIN_APPS.bin P0879D
+ %s - received MH_ATAPI_POWER_ON_EV
+ %s - HISIP version response from 0x%02x ver %d, rev %d
+ %s - HISIP version response sent to 0x%02x
+ %s - eject REQ from VIP
+ %s - closing down main ATAPI thread
+ %s: EIDE_Devi_Get_Media_Disk_ID() failed
+ %s - CD/DVD media Disk ID:%u
+ %s: EIDE_Devi_Get_Media_Type() failed
+ /cd/VCD
+ /cd/MPEGAV
+ /cd/SVCD
+ /cd/MPEG2
+ /cd/VIDEO_TS/VIDEO_TS.IFO
+ /cd/VIDEO_TS/VTS_01_1.VOB
+ /cd/VIDEO_TS
+ /cd/AUDIO_TS/AUDIO_PP.IFO
+ /cd/AUDIO_TS/AUDIO_TS.IFO
+ /cd/AUDIO_TS
+ MH_ATAPI_Get_Media_Info - EIDE DevCls:%d Mode:%d MType:%d, ENCO: 0x%x
+ %s - couldn't get status info
+ %s - received EJECT event - sending unlock request
+ %s - received EJECT event - calling eject
+ %s - received EJECT event - enqueueing eject
+ Process_ATAPI_Main_State_Media_In - EV: %s, was_ready: %s, ejecting: %s, ejected %s
+ %s - received MH_ATAPI_STOP_CANCEL
+ %s - received MH_ATAPI_STOP
+ Process_ATAPI_Main_State_Media_Blocked - EV: %s, was_ready: %s, ejecting: %s, ejected %s
+ Process_ATAPI_Main_State_Media_Ready - EV: %s, was_ready: %s, ejecting: %s, ejected %s
+ Process_ATAPI_Main_State_Media_Crank - EV: %s, was_ready: %s, ejecting: %s, ejected %s
+ %s - sending unlock request
+ Process_ATAPI_Main_State_Media_Ejecting - EV: %s, was_ready: %s, ejecting: %s, ejected %s
+ %s - all locks removed, EJECTING
+ %s - HISPI version response from 0x%02x
+ %s - eject timer expired, EJECTING
+ %s - INITIAL STATE: %s
+ Process_ATAPI_Main_State_Unknown - EV: %s, was_ready: %s, ejecting: %s, ejected %s
+ %s - enqueued power req %d
+ %s - CD control owner (0x%x)
+ %s - CD CONTROL request sent to VIP
+ %s - CD CONTROL response from 0x%02x status %d
+ %s - eject REQ from VIP - queue request
+ %s - NEW STATE: %s
+ %s - CD Ejection timeout: %u
+ %s: SAL_Create_Queue() for ATAPI thread failed
+ %s: SAL_Create_Timer() for ATAPI thread failed
+ %s - failed to subscribe for EV_SHUTDOWN_APP event in ProcessManager
+ %s - failed to unsubscribe for EV_SHUTDOWN_APP and EV_APP_EXIT events in ProcessManager
+ %s - main ATAPI thread shutting down
+ %s - attempt to mount %s
+ format=udf:joliet:rrip:iso9660e:iso9660:audio,verify=?none,charset=cp
+ format=udf:joliet:rrip:iso9660e:iso9660:audio,verify=?none,charset=ibm
+ %s: params = %s
+ /dev/cdd0
+ %s - mounting raw device in UDF failed %d (%s) - re-try UDF
+ %s - mounting raw device in UDF failed %d (%s)
+ %s - mount path %s unavailable %d (%s)
+ %s - %s mounted as %s in UDF
+ %s - mounting raw device in ISO failed %d (%s) - re-try ISO
+ %s - mounting raw device in ISO failed %d (%s) - give up
+ %s - mount path %s unavailable %d (%s)!!!
+ %s - %s mounted as %s in ISO
+ %s - %s mount FAILED!!!
+ %s - CD/DVD mount operation aborted
+ %s - NO CD mount directory at root: %s!
+ %s - dev status: %d, partitions count: %u
+ %s - CD/DVD scan begun
+ %s - scan completed with status: %u
+ %s - scan thread ready
+ %s - received device content mount request
+ %s - received scanning device content request
+ %s - ATAPI scanning thread closing down

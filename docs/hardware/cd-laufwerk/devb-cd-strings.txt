@@ -1,0 +1,421 @@
+# Auszug: strings devb-cd (aus EXTBIN_APPS.bin, P0879D), sha256 a192a9a2ca10039499a381a7cd0f6da4ffc2b4599a32629974a945d444779435
+# gefiltert auf Hardware-, Protokoll- und SCSI-relevante Zeilen
+ ahead=[8 ... 32]		 set number of sectors read ahead, by default 32 sectors
+ cache=[32 ... 512]		 set number of slots for internal cache, by default 480
+ cache_bl_size=[0 ... 512]	 set number of sectors that are reserved for one block
+ cache_blocks=[1 ... 16]	 set number of blocks on disc for caching
+ force				 force setting of reading speed
+ speed=[1,2,4,6]		 set deck reading speed
+ spin=[30 ... 1200]		 set spinning timeout in seconds, by default 120 seconds
+ verify				 enable additional verification for read sectors
+!"CACHE: can not find sector to delete - read ahead is bigger than cache\n"
+!cache->nb_inodes
+/dev/i2c3
+CACHE: can not find sector to delete - some cache parameters are invalid
+CDDM mutex lock failed at line %d
+CDDM mutex unlock failed at line %
+CDDM: -> DMA OVER error
+CDDM: -> FIFO OVER error
+CDDM: -> MISS error
+CDDM:ECC fixed %d:%d:%d (%d)
+CDDM:play req in cache
+CDDM:play req in cache -> ECC error %d:%d:%d (%d)
+CDDM:play req in cache -> TIMEOUT
+CDDM:play req in idle
+CDDM:play req in read -> ECC error %d:%d:%d (%d)
+CDDM:play req in read -> TIMEOUT
+CDDM_ERROR_DMA_OVERFLOW skipped in CACHE
+CDDM_ERROR_DMA_OVERFLOW skipped in READ
+CDED STARTED
+CDED_Arm
+CDED_Configure
+CDED_Configure: DMA (buffer %d) ID 0x%08X
+CDED_Configure: InterruptAttach failed
+CDED_Get_Sector
+CDED_Init: context alloc failed
+CDED_Init: mmap EDMA failed
+CDED_Init: mmap MCASP failed
+CDED_Print_Regs
+CDED_Start
+CDED_Start: EMR on 0x%08X
+CDED_Start: SER on 0x%08X
+CDED_Stop
+CDED_Uninit
+CDM8_Check_Data
+CDM8_Cmd_Create_TOC
+CDM8_Cmd_Eject
+CDM8_Cmd_FF
+CDM8_Cmd_FF_At
+CDM8_Cmd_FR
+CDM8_Cmd_FR_At
+CDM8_Cmd_Load
+CDM8_Cmd_Park
+CDM8_Cmd_Park()
+CDM8_Cmd_Pause
+CDM8_Cmd_Pause_At
+CDM8_Cmd_Pause_Track
+CDM8_Cmd_Play
+CDM8_Cmd_Play_Track
+CDM8_Cmd_Run
+CDM8_Cmd_Set_OTP
+CDM8_Cmd_Start
+CDM8_Cmd_Stop
+CDM8_Cmd_Truck_Down
+CDM8_Cmd_Truck_Up
+CDM8_Cmd_Write
+CDM8_Cmd_Write: send 0x%02x 0x%02x
+CDM8_Get_Capabilities
+CDM8_Get_Deck_Info
+CDM8_Get_FS
+CDM8_Get_FS %d
+CDM8_Get_Full_Soft_Version
+CDM8_Get_New_Media
+CDM8_Get_Play_Offset
+CDM8_Get_Play_Speed
+CDM8_Init: context alloc failed
+CDM8_Message_Handler
+CDM8_Play_A_Time
+CDM8_Request_Compressed_TOC
+CDM8_Request_Mechanism_State
+CDM8_Request_Media_Info
+CDM8_Request_Module_ID
+CDM8_Request_SubQ
+CDM8_Request_TOC
+CDM8_Request_Text_Track_Performer
+CDM8_Request_Text_Track_Title
+CDM8_STT: %d -> %d
+CDM8_Service_Disk_ID(), 0x%02x, 0x%02x
+CDM8_Service_Mechanism_State() BEG of media
+CDM8_Service_Mechanism_State() BEG of track
+CDM8_Service_Mechanism_State() END of media
+CDM8_Service_Mechanism_State() END of track
+CDM8_Service_Mechanism_State() ERROR status detected 0x%02X
+CDM8_Service_Mechanism_State() General ERROR
+CDM8_Service_Mechanism_State() HANDLE (0x%02X) IN
+CDM8_Service_Mechanism_State() HANDLE (0x%02X) loading
+CDM8_Service_Mechanism_State() state 0x%02x, status 0x%02x
+CDM8_Service_Mechanism_State() unknown state 0x%02X
+CDM8_Service_Medium_Info(), 0x%02x, 0x%02x
+CDM8_Service_Module_ID(): M10 !!!! detected SW ver. 0x%02X, mech conf 0x%02X (%c)
+CDM8_Service_Module_ID(): SW ver. 0x%02X, mech conf 0x%02X (%c)
+CDM8_Service_TOC_Info(), TOC OK
+CDM8_Service_TOC_Info(), TOC read error - end of TOC
+CDM8_Service_TOC_Info(), TOC read error - first track
+CDM8_Service_TOC_Info(), TOC read error - last track
+CDM8_Service_TOC_Info(), TOC read error - lead out area
+CDM8_Service_TOC_Info(), TOC read error - mutlisesion, not all tracks read
+CDM8_Service_TOC_Info(), TOC read error - track %d, toc state %d
+CDM8_Service_TOC_Info(), Total disk size %d [%d:%d:%d], toc state %d
+CDM8_Service_TOC_Info(), first track %d
+CDM8_Service_TOC_Info(), last track %d
+CDM8_Service_TOC_Info(), multisession disk %d
+CDM8_Service_TOC_Info(), multisession disk TRY
+CDM8_Service_TOC_Info(), track %d starts at %d [%d:%d:%d], type %s
+CDM8_Service_Text_Language() lang code 0x%02X, char code 0x%02X
+CDM8_Service_Text_Performer(): TRACK %d, PERF "%s"
+CDM8_Service_Text_Performer(): TRACK %d, no CDTEXT
+CDM8_Service_Text_Performer(): length %d
+CDM8_Service_Text_Title(): TRACK %d, TITLE "%s"
+CDM8_Service_Text_Title(): TRACK %d, no CDTEXT
+CDM8_Service_Text_Title(): length %d
+CDM8_Service_Time_Info(), track %d, mode 0x%02X, abs time %d:%d:%d, rel time %d:%d:%d >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+CDM8_Set_Parameters
+CDM8_Set_Play_Speed
+CDM8_Set_Track_Mode
+CDM8_Set_Track_Mode: %dx DATA
+CDM8_Set_Track_Mode: 1x CDDA
+CDM8_Timer_Event_Handler
+CDM_Scsi_Get_Configuration: OK
+CDM_Scsi_Get_Configuration: get conf, rt 0x%02x, feat_num 0x%04x, alloc_length %d
+CDM_Scsi_IO: SC_CD_SPEED >>>>>>>>>>>>>>>>>>>>>>>>>>>>
+CDM_Scsi_IO: SC_READ_FORMATED_CAPACITIES
+CDM_Scsi_Interpret_Error: %d
+CDM_Scsi_Interpret_Error: %s
+CDM_Scsi_Read_Format_Capacity: OK
+CDM_Scsi_Read_Format_Capacity: disk size in lba %d
+CDM_Scsi_Read_Format_Capacity: size %d
+CDM_Scsi_Read_Scheduled END
+CDM_Scsi_Read_Toc END
+CDM_Scsi_Read_Toc: RTOC_CNTL_FMT_SESSION
+CDM_Scsi_Read_Toc: RTOC_FMT_SESSION
+CDM_Scsi_Read_Toc: RTOC_FMT_SESSION first %d, last %d, first track in last %d @ %d
+CDROM: [I2C]: [%02d:%02d:%02d.%03d] %c:
+CD_DM_Flush_Cache: cache flushed
+CD_DM_Init: Error during cache initilization
+CD_DM_Thread_Startup_Func: CDDM thread starting
+CD_DM_Thread_Startup_Func: CDDM thread starting %d
+CD_ERROR_8V_DOWN_TIMEOUT
+CD_ERROR_I2C
+CD_HW_Arm_8V_Int
+CD_HW_Arm_CRQ_Int
+CD_HW_Check_8V_History
+CD_HW_Check_8V_Line
+CD_HW_Check_8V_Status
+CD_HW_Check_CRQ_Line
+CD_HW_Drive_Reset
+CD_HW_Drive_Reset: reset DONE!
+CD_HW_Init: POWER EN turned ON for CD drive!!!
+CD_HW_Init: board rev: 0x%04x, board type: 0x%04x, micro type: 0x%04x
+CD_HW_Init: board revision 0x%08x - RM will be used for I2C3
+CD_HW_Init: context alloc failed
+CD_HW_Init: external POWER EN for CD drive!!!
+CD_HW_Init: i2c RM open failed
+CD_HW_Init: i2c init failed
+CD_HW_Init: mmap gpio failed
+CD_HW_Init: unsuported HW (board type)!!!
+CD_HW_Init: unsuported HW (micro type)!!!
+CD_HW_Read_Message
+CD_HW_Send_Cmd
+CD_HW_Set_Drive
+CD_HW_Set_Drive: i2c locking driver failed
+CD_HW_Set_Drive: i2c setting speed failed %d
+CD_HW_Set_Drive: not supported address 0x%2.2x
+CD_HW_Uninit
+CD_SIM_Handle_Interrupt: CAM_SCSI_BUSY
+CD_SIM_Pulser: SIM_POWER pulse
+CD_Scsi_Devctl_Get_Dev_Serial_Number: disk id 0x%x
+CD_Scsi_IO END
+CD_Scsi_IO cmd 0x%2.2x
+CD_Scsi_IO: SC_CD_SCAN
+CD_Scsi_IO: SC_GET_CONFIGURATION
+CD_Scsi_IO: SC_INQUIRY
+CD_Scsi_IO: SC_MSENSE10
+CD_Scsi_IO: SC_PAUSE
+CD_Scsi_IO: SC_PLAY_MSF
+CD_Scsi_IO: SC_RD_CAP
+CD_Scsi_IO: SC_RD_SUBCH
+CD_Scsi_IO: SC_RD_TOC
+CD_Scsi_IO: SC_READ10
+CD_Scsi_IO: SC_READ_CD
+CD_Scsi_IO: SC_REMOVAL
+CD_Scsi_IO: SC_SPINDLE
+CD_Scsi_IO: SC_UNIT_RDY
+CD_Scsi_IO: command is not supported 0x%02x, 0x%02x
+CD_Scsi_IO: return CAM_PROVIDE_FAIL %s, %s, %s, %s
+CD_Scsi_Init: DM init failed
+CD_Scsi_Init: EIDE_Dev_Run failed
+CD_Scsi_Init: control init failed
+CD_Scsi_Init: dev init failed
+CD_Scsi_Inquiry: END
+CD_Scsi_Inquiry: START
+CD_Scsi_Msense END
+CD_Scsi_Msense START page 0x%x
+CD_Scsi_Msense mode 01
+CD_Scsi_Msense mode 1d
+CD_Scsi_Msense mode 2a
+CD_Scsi_Padvance REGULAR OK
+CD_Scsi_Padvance SCAT/GAT
+CD_Scsi_Padvance failed
+CD_Scsi_Read !!!!!!!!!!!!!!!!!!!!!!      cam_dxfer_len < nblks * CDROM_COOKED_FRAME_SIZE
+CD_Scsi_Read END
+CD_Scsi_Read START
+CD_Scsi_Read: read sector %d, nb %d, size %d
+CD_Scsi_Read_Format_Capacity: Invalid
+CD_Scsi_Read_Format_Capacity: size 0 running
+CD_Scsi_Read_Scheduled
+CD_Scsi_Read_Scheduled END with failure
+CD_Scsi_Read_Scheduled START
+CD_Scsi_Read_Scheduled sector %d, nb %d
+CD_Scsi_Read_Toc START, format %d control format %d
+CD_Scsi_Read_Toc: format RTOC_FMT_CDTEXT length %d %d
+CD_Scsi_Read_Toc: format RTOC_FMT_TOC
+CD_Scsi_Read_Toc: length %d, nb packs %d
+CD_Scsi_Read_Toc: unsupported format %d
+CD_Scsi_Spindle: EJECT
+CD_Scsi_Spindle: LOAD
+CD_Scsi_Spindle: START
+CD_Scsi_Spindle: STOP
+CD_Scsi_Spindle: SYNCH request
+CD_Scsi_Spindle: asynch request
+CD_Scsi_Spindle_Scheduled: done with status %d
+CD_Scsi_Uninit: done
+CD_Sim_Action XPT_SCSI_IO, XPT 0x%2.2x, ccb 0x%2.2x
+CD_Start_CCB with XPT_SCSI_IO
+Control_Set_8V_Off
+Control_Set_8V_On
+Control_TOC_CCCD_Update() disk size %d new %d
+DMX9000_Check_Data
+DMX9000_Cmd_Abort: in progress
+DMX9000_Cmd_Done: DONE
+DMX9000_Cmd_Park
+DMX9000_Cmd_Park()
+DMX9000_Cmd_Run
+DMX9000_Cmd_Start
+DMX9000_Cmd_Wait_Done: 0x%x -> 0x%x DONE
+DMX9000_Cmd_Wait_Done: KEY DONE
+DMX9000_Cmd_Wait_Done: MS: 0x%x -> 0x%x DONE
+DMX9000_Cmd_Wait_Done: PL: 0x%x -> 0x%x DONE
+DMX9000_Cmd_Wait_Done: PS: 0x%x -> 0x%x DONE
+DMX9000_Cmd_Wait_Done: SR: 0x%x -> 0x%x DONE
+DMX9000_Cmd_Wait_Done: TM: 0x%x -> 0x%x DONE
+DMX9000_Cmd_Write
+DMX9000_Cmd_Write: DONE
+DMX9000_Cmd_Write: send 0x%02x 0x%02x
+DMX9000_Get_Capabilities
+DMX9000_Get_Deck_Info
+DMX9000_Get_FS
+DMX9000_Get_FS %d
+DMX9000_Get_New_Media
+DMX9000_Get_Play_Offset
+DMX9000_Get_Play_Speed
+DMX9000_Handle_Complete_Command: 0x%02X
+DMX9000_Handle_Error_Code() (0x%02X) %s
+DMX9000_Handle_Error_Monitoring_Status() (0x%02X)
+DMX9000_Handle_Error_Monitoring_Status_P1() C1: 0x%04X
+DMX9000_Handle_Error_Monitoring_Status_P1() C2: 0x%04X
+DMX9000_Handle_Mech_State() SET speed 0x%02X
+DMX9000_Handle_Mech_State() control ON
+DMX9000_Handle_Mech_State() disk Position (0x%02X) %s
+DMX9000_Handle_Medium_Info >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> CD  READY
+DMX9000_Handle_Medium_Info >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> request TOC (second time)
+DMX9000_Handle_Medium_Info() PS (0x%02X) %s
+DMX9000_Handle_Playback_Status() (0x%02X) set 0x%02X
+DMX9000_Handle_Playback_Status() overwrite playback (0x%02X) with old (0x%02X)
+DMX9000_Handle_Playback_Status() skip update for PLAYBACK_STOPPED (0x%02X)
+DMX9000_Handle_Playback_Status() skip update for RESMUE_STOP (0x%02X)
+DMX9000_Handle_Search_State() (0x%02X)
+DMX9000_Handler_DISCID() CD TEXT available %d
+DMX9000_Handler_DISCID() disk error code 0x%02X
+DMX9000_Handler_DISCID() media info 0x%02X
+DMX9000_Handler_DISCID() track nb 0x%02X
+DMX9000_Handler_DISCID() type 0x%02X, nb_text_block 0x%02X, lcode 0x%02X, ccode 0x%02X
+DMX9000_Handler_Disk_Driver: SET resume valid ^^^^^^^^^^^^^^^^^^^
+DMX9000_Handler_OID() DMX9000_D0_OPER_INFO - P-time %d:%d, A-time %d:%d, R-time %d:%d, tr nb %d, idx nb %d, type %d
+DMX9000_Handler_OID() DMX9000_D0_OPER_INFO - output mode 0x%02X
+DMX9000_Handler_OID() DMX9000_D0_OPER_INFO - use prohibited
+DMX9000_Handler_OID() DMX9000_D0_OPER_INFO: error 0x%02X, mech status 0x%02X, media info 0x%02X, playback status 0x%02X, search status 0x%02X, track info 0x%02X
+DMX9000_Handler_TFID(): LO: %d:%d:%d
+DMX9000_Handler_TFID(): Track %d (0x%02X): lba %d, (%d:%d:%d), type %d
+DMX9000_Handler_TFID(): Unconfirmed TOC in page %d
+DMX9000_Handler_Text_Info
+DMX9000_Handler_Text_Info() handle CDTEXT 0x%02X, track %d
+DMX9000_Handler_Text_Info() handle CDTEXT 0x%02X, track %d, expected track %d
+DMX9000_Handler_Text_Info() no CDTEXT %d
+DMX9000_Handler_Text_Info() request new page (%d) for track %d ARTIST
+DMX9000_Handler_Text_Info() request new page (%d) for track %d TITLE
+DMX9000_Init: context alloc failed
+DMX9000_Key_Cmd_Eject
+DMX9000_Key_Cmd_FF
+DMX9000_Key_Cmd_FF_At
+DMX9000_Key_Cmd_FF_Track %d != %d || %d:%d != %d:%d
+DMX9000_Key_Cmd_FR
+DMX9000_Key_Cmd_FR_At
+DMX9000_Key_Cmd_FR_Track %d != %d || %d:%d != %d:%d
+DMX9000_Key_Cmd_Load
+DMX9000_Key_Cmd_Pause
+DMX9000_Key_Cmd_Play
+DMX9000_Key_Cmd_Play_A_Time
+DMX9000_Key_Cmd_Play_Mode
+DMX9000_Key_Cmd_Play_Track
+DMX9000_Key_Cmd_Release
+DMX9000_Key_Cmd_Release_Head
+DMX9000_Key_Cmd_Set_OTP
+DMX9000_Key_Cmd_Stop
+DMX9000_Key_Cmd_Truck_Down
+DMX9000_Key_Cmd_Truck_Up
+DMX9000_Message_Handler
+DMX9000_Message_Handler() DMX9000_DISK_DRIVER_MSG - 0x%02x 0x%02x
+DMX9000_Message_Handler() DMX9000_KEY_RETURN_MSG - 0x%02x 0x%02x 0x%02x
+DMX9000_Message_Handler() DMX9000_LAST_MSG_REQ_MSG - 0x%02x 0x%02x
+DMX9000_Message_Handler() DMX9000_OPERATION_INFO_MSG - 0x%02x 0x%02x
+DMX9000_Message_Handler() DMX9000_SETTING_INFO_MSG - 0x%02x 0x%02x
+DMX9000_Message_Handler() DMX9000_TEST_MODE_MSG - 0x%02x 0x%02x
+DMX9000_Message_Handler() DMX9000_TEXT_DATA_MSG - 0x%02x 0x%02x
+DMX9000_Message_Handler() received data not consistent
+DMX9000_POWER_GO_OFF
+DMX9000_POWER_GO_ON
+DMX9000_POWER_OFF
+DMX9000_POWER_ON
+DMX9000_POWER_RESET
+DMX9000_POWER_UNKNOWN
+DMX9000_Power_ON: TOC !READY
+DMX9000_Power_ON: TOC READY
+DMX9000_Power_ON: wait for PLAYBACK_PAUSED
+DMX9000_Request_TOC
+DMX9000_Request_Text_Track_Performer
+DMX9000_Request_Text_Track_Title
+DMX9000_Reset
+DMX9000_Set_Mech: set track mode: 0x%02x
+DMX9000_Set_Play_Speed
+DMX9000_Set_Resume: resume NOT valid
+DMX9000_Set_Resume: resume valid
+DMX9000_Timer_Event
+DMX9000_Uninit
+Deck_M8_Service_Compressed_TOC(), Total disk size %d [%d:%d:%d]
+Deck_Message_Handler() DMX9000_TEST_MODE_MSG - 2xxx drive
+Deck_Message_Handler() DMX9000_TEST_MODE_MSG - 90xx drive
+Deck_Message_Handler() DMX9000_TEST_MODE_MSG - 91xx drive
+Deck_Message_Handler() DMX9000_TEST_MODE_MSG - mode 0x%02X, soft ver: %x,%x,%x,%x - %s, type 0x%02X
+Delphi SCSI HBA
+EDMA_DRAE0 0x%08X
+EDMA_DRAEH0 0x%08X
+EDMA_EER 0x%08X
+EDMA_EMR 0x%08X
+EDMA_ER 0x%08X
+EDMA_IER 0x%08X
+EDMA_IPR 0x%08X
+EDMA_SER 0x%08X
+EIDE_Dev_Control_Callback_Funct:: CD_EVT_POWER_STATE - sending pulse event() code 0x%8.8x, value %d, coid 0x%08x
+EIDE_Dev_Handle_Media_Content, create /dev/cdda0 device failed
+EIDE_Dev_IO_Devctl() - DCMD_EIDE_POWER_OFF
+EIDE_Dev_IO_Devctl() - DCMD_EIDE_POWER_ON/RUN
+EIDE_Dev_IO_Devctl() - DCMD_EIDE_POWER_STOP
+EIDE_Dev_Message_Handler: POWER value 0x%8.8x
+Handle_DETECT_State: drive not detected !!! 8V %d CRQ %d
+Handle_DM_ON_Event: disk size %d
+Handle_INIT_State: drive not detected !!! 8V %d CRQ %d
+Handle_Read_Error: CDDM_ERROR_CRC sector %d (%d)
+Handle_Read_Error: CDDM_ERROR_DMA/FIFO_OVERFLOW sector %d
+Handle_Read_Error: CDDM_ERROR_READ_TIMEOUT sector %d (%d)
+Handle_TDB_Sector_Event: mode 1 detected
+Handle_TDB_Sector_Event: mode 2F1 detected
+I8I1CDM8_Uninit
+POWER DOWN _____________________________
+POWER OFF WAIT %d
+POWER ON WAIT %d
+POWER UP ^^^^^^^^^^^^^^^^^^^^^^^
+POWER UP on timer check
+POWER still DOWN after %d s
+[SCSI] read %d(%d) time: [%lld s:%lld ms]
+[SCSI] read: new max time [%lld s:%lld ms]
+[SCSI] read: new min time [%lld s:%lld ms]
+^^^^^^^^^8V ON^^^^^^^^^^^^
+____________8V OFF_______________
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_control/build/../source/cd_control.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_control/build/../source/cd_control_HW.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_control/build/../source/cd_control_TOC.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_control/build/../source/cd_control_cdm8.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_control/build/../source/cd_control_cmd_queue.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_control/build/../source/cd_control_dxm9000.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_control/build/../source/cd_control_error_queue.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_control/build/../source/cd_control_thread.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_data/build/../source/cache.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_data/build/../source/cd_cded.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_data/build/../source/cd_data.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_mfs/build/../source/cd_mfs_cache.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_mfs/build/../source/cd_mfs_dev.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_sim/build/../source/cd_scsi.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/cd_sim/build/../source/cd_sim.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/eide_dev/build/../source/eide_dev.c
+c:/bd/MIB/SOP4.1/VAG_MIB20_STD_AP/sw/AP_CDDriver_MIB20_STD/eide_dev/build/../source/eide_rm.c
+cache
+cache_bl_size
+cache_blocks
+cd_HW_Read_Message(): I2C error getting first byte, status = %d
+cd_HW_Read_Message(): I2C error getting msg
+cd_HW_Send_Cmd: error writing data to i2c
+cd_HW_Send_Cmd: error writing data to i2c %d
+force
+i2c driver: priority %lu is out of range
+i2c-omap35xx:  Invalid bus speed(%d)
+iofunc_read_verify
+omap_i2c_recover: Release SDA line by sending %d SCK and a STOP
+omap_i2c_reset timed out: OMAP_I2C_SYSS %x, %x
+omap_i2c_reset: Bus busy after reset, try to recover it by sending SCK and STOP on the bus
+omap_i2c_reset: Bus still busy after bus recovering
+omap_i2c_reset: Can not recover SDA line from low level
+omap_i2c_reset: reset I2C interface failed
+omap_i2c_wait_status: PID_%d %s(%d), dev->status %x, stat reg %x
+omap_options: parse I2C option failed
+usage: devb-eide_ehu4 cdm [option[=value]],[option[=value]]
+verify
