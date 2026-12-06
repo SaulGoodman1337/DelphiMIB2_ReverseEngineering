@@ -187,10 +187,10 @@ Stand 05.12. 21:00 MEZ. Diese Zeilen ersetzen bei Widerspruch ältere Zeilen obe
 | HMI-Jar-Installation / Größenprüfung | erledigt | boot.log b1–b4 | Update per Größenabweichung mit 4514944e prüfen |
 | aakeys v4.1 (MEDIA, RADIO) | erledigt | aakeys.log b2 Regel 1/3 | RADIO=radio+aa:65539 mit 4514944e testen |
 | aaradio v3.4 | läuft, Neu-Tunen bei jeder AA-Sitzung | 15× `tune 104.7` | aaradio v3.6 fertig (Jar 7211c8fb, Warteschlange) |
-| App-Link / Flash über Tunnel | **Fehler, Diagnose geplant** | kein aalink.log, 2114× „unexpected message on channel 0" | **Ursache gefunden**: Wrapper nur in Sitzung 1. RC57-AA7B (0c27386, sha 20993ee6) fertig, in Paket-Warteschlange |
+| App-Link / Flash über Tunnel | **gelöst** (Daniel 06.12.2026: Flash über den Tunnel erfolgreich getestet) | früher: 2114× „unexpected message on channel 0" | Ursache war der Wrapper nur in Sitzung 1; behoben mit RC57-AA7B (0c27386, sha 20993ee6), im Release enthalten |
 | btaudio (Breitband) / PAN-Patch | **nie aktiv** (pspatch blockiert); PAN lief nie (pan0 nie UP) | btaudio.log alle Starts | Daniel 05.12. 21:07: PAN-Patch raus (S4), an Paket-Warteschlange |
 | Rückfahrlinien Richtung (sign=-1) | **erledigt** (Daniel 05.12. 21:07: „stimmen") | rvcdyn-native.log | Feinheiten später (zurückgestellt) |
-| App-Flash über Tunnel | Test lief im Stand 16:55–17:22 (Daniel bestätigt) | 2114× unexpected ch0 ab 17:05 | RC57-AA7B behebt es (S3, Warteschlange), Test nach nächster Fahrt |
+| App-Flash über Tunnel | **gelöst** (Daniel 06.12.2026: erfolgreich getestet, 05.12. Stand-Test hatte noch den alten Wrapper) | 2114× unexpected ch0 ab 17:05 (alt) | RC57-AA7B behebt es, bestätigt |
 | HERE-Tempolimit mit OSM-Rückfall | freigegeben (A1), **gesammelt, nicht gebaut** | ACP 5208879/ac19b4c/16eadc8, Doku 5c54583, HereGateTest grün | wartet auf Bauanweisung App 1.0.32 |
 | App A3 (Radio im Hotspot finden) / A4 (Handy-Akku über Link) | nicht angefangen, nicht freigegeben | Plan 05.12. | Freigabe Daniel |
 | VZE App → MX+ → Kombi | **funktioniert** | trafficSignOne 7/11/15/21 = 30/50/70/100 | – |
