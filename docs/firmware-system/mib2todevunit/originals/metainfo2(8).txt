@@ -1,0 +1,1505 @@
+[common]
+Release = "MST2_EU_VW_P0879D"
+MUVersion = "0879"
+Vendor = "DELPHI"
+Variant = "17268"
+Variant2 = "17245"
+Variant3 = "17250"
+Region = "Europe"
+checkIfNotEqual = "true"
+skipMetaChecksum = "true"
+MetafileChecksum = "fed6707a52103cc91412eb1bfe558da7cb9542c2"
+
+[MMC01]
+VendorInfo = "Delphi"
+DeviceDescription = "AP"
+DeviceRelease = "2041"
+
+[MMC01\tools\1\default\File]
+Source = "mmc.ini"
+FileSize = "992"
+Destination = ""
+Version = "1"
+DisplayName = "Ini File"
+UpdateOnlyExisting = "true"
+Checksum = "b1d87719ff8216524e648bee368d7d0440ed89c1"
+
+[MMC01\EXTBIN_APPS\1\default\File]
+Source = "EXTBIN_APPS.bin"
+FileSize = "289656457"
+Version = "2041"
+DisplayName = "EXTBIN_APPS"
+Destination = "/extbin/apps.bak/"
+DeleteDestinationDirBeforeCopy = "True"
+InstalledComponent = "sds_hmi"
+InstalledVersion = "29.319.112"
+InstalledComponent1 = "sds_asr"
+InstalledVersion1 = "1.0.0"
+InstalledComponent2 = "sds_tts"
+InstalledVersion2 = "1.0.0"
+Checksum = "f9e28b1c92ba57ac5fb64c24f867f06bd4464faa"
+
+[MMC01\EXTBIN_SKIN1\1\default\File]
+Source = "EXTBIN_SKIN1.bin"
+FileSize = "33426709"
+Version = "2041"
+DisplayName = "EXTBIN_SKIN1"
+Destination = "/extbin/apps.bak/extbin/apps.tmp/hmi/Resources/skin1"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "dc4535599e4d8abdcf0ee461612b69c7cb438937"
+
+[MMC01\EXTBIN_SKIN4\1\default\File]
+Source = "EXTBIN_SKIN4.bin"
+FileSize = "33433192"
+Version = "2041"
+DisplayName = "EXTBIN_SKIN4"
+Destination = "/extbin/apps.bak/extbin/apps.tmp/hmi/Resources/skin4"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "a4d399b34f1bce15c2cddbe1116a7d7d91bbdc44"
+
+[MMC01\EXTBIN_SKIN5\1\default\File]
+Source = "EXTBIN_SKIN5.bin"
+FileSize = "34057711"
+Version = "2041"
+DisplayName = "EXTBIN_SKIN5"
+Destination = "/extbin/apps.bak/extbin/apps.tmp/hmi/Resources/skin5"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "b1de1fb985a6bf66d887e05ef35d3c6e0a71e7dc"
+
+[MMC01\EXTBIN_SKIN6\1\default\File]
+Source = "EXTBIN_SKIN6.bin"
+FileSize = "34010102"
+Version = "2041"
+DisplayName = "EXTBIN_SKIN6"
+Destination = "/extbin/apps.bak/extbin/apps.tmp/hmi/Resources/skin6"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "05545e43762010ee7979747eb8a8edefceac8ff4"
+
+[MMC01\EXTBIN_SKIN8\1\default\File]
+Source = "EXTBIN_SKIN8.bin"
+FileSize = "33955705"
+Version = "2041"
+DisplayName = "EXTBIN_SKIN8"
+Destination = "/extbin/apps.bak/extbin/apps.tmp/hmi/Resources/skin8"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "3a5e84497d1268c10dbb61df1def2eb0d5f01cd4"
+
+[AP_ZR_NAV2]
+VendorInfo = "Delphi"
+DeviceDescription = "AP"
+DeviceRelease = "2041"
+
+[AP_ZR_NAV2\IPL\1\default\Bootloader]
+ValidValueAdr = "0x8000"
+ImageStartAdr = "0x0"
+CRC32 = "0x8AE3D9E8"
+FileName = "IPL.bin"
+FileSize = "131072"
+Version = "101"
+AppName = "IPL"
+Checksum = "3f04f9770052937a34cc4ee0d4fa186fb3b7738b"
+
+[AP_ZR_NAV2\BOOT1\1\default\Application]
+ValidValueAdr = "0x20000"
+ImageStartAdr = "0x20000"
+CRC32 = "0xB707FF6"
+FileName = "BOOT1.bin"
+FileSize = "65536"
+Version = "29"
+AppName = "BOOT1"
+Checksum = "9992753256a3e843b779845ae1b06888068849c7"
+
+[AP_ZR_NAV2\BOOT2\1\default\Application]
+ValidValueAdr = "0x30000"
+ImageStartAdr = "0x30000"
+CRC32 = "0xB1D9FB29"
+FileName = "BOOT2.bin"
+FileSize = "65536"
+Version = "29"
+AppName = "BOOT2"
+Checksum = "9c867477647e748636d2e6df9c60a53060d9b157"
+
+[AP_ZR_NAV2\VIP1\1\default\Application]
+ValidValueAdr = "0x40000"
+ImageStartAdr = "0x40000"
+CRC32 = "0x68563677"
+FileName = "VIP1.bin"
+FileSize = "2621440"
+Version = "1251"
+AppName = "VIP1"
+Checksum = "3815c2d2716436dd02bb37ac2091956a3cf60307"
+Checksum1 = "8a21ac077ee45faf530e671d01d48c85b6ba96ed"
+Checksum2 = "1a2fc06b8005d66673bbebd44dbbe906e41cac1e"
+Checksum3 = "d099fbe8773903bc891de7d94c79e0e95402da2c"
+Checksum4 = "92adcb5625cfd01f6e1b56c85d0006d2bbc70bc3"
+
+[AP_ZR_NAV2\VIP2\1\default\Application]
+ValidValueAdr = "0x2C0000"
+ImageStartAdr = "0x2C0000"
+CRC32 = "0xDF1659A9"
+FileName = "VIP2.bin"
+FileSize = "2621440"
+Version = "1251"
+AppName = "VIP2"
+Checksum = "2dd60e86baaae05fa512cff2117c67533b73f0f2"
+Checksum1 = "8a21ac077ee45faf530e671d01d48c85b6ba96ed"
+Checksum2 = "1a2fc06b8005d66673bbebd44dbbe906e41cac1e"
+Checksum3 = "d099fbe8773903bc891de7d94c79e0e95402da2c"
+Checksum4 = "92adcb5625cfd01f6e1b56c85d0006d2bbc70bc3"
+
+[AP_ZR_NAV2\DIAG\1\default\Application]
+ValidValueAdr = "0x540000"
+ImageStartAdr = "0x540000"
+CRC32 = "0x659DA12D"
+FileName = "DIAG.bin"
+FileSize = "524288"
+Version = "505"
+AppName = "DIAG"
+Checksum = "61fe66c8f966cb811925aae02f8400037eeec521"
+
+[AP_ZR_NAV2\EMB\1\default\Application]
+ValidValueAdr = "0x5C0000"
+ImageStartAdr = "0x5C0000"
+CRC32 = "0x955DEFD2"
+FileName = "EMB.bin"
+FileSize = "5898240"
+Version = "2041"
+AppName = "EMB"
+Checksum = "ea0c8f175609140edc456957dc3b2f22d2dcf490"
+Checksum1 = "60b30b34850e76f7b212d750ceb6260195beadfd"
+Checksum2 = "237f960631c1e0834762769d64a881da150342a7"
+Checksum3 = "42ad5f31a1955b470732854e9993969ab8c04f23"
+Checksum4 = "967ac7c327450f72ec96fdfbbbccd4dba1eb7d89"
+Checksum5 = "217bf21f340582109c8434b9204c9f38a1aa7760"
+Checksum6 = "78ebb8a097ea96f2a51e6165c276592bf5194146"
+Checksum7 = "f9c3065f8490d9cd583f8c87f4f6e16b17303ea1"
+Checksum8 = "13a184ec9e176371808938015111f8918cb4df7d"
+Checksum9 = "13a184ec9e176371808938015111f8918cb4df7d"
+Checksum10 = "13a184ec9e176371808938015111f8918cb4df7d"
+Checksum11 = "7e6591cd465cbb35d6d3446c5a83b46d30fafe95"
+
+[AP_ZR_NAV2\STDB\1\default\Application]
+ValidValueAdr = "0xB60000"
+ImageStartAdr = "0xB60000"
+CRC32 = "0x6370A34F"
+FileName = "STDB.bin"
+FileSize = "11010048"
+Version = "2041"
+AppName = "STDB"
+Checksum = "bfc4c6ea14ff1ea485ea2b47cd3c9347f46f09d7"
+Checksum1 = "6a521e1d2a632c26e53b83d2cc4b0edecfc1e68c"
+Checksum2 = "3a7fe00e079ba87046b8ce048d28669a1e41f2c8"
+Checksum3 = "02dca67800efc1a6cf8b8089d020ac865994aee6"
+Checksum4 = "69f097c1a0defbbe48945b7de3dd05d9d568dd6c"
+Checksum5 = "e4ec6099969b8cefc35ed37e26442b790d3a2f74"
+Checksum6 = "e5f0aa66c63cb3f4fc7c787206bba8272211abcc"
+Checksum7 = "efaa1d0837496e62e6c20a52f55a86a4ed9f702a"
+Checksum8 = "be2dd758f97769d17c2a647757e21a0022eb2ab1"
+Checksum9 = "9136834e68821f48dc6218786bd99c047db708b6"
+Checksum10 = "1333dc40159c8e353bac3070a233093ed69c0ef3"
+Checksum11 = "10fa1d4619e5487534923c13e5da86d2d7713203"
+Checksum12 = "b6c5b9cc6396e01ffed1e0030640755f86b2394f"
+Checksum13 = "6c905e4e737196343dcce5076affb1ece70d4932"
+Checksum14 = "c12cf980e5423438a99591d4bad669b3f7712dae"
+Checksum15 = "c63d0cf071d6b3276582cc6dab4f4244b0438632"
+Checksum16 = "13a184ec9e176371808938015111f8918cb4df7d"
+Checksum17 = "13a184ec9e176371808938015111f8918cb4df7d"
+Checksum18 = "13a184ec9e176371808938015111f8918cb4df7d"
+Checksum19 = "13a184ec9e176371808938015111f8918cb4df7d"
+Checksum20 = "13a184ec9e176371808938015111f8918cb4df7d"
+
+[AP_ZR_NAV2\STDF\1\default\Application]
+ValidValueAdr = "0x15E0000"
+ImageStartAdr = "0x15E0000"
+CRC32 = "0x4A17C917"
+FileName = "STDF.bin"
+FileSize = "10092544"
+Version = "2041"
+AppName = "STDF"
+Checksum = "1bc26c9b709706c3a9fd4644f70af594b14c1b89"
+Checksum1 = "8633a2011b00c09065214a037da314bff5a28860"
+Checksum2 = "6cba0f137e10a24e1b3d1de88f5caf15837cd159"
+Checksum3 = "11aac888391624990e36ac316dc27f4b3cb5bb1b"
+Checksum4 = "356707fa4656e0b1eea3342c5e175c6849b3c9dd"
+Checksum5 = "faa2365c85dd9d65cecc5358ae2fc61b84ce2589"
+Checksum6 = "c7c250a24333ba95c4d71ae97390cf7754f2bfcd"
+Checksum7 = "424b65bf561959374fbfdd425ac46cb2622018ec"
+Checksum8 = "9a06f2b6fcd4283276dea722223d528f0f1e3aec"
+Checksum9 = "3fbdc075e0568786118018f4735551609118b652"
+Checksum10 = "c1562fae115095d1439dcbc3fd8d54982b599478"
+Checksum11 = "956400b316b6947fb0ac179d8df347f3d192c603"
+Checksum12 = "048d4d3570b03d95118e66f6eb99eac5e953628a"
+Checksum13 = "401f78cf50b0bccf0b83cfeab1daf9f30094e4cb"
+Checksum14 = "d52d0fdcb5b6af1f8102e4bfac5b80efac57d947"
+Checksum15 = "50306f7608fbac7b41099f86b5de169d3dee020c"
+Checksum16 = "a9688b516517c951fac5f0d4b6f3f884dcb60127"
+Checksum17 = "1b6033c0929ebd5a576b46fe23dd23b47d3397be"
+Checksum18 = "048e095fa428125837cc59143c39807038f95458"
+Checksum19 = "6af8f02d5546860ea01c2efd1c8621e488b292de"
+
+[AP_ZR_NAV2\HOME\1\default\Application]
+ValidValueAdr = "0x1F80000"
+ImageStartAdr = "0x1F80000"
+CRC32 = "0xDDF9406A"
+FileName = "HOME.bin"
+FileSize = "524288"
+Version = "109"
+AppName = "HOME"
+Checksum = "f7c408d7218f29d02a3ad33c350763253fb0a61a"
+
+[SpeechData]
+VendorInfo = "Delphi"
+DeviceDescription = "Lang Package"
+DeviceRelease = "9999"
+
+[SpeechData\arw\0\default\Dir]
+Source = ""
+FileSize = "81825285"
+UpdateOnlyExisting = "false"
+Version = "1001"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/arw"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "01b138a5cc087cb9c4df98b9511ed47fa3f85adc"
+
+[SpeechData\cs-CZ\0\default\Dir]
+Source = ""
+FileSize = "3717640"
+UpdateOnlyExisting = "false"
+Version = "111"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/cs-CZ"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "791fefd4c08e1ca46775440c4526fe307d628abe"
+
+[SpeechData\czc\0\default\Dir]
+Source = ""
+FileSize = "87672464"
+UpdateOnlyExisting = "false"
+Version = "1121"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/czc"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "c660f59d5bd2361e95008e4ff6f8814314f2f191"
+
+[SpeechData\de-DE\0\default\Dir]
+Source = ""
+FileSize = "4220111"
+UpdateOnlyExisting = "false"
+Version = "101"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/de-DE"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "157329dc22af824d97e044c049858b57113df1de"
+
+[SpeechData\dun\0\default\Dir]
+Source = ""
+FileSize = "59948846"
+UpdateOnlyExisting = "false"
+Version = "1115"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/dun"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "0660d136f5893472e51d556184f3e300f124f507"
+
+[SpeechData\en-GB\0\default\Dir]
+Source = ""
+FileSize = "3501529"
+UpdateOnlyExisting = "false"
+Version = "111"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/en-GB"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "728364dc297274acec08d60af3e5ba8783fe0491"
+
+[SpeechData\en-US\0\default\Dir]
+Source = ""
+FileSize = "4190082"
+UpdateOnlyExisting = "false"
+Version = "101"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/en-US"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "a939bb2aafcd80ea56c96347f9aa93fcd66d1113"
+
+[SpeechData\eng\0\default\Dir]
+Source = ""
+FileSize = "171566314"
+UpdateOnlyExisting = "false"
+Version = "1122"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/eng"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "da249a8065cf8900045f04ee4e4d0677c1a8cfe3"
+
+[SpeechData\enu\0\default\Dir]
+Source = ""
+FileSize = "154382425"
+UpdateOnlyExisting = "false"
+Version = "1127"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/enu"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "f2d8470e378edc4f0a0ed53c9c679701f244c7f4"
+
+[SpeechData\es-ES\0\default\Dir]
+Source = ""
+FileSize = "3157885"
+UpdateOnlyExisting = "false"
+Version = "101"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/es-ES"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "979733024659f8deae69e52aa882aab58520e026"
+
+[SpeechData\es-MX\0\default\Dir]
+Source = ""
+FileSize = "3188301"
+UpdateOnlyExisting = "false"
+Version = "100"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/es-MX"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "7109d03ee922884ab41fdb807402bba90c701069"
+
+[SpeechData\fr-FR\0\default\Dir]
+Source = ""
+FileSize = "3379003"
+UpdateOnlyExisting = "false"
+Version = "101"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/fr-FR"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "8fb7627e37658ae4a28d79611f447d2c5eeeaa36"
+
+[SpeechData\frf\0\default\Dir]
+Source = ""
+FileSize = "123816111"
+UpdateOnlyExisting = "false"
+Version = "1119"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/frf"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "f51e4482af34778b81def663d80b02ab3eb979a4"
+
+[SpeechData\ged\0\default\Dir]
+Source = ""
+FileSize = "235473803"
+UpdateOnlyExisting = "false"
+Version = "1129"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/ged"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "556e9a94fbe8f11cb4f7afec42ef36a2e270a9ca"
+
+[SpeechData\it-IT\0\default\Dir]
+Source = ""
+FileSize = "3132100"
+UpdateOnlyExisting = "false"
+Version = "110"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/it-IT"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "665de5e47b88f2b00ef1715993a6da4def6a218a"
+
+[SpeechData\iti\0\default\Dir]
+Source = ""
+FileSize = "147621256"
+UpdateOnlyExisting = "false"
+Version = "1114"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/iti"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "663f23c9236f66f784df95cd52c686b475419118"
+
+[SpeechData\nl-NL\0\default\Dir]
+Source = ""
+FileSize = "3618747"
+UpdateOnlyExisting = "false"
+Version = "100"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/nl-NL"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "cd6ee3a1c8685775cdc404373baa37419de485f5"
+
+[SpeechData\non\0\default\Dir]
+Source = ""
+FileSize = "30773593"
+UpdateOnlyExisting = "false"
+Version = "1112"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/non"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "a2890a91a6fd3542e943f4356a25ee4b5913db1f"
+
+[SpeechData\pl-PL\0\default\Dir]
+Source = ""
+FileSize = "2033600"
+UpdateOnlyExisting = "false"
+Version = "100"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/pl-PL"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "bf9fb9934d1b41092f26e5b8457ac2684bfd8737"
+
+[SpeechData\plp\0\default\Dir]
+Source = ""
+FileSize = "50435770"
+UpdateOnlyExisting = "false"
+Version = "1121"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/plp"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "437cc99e1efecb46ff300f18067f7d2bc9afef61"
+
+[SpeechData\pt-BR\0\default\Dir]
+Source = ""
+FileSize = "3582967"
+UpdateOnlyExisting = "false"
+Version = "101"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/pt-BR"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "bfde749ec4cba7aabb466503fde61e5091f3a263"
+
+[SpeechData\pt-PT\0\default\Dir]
+Source = ""
+FileSize = "3375432"
+UpdateOnlyExisting = "false"
+Version = "111"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/pt-PT"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "810f908df13321b1a80584514e251c1362fc267b"
+
+[SpeechData\ptb\0\default\Dir]
+Source = ""
+FileSize = "82514200"
+UpdateOnlyExisting = "false"
+Version = "1112"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/ptb"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "fde823c40177c1c7041bb3187ea074606494f336"
+
+[SpeechData\ptp\0\default\Dir]
+Source = ""
+FileSize = "55149254"
+UpdateOnlyExisting = "false"
+Version = "1114"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/ptp"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "21b2677864c7371e6e2bed2c2c431275c813fbd4"
+
+[SpeechData\ru-RU\0\default\Dir]
+Source = ""
+FileSize = "5306329"
+UpdateOnlyExisting = "false"
+Version = "110"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/ru-RU"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "7aa5e8e38903252df35cbb4f7d8a3c5232b0e6d9"
+
+[SpeechData\rur\0\default\Dir]
+Source = ""
+FileSize = "56843653"
+UpdateOnlyExisting = "false"
+Version = "1116"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/rur"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "eed36ad44608b4672ad3e4c37af2efc190a804ee"
+
+[SpeechData\spe\0\default\Dir]
+Source = ""
+FileSize = "109957304"
+UpdateOnlyExisting = "false"
+Version = "1119"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/spe"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "15bfe50c2fda234efbed10d08a192cf754a64a08"
+
+[SpeechData\spm\0\default\Dir]
+Source = ""
+FileSize = "98456515"
+UpdateOnlyExisting = "false"
+Version = "1115"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/spm"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "b572bf2ac3df048b2b0f1441a02d38376aac58f3"
+
+[SpeechData\sv-SE\0\default\Dir]
+Source = ""
+FileSize = "4742950"
+UpdateOnlyExisting = "false"
+Version = "110"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/sv-SE"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "31332bc8c0a709c8ea893e4d7dab68208198ea4e"
+
+[SpeechData\sws\0\default\Dir]
+Source = ""
+FileSize = "53884023"
+UpdateOnlyExisting = "false"
+Version = "1114"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/sws"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "34619292c72249d96c3592d051431a0f7ea0753c"
+
+[SpeechData\tr-TR\0\default\Dir]
+Source = ""
+FileSize = "2102302"
+UpdateOnlyExisting = "false"
+Version = "100"
+RequiredComponent = "sds_asr"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/asr/tr-TR"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "69f3d4b6bffc74dfc451f76a2f44ac086daca52e"
+
+[SpeechData\trt\0\default\Dir]
+Source = ""
+FileSize = "46559828"
+UpdateOnlyExisting = "false"
+Version = "1116"
+RequiredComponent = "sds_tts"
+RequiredVersion = "1.0.0"
+Destination = "/lng/lng/tts/languages/trt"
+DeleteDestinationDirBeforeCopy = "true"
+Checksum = "c55bcafd54368b3a848b5bfaff6df1b2f1b7d08d"
+
+[StationLogo]
+VendorInfo = "Delphi"
+DeviceDescription = "Station Logo Database"
+DeviceRelease = "011010"
+
+[StationLogo\InfoFile\0\default\File]
+Source = "update.txt"
+FileSize = "79"
+Version = "011010"
+Destination = "/extbin/swdl/packages/StationLogo"
+Checksum = "b53aa1f2366102285f348530673a09feef8a6f9c"
+
+[StationLogo\StationLogo\0\default\File]
+Source = "STL_DB.sqlite"
+FileSize = "113930240"
+Version = "011010"
+Destination = "/lng/db/"
+DeleteDestinationDirBeforeCopy = "true"
+DisplayName = "Station Logo"
+Checksum = "ffdaf78733be6d3e53f26dc7354f77750ceb86df"
+Checksum1 = "e8a9660af62011d57493dfe3c81fb31ccda0c084"
+Checksum2 = "08355f66e29eb4702aa675cac25d90244f992e95"
+Checksum3 = "568e8a9c5bf659c72bf2bb49565dd872488c0ce4"
+Checksum4 = "8eb9ac36193f813f119d2972f2399f8e86eb707d"
+Checksum5 = "7fb31bd5a461702ad6c8bdaa659684ad9e74715e"
+Checksum6 = "afa3c4e42829f40bf67b52fdbcf45c20bb5a9625"
+Checksum7 = "71196158866f4e4e69258d05602306dabb472a5c"
+Checksum8 = "0d732dc765d72bcc6ab0e69c85433bff8f080b16"
+Checksum9 = "448df6a289cd2ccdf109528da410572ea5191348"
+Checksum10 = "6cbf4d38d896dc8530aef1f2503615c4b900c0f7"
+Checksum11 = "520c18a2bc93470d0155cd9de8d3677c52e57a45"
+Checksum12 = "1ac8c0640835b422b2cd82a29a0a3abcaad79baf"
+Checksum13 = "be7c8b1c4f47ac216ef30fb3a9cd9866fd3b0078"
+Checksum14 = "bbf1f3f30b7b2cfb148010cf5a3fbacafda792c4"
+Checksum15 = "5c29d0d554a131cd53a7fb919b70d6b519c8fd9f"
+Checksum16 = "ab956f41babc458cd9be43514f0eb71751345bb8"
+Checksum17 = "6410189f501f9c360b459eceb25fdc00385f47f1"
+Checksum18 = "4ff4a4e4bec93b05cbdfd4cb55ed830f01df5bdc"
+Checksum19 = "6458410850073c029cbb3ea077923f66f57256a8"
+Checksum20 = "1f8364ecaa5a0e1335972458f1de619b84ddb62b"
+Checksum21 = "3ce8633e4f6b6afa506cc1b2e24b281c5d7ddfdc"
+Checksum22 = "a312a1227c735e7573b4e33e71231354284b02ff"
+Checksum23 = "2688411222404613ab909e0e3779217b3453aa6d"
+Checksum24 = "b3a0a83bc7d075c3b323e9a16b0e65b4014805df"
+Checksum25 = "702804bf1c559d45bd4a687c777cc6138a81dbfd"
+Checksum26 = "5b7d99da3815ec725879d36a94c041f344207147"
+Checksum27 = "46d9c5d2b9489b06e26064eca051efbdd52b7dd7"
+Checksum28 = "8959214780bd93e25c3b16fd93ff55cba56a7085"
+Checksum29 = "fa5b03cf7ae3f28953e114504433e124210acd40"
+Checksum30 = "2ca5636e7e700b212d8832da7e7bacdea142c514"
+Checksum31 = "2802109c54cbbd0e423b76f09cfbf33c14c02b16"
+Checksum32 = "c3d84cfec8c21f11f224221d689cc2c35e88948e"
+Checksum33 = "b09290a3175042db91d34a8f8d1b3a523f44f22d"
+Checksum34 = "cab1e998c1960faf8d2ea33d33e69663ad36b160"
+Checksum35 = "494b8e577f23cb5b071e15f81ddf141d4d8de64a"
+Checksum36 = "babbe264ffec279c63cde469e74c3d3db48cdd3a"
+Checksum37 = "a39cdafb83e4f25c2e95965e0cf43a394b27800c"
+Checksum38 = "fc4f0c50d120a57a844936bab068e6df967fd3c1"
+Checksum39 = "40580c649fef436a8cb2333f0459e56c70a96ef3"
+Checksum40 = "e9c91a1a220e97310be84396adef9782ce5e1816"
+Checksum41 = "365e941b6276aa1dc03cbed2a97a00865ecc88bf"
+Checksum42 = "7b5a11cf9b9726e0de3269c5fef8fb78162e8d65"
+Checksum43 = "5229af46cd5a7f0432a1b15a8bcf6ed1b418dfb9"
+Checksum44 = "498d40eb0ca55fd45165215b196b64ea9b23e675"
+Checksum45 = "e561a1a5357552e99a8e11a7aa2966163d37c07b"
+Checksum46 = "80794446ecd902e42c8bcd5d22841426d4a30fc5"
+Checksum47 = "9d802e697cd7164ffd91cbd601d4a36480e76d15"
+Checksum48 = "4e25e5ae4ae5af05f9dc121ceb3563cbaff28c38"
+Checksum49 = "b9c2930fa44af792354241c12a877500bb9c817c"
+Checksum50 = "82b40eec9def1232ac56ab3ac5df4d9d709f1437"
+Checksum51 = "0a6d2042cc87a038b7da4825cc74a4c5601301b2"
+Checksum52 = "d513b5df0bb094aa2df76d28c8dbf8be25e07618"
+Checksum53 = "c6653b22500c8bc2ef5ab5aed821f21755da2b5e"
+Checksum54 = "3c2c490957cae541f275a06e600128b5bcd5f862"
+Checksum55 = "3de7047b91defba604db3fde7e11f813bd4e5d2f"
+Checksum56 = "96bcb445d17c0b7e3ea1db0b5041919e981469bd"
+Checksum57 = "02a3ce2c2f770d1c123ec240c6f4faa020f43299"
+Checksum58 = "2ddbd5af8234a17fc6e5c447029d4aac057443c8"
+Checksum59 = "e4d4371785a73bcb9c2b284a3db608c95664cc2d"
+Checksum60 = "2f5071e255a94cb86f0199c7276f2e21b7af5eae"
+Checksum61 = "59f026d271ae80684ad7185c8811213647266860"
+Checksum62 = "d283bd4bff869c7b1d23b960fc107e42d2c3f700"
+Checksum63 = "c190e7e8994fa17cff2d346f48297bf39fc908fa"
+Checksum64 = "9fb6f11d830081f072bb5ff6ca29dad959d720f3"
+Checksum65 = "e30d99224dcaf2c59dc711a47e7618b6f47e87d4"
+Checksum66 = "df2adc2c6c2ef1ba207ffc0ac68a831e38d465aa"
+Checksum67 = "23a92c57d4559528cced29f45a0a3da7f8fad43f"
+Checksum68 = "73da39252671cbf9180665cbf42626602424e088"
+Checksum69 = "1aba8cee3be0b15eae7a71e8a073fddc2de46f74"
+Checksum70 = "2327dc1ffc9de6ed2d395d79192d00b79e7d4103"
+Checksum71 = "e0b42563d0f94a78c6af123200336c4a94724bdb"
+Checksum72 = "da7b82d9748e5e833d2673b6324e3912aa60f524"
+Checksum73 = "0c7a45fe4a0c7457daf883ff93b597e7550f15d0"
+Checksum74 = "8c219d4de1170862f46bade858c373368d964132"
+Checksum75 = "e32b02ceba568f3a189b9b9aa38ce67b2349a45c"
+Checksum76 = "9d8e93d04b8b83676d884e0c006ed07fc000ffff"
+Checksum77 = "f6b9317f3ee2416e5ac57401c6df4747e88f637c"
+Checksum78 = "888d0ea7a0220f6832038452945ad0241fe5e3bf"
+Checksum79 = "33ae736fb5d8f696c6d627b4891c5e9d84f015a2"
+Checksum80 = "7854a74299f7b792826ff90f71af07b41e5357ca"
+Checksum81 = "6932ebae72482d3469a9b143752f6bed0a3c5e7c"
+Checksum82 = "7e1d69dc1a9ff9b4cb1e29167ba450d28b41e362"
+Checksum83 = "393a00835dfef811d95e5d1870e8cc8b4a027869"
+Checksum84 = "5d5e430ce51b68ddc519aee79c28a49b99604915"
+Checksum85 = "2c5a8185f221efed3c7a48ddc8839611303bbd3a"
+Checksum86 = "07f76e6c30ee5af36400b1dbf65750f6552fb261"
+Checksum87 = "4ca6b92956f913e7da652ba05e2b575651492f95"
+Checksum88 = "a11638755de3f47b798f6fdd586491cc1e3323b9"
+Checksum89 = "759e6f89ed4ca54313f4643c7fc9968a9a5fc382"
+Checksum90 = "439bc33621da31668ba97564df60a95483adf773"
+Checksum91 = "520c87171d6a264cc79a9724c1fadc8bd8f71cf0"
+Checksum92 = "1a52dddca888d723e6cce93ed03a23cb50de7c48"
+Checksum93 = "088ce938beadc30198825d4fce8f64e0bb1ec641"
+Checksum94 = "dca5bf5ece09c20c7e551db950b79c809a88e314"
+Checksum95 = "1a6d99f1dd3ec24c21454eeb2e24f7f632b0565c"
+Checksum96 = "bc6f03a50d0e8df2204b32ca7558f6e366d53b31"
+Checksum97 = "74fbe71512670d5ece2d2835bb28b449a65dbc45"
+Checksum98 = "0d66c2c09eb4235ad8a069fb95012e8e03ad8f63"
+Checksum99 = "1ed3bf2f95fb47de2e778801a7e13f0fecd3eceb"
+Checksum100 = "6bea024defb2880ec14bef549aedea97c4b5c543"
+Checksum101 = "3429d8882039144bb123c87383757af239bfde41"
+Checksum102 = "d6c62b0ce93e6a40bdc32fc2c1310720e369cb58"
+Checksum103 = "b3d5f840dd10fdc5a1c107948dc9db5ae55b4ee8"
+Checksum104 = "5ed1a2ac8735b4f7036897190963b4d934345273"
+Checksum105 = "7c72aaa8f2003a6fc8250275fbf7a9a5893a5b8e"
+Checksum106 = "b7034653d688aad187006fa3d2be5a48e654e693"
+Checksum107 = "d1bfd4f0c3868818e940b83c31f8422c23f397f9"
+Checksum108 = "1bd2200f414d6f841cdd3c76149a006ef723947c"
+Checksum109 = "01ef22ee03a1426008051fdca7ccd08a1750fd6f"
+Checksum110 = "8e5d89df8e71e2d453ac18e9f7d29d6013edc162"
+Checksum111 = "46839811d9d746e75f9f2fc24e443fb3a471306b"
+Checksum112 = "178ac5f65efa10abb8b5d49f1db7f26e3182d959"
+Checksum113 = "dcf8255eaa2c7fc0144d0745b98ee3a290740da5"
+Checksum114 = "2c6bdd3c2a59f06fbe43a325a9f167a761f32bcb"
+Checksum115 = "f2d1837ae2fbbff1ad31feba01874d4d086b1ebe"
+Checksum116 = "3c16e30dfec0aa27e9b5abb5a0465730368fffa6"
+Checksum117 = "b4b8aa88c7e25f2abac2da5d9fea98b64c4f8e68"
+Checksum118 = "251dd1e839ddb0760f926bf63e1aa3fb4f8b768c"
+Checksum119 = "e56793fcd8a4d75c7ae19f52f5267ca43f4edb56"
+Checksum120 = "526b7ba23d96a4b30143c82dba117fae2199aad1"
+Checksum121 = "ab2276431f3dc4dde4e1e01b0fa8da49c18045e9"
+Checksum122 = "cbb4a31446e339f0f8cf4830b00a0849db9f3489"
+Checksum123 = "b90d0914fa9202caf16ba5e1d9660b478a558d23"
+Checksum124 = "7170ba4185564409a736dce8ed64d091b1aea426"
+Checksum125 = "93ac99a3415f1f49b3f79594cc9dbc6af7c10127"
+Checksum126 = "9514e4a12316556713326feb558fde7fabb92d9b"
+Checksum127 = "bc2c8e9ef57131b115b717c8fe5f590bec8ae4e1"
+Checksum128 = "fa5b50d3413606aede7dd7fda752761978dc99e2"
+Checksum129 = "b99467ea021a73dde0c8448a665ab039355f8969"
+Checksum130 = "26756ad61abc00f4288c227fc6a39c13add06a9c"
+Checksum131 = "bc4b6a99e6d402060082d3f8e6add0137be52f38"
+Checksum132 = "3ee48a0db3b9005574252890d68bbd1d52fb0a74"
+Checksum133 = "955a493522199519bf0dd45ec1066d73317fe5a1"
+Checksum134 = "7f3f5d0d6312b9b9fdbceb0a9290de10e25f8ef5"
+Checksum135 = "c935958888695ee9ecf42536aa84b757de971c87"
+Checksum136 = "611abadd37eb4ffc9adab6ca6c944aec095f7a7a"
+Checksum137 = "8063f6ab5d56993fcb41f1180375fbe85e3cae0a"
+Checksum138 = "53ea4d0b77800cfac5f78bac2e8bcf63d7339a98"
+Checksum139 = "8c6b68b6cb35ccf6535c39c80bc4bf9d55159f37"
+Checksum140 = "fda979af68ca435c5cc3aad66c2b6749fcbc1802"
+Checksum141 = "8168625bd0733b541fc55f69277fc35b7a331414"
+Checksum142 = "f739edb6585aab354d9788332db552a3adaf33c4"
+Checksum143 = "1b1bf57af0d36ca62c47f1a92cdd5ca623e1365e"
+Checksum144 = "e8b37f6c6ab761270dc45318e8130faf8d8baab7"
+Checksum145 = "f47a79758992a0e44bd165f6c89f7fa32ac1885a"
+Checksum146 = "0113355b1a784630e9a8499396c5cd4377f03814"
+Checksum147 = "8cad076c43aa07e96bcba46eb027c3cd902fc396"
+Checksum148 = "528b4b815bd6815946f54eecd6c248d909969843"
+Checksum149 = "9ff72767f7bfc7f29caf9e2d08dd93e113ff5e78"
+Checksum150 = "f4c172cfe85e676a0821bfc8840904b9e8550107"
+Checksum151 = "887c57fa4a5c8b295dcf8df5b8e6f1809985d814"
+Checksum152 = "f5180c63e2fff8f1fe07263bc8da64931f6cf2ff"
+Checksum153 = "447fffe9fe929c05e4dbe4683d8b213a3d07609d"
+Checksum154 = "b7b1ffbb9647c618939c6c9b8ee6154e74ac4427"
+Checksum155 = "dd3e377d53176939bb038646561a0b5b37261847"
+Checksum156 = "c0518b30129ca16c1fd847a851529123f7fef33c"
+Checksum157 = "240021e7c36ce2447113539f041c61a8450f080d"
+Checksum158 = "0c2f2ef9464c95294c9481d3ac6490112eb19f51"
+Checksum159 = "6644702898a3cf44545292db894df75c19587869"
+Checksum160 = "76e921df388b0cdf85d5e92d3adc440cfb5ad7d4"
+Checksum161 = "8a03a901d03747f59e668e0a974f773fbd207b34"
+Checksum162 = "505a887fb8f6c5ff140f3d0cc8778eeb94b2a045"
+Checksum163 = "7b9744a17e7f01b052161e58255f04ba182651a0"
+Checksum164 = "0aebee33faa560ae5edda484e553aa46553232d7"
+Checksum165 = "27ee5e40fca3421f7eaab7927fcae6181d187b90"
+Checksum166 = "61e67aa39c5b99e3c0aa7707895fed3c87a7d736"
+Checksum167 = "700e4d240be830401ab84013d3a7f0bea4f58428"
+Checksum168 = "6a62247aced7d04d2b43b956583118797c3d19e8"
+Checksum169 = "9e88914905f2a32666ebf4312b59b1a25d94879f"
+Checksum170 = "e29227f6039a8099b9ea75f8f066d8e8cffe5371"
+Checksum171 = "94d8e4320e3b7ccb88c52372038e72eca77de544"
+Checksum172 = "3fd37892c1cbe37debd22e6f837214ea04bd9a7f"
+Checksum173 = "f6ba71adfd1bd96f6693ce2e2fb0bfd53fd5df98"
+Checksum174 = "b86f4cb754617f18c90d3b131ddfa79169132a69"
+Checksum175 = "ed8621f9af9ff89f17f986056ddcda6c71e86abf"
+Checksum176 = "271332b28feec8720208289763744d79857d45b5"
+Checksum177 = "62008254d5b045582fd592430624e0f9101847c5"
+Checksum178 = "9bb9ee16f45786ecd2162dffd3d11110faf6a25f"
+Checksum179 = "823f8ca43b2513533b1354317f2b3886ef19fe08"
+Checksum180 = "c5958accf978f7d42e27974e9cb808a3d84c3af8"
+Checksum181 = "712bd2357ffaf848d0cace23237b82703a73c5e4"
+Checksum182 = "d6ccedd2e3b7bb6c37dda8c28794af52a79dcb4e"
+Checksum183 = "2ed71aec46400576f2c6de7842e9794b22f2164a"
+Checksum184 = "6ebc00140d1d3b0fecee46568edc778c2ccbccc2"
+Checksum185 = "0360f9c0175b68d0d5101f7cb9595ef70de78d96"
+Checksum186 = "0bd65e4fdc800c89390cfcacb50f127e2355f530"
+Checksum187 = "652b7eefbfbcd5c8dea928be5905d2bc258ec038"
+Checksum188 = "63f2bfc29127a6d229b271197b6cbbeac2d20cb3"
+Checksum189 = "d17bd4fdbbca2e4fbe0ab3ffc1d3f4bcc2f3cf76"
+Checksum190 = "378375f48eae85bfe392a7967a696775b5736a2c"
+Checksum191 = "a8ee05eceaedeca98e454b6ec914e0dfedf93570"
+Checksum192 = "6aeb4ad4ef9ebf41b568a57d2712ae33f54291df"
+Checksum193 = "5ae211cb9e49324724e3175d6c1429dd865c70a2"
+Checksum194 = "d0b22f24cf63686bb994ac802dea8d75a1118ef0"
+Checksum195 = "be26c0d914b7c1cebf115f5399b39a460662c86a"
+Checksum196 = "35b709bbeed4d434d80a959ddf0ee2d9b3c9fb64"
+Checksum197 = "e77a982ddd1cfa7521db31efdda25b395955eb1a"
+Checksum198 = "e69ba60478047fa0f1718fe78551d40569c6788f"
+Checksum199 = "4a5dedf4902f967c4ddaebd997589b4bbaa097d0"
+Checksum200 = "cfa9e5c550b55f91bfd4f6bd334c2d0b9ffdf8b2"
+Checksum201 = "e871537a6e062923eed5780cb1ac20a95c419a19"
+Checksum202 = "dc69cdf74ebfb81f2f44fcc862edb7d05f918333"
+Checksum203 = "99c4ea1ab573b3c2897c6a8e1c3128efbb767ebe"
+Checksum204 = "dc91f90173cac3db45f34677c879613b30b0035e"
+Checksum205 = "e9c7c5b8994eeac2ee7c09bee6906585f98a30cd"
+Checksum206 = "77f677a538420fa329412a32db17353daeeb9185"
+Checksum207 = "6aed90424b2dd6d14e98a1bbd94bbdce384d5b5b"
+Checksum208 = "791f17ab206e627e169bc72ab46f2a2cd7430b4f"
+Checksum209 = "ec9118dedeb61f406c46b7cd6497140b90cf7a6a"
+Checksum210 = "717f1092a6f6a7f89738dc605d9569356e082d47"
+Checksum211 = "fa007e1b638d82a9293838126412b4d22aeeddff"
+Checksum212 = "e28feaf38956cc320127e497a71fb535c83c1cfc"
+Checksum213 = "29bd9e071ab8e9955dd6c152a6357dfc62c849ad"
+Checksum214 = "f386c7bf46858a8f5c631f48fc6b5edb490eda76"
+Checksum215 = "ab278c71d6abb011e0e93f83f418d59268887a1f"
+Checksum216 = "f663ff76ccb111cebee129a494829712ae1a7b5b"
+Checksum217 = "74acdddc7fa9cd254d2a77b9f344114d61757c56"
+
+[78K0R]
+VendorInfo = "Delphi"
+DeviceDescription = ""
+DeviceRelease = "0578"
+
+[78K0R\MAIN\1\default\Bootloader]
+FileName = "m3poc_78k0r_BTL.bin"
+FileSize = "129027"
+Version = "0578"
+AppName = "HKP Bootloader"
+ImageStartAdr = "0x0"
+Checksum = "99a51110b64fbbd5c6c380c10dc8449a86171d16"
+
+[78K0R\MAIN\1\default\Application]
+FileName = "m3poc_78k0r_APP.bin"
+FileSize = "90112"
+Version = "0578"
+AppName = "HKP Application"
+ImageStartAdr = "0x20000"
+Checksum = "01f898f1c83be6fa971245211f5341a4f8bf35f2"
+
+[ALPS_BT]
+VendorInfo = "Alps"
+DeviceDescription = "ALPS Bluetooth"
+DeviceRelease = "2300"
+
+[ALPS_BT\InfoFile\1\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\Control\1\default\Bootloader]
+FileName = "20151006_ver1211_ugzzf_ctrl.sub"
+FileSize = "3886"
+Version = "1211"
+AppName = "Bluetooth Bootloader Ctrl"
+Checksum = "60196aad498b94660a52a376eb08ac81762ef53d"
+
+[ALPS_BT\Update\1\default\Bootloader]
+FileName = "20151006_ver1211_ugzzf_fwdl.mot"
+FileSize = "34906"
+Version = "1211"
+AppName = "Bluetooth Bootloader"
+Checksum = "8b494e20aead53837159b74c2cd268a27b42297f"
+
+[ALPS_BT\Update\1\default\Application]
+FileName = "20170328_UGZZF_X1A1A_C300.mot"
+FileSize = "10767516"
+Version = "2300"
+AppName = "Bluetooth Application"
+Checksum = "a56cc0713c4e214e4867d2f1a3c2236dcd583496"
+Checksum1 = "36e05177d14b458587c42535b26a6aaa3cab45e6"
+Checksum2 = "960152a1e56c46a5dfcbf2a4ea27e1c490cc9a57"
+Checksum3 = "72d1904b69fce7fdab2975ff8e0e05b5b7cee350"
+Checksum4 = "6391cab0bc55874b87f9bc6f6ca284a46c176b06"
+Checksum5 = "db1574e4f8504143ebabc47025fe5dd27e71e991"
+Checksum6 = "47cc0e51ed48e4f5ed8d64ee2670238a201558dd"
+Checksum7 = "e5a104b1d7e06d0c0d05dc3e3c2b78067a7cc5cb"
+Checksum8 = "c1324df137fbdf921fa63dea6ea22712a513ca1f"
+Checksum9 = "5fddb798adf0eef1aff1ba4cd6a3fd882d8a0e49"
+Checksum10 = "4d61141351a87d9f0dfbdf351fe960338f7823ba"
+Checksum11 = "a1fff8e27c7fd2f48504ab0ec740a68767a1401b"
+Checksum12 = "9aa1d37260befa2a2c7055db9e4a42dfbc1ade66"
+Checksum13 = "5fab522ea9e3d1864079d42afdfb95e525a1b90d"
+Checksum14 = "e7978999b91d9f7e02ae84b0c0c5442ee49d4a10"
+Checksum15 = "88837585628e43a699eeeaaa9d1d181c68bfc8b7"
+Checksum16 = "761f87e9fdf27c1038b7675bd7e689f60a6cad2b"
+Checksum17 = "2daeb63638bf005a86924b22de60e3c39e9e4239"
+Checksum18 = "64aeed9912e1ea02ec7443decb74eb0596abb47c"
+Checksum19 = "e27128dfd4dbd03917b32f8b0560bcb91af84cd6"
+Checksum20 = "426c540a6ce3f089029e81d2a8995efd895bef58"
+
+[ALPS_BT\InfoFile\2\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\3\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\4\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\5\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\6\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\7\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\8\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\9\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\10\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\11\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\12\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\13\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\20\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\21\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\22\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\23\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\24\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\25\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\26\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\27\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\28\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\29\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\100\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\101\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\InfoFile\255\default\File]
+Source = "update.txt"
+FileSize = "68"
+Version = "2300"
+Destination = "/persistence/ver/ALPS_BT"
+Checksum = "2984a63f0c36a06c98d741bf88765d8efe9407f3"
+
+[ALPS_BT\Control\2\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\2\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\2\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\3\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\3\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\3\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\4\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\4\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\4\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\5\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\5\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\5\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\6\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\6\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\6\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\7\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\7\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\7\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\8\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\8\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\8\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\9\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\9\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\9\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\10\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\10\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\10\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\11\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\11\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\11\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\12\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\12\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\12\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\13\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\13\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\13\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\20\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\20\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\20\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\21\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\21\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\21\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\22\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\22\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\22\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\23\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\23\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\23\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\24\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\24\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\24\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\25\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\25\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\25\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\26\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\26\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\26\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\27\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\27\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\27\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\28\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\28\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\28\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\29\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\29\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\29\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\100\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\100\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\100\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\101\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\101\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\101\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[ALPS_BT\Control\255\default\Bootloader]
+Link = "[ALPS_BT\Control\1\default\Bootloader]"
+
+[ALPS_BT\Update\255\default\Bootloader]
+Link = "[ALPS_BT\Update\1\default\Bootloader]"
+
+[ALPS_BT\Update\255\default\Application]
+Link = "[ALPS_BT\Update\1\default\Application]"
+
+[GPSReceiver]
+VendorInfo = "U-BLOX"
+DeviceDescription = "GPS Receiver"
+DeviceRelease = "101"
+
+[GPSReceiver\Firmware\1\default\Bootloader]
+FileName = "FW101_EXT_TITLIS.bin"
+FileSize = "425228"
+Version = "101"
+AppName = "GPS Bootloader"
+Checksum0 = "c8bfd1b33873f6ed0e87e54369bd65e114dbebe5"
+
+[GPSReceiver\Firmware\1\default\Application]
+FileName = "flash.xml"
+FileSize = "19900"
+Version = "101"
+AppName = "GPS Flash Definition"
+Checksum0 = "b1150e2a39e0bf4169249e05b19bdd820d236ae3"
+
+[INIC]
+VendorInfo = "SMSC"
+DeviceDescription = "INIC"
+DeviceRelease = "1205"
+
+[INIC\Firmware\1\default\Application]
+FileName = "OS81110_FW_V01_02_05_CS_01_05_02.ipf"
+FileSize = "125082"
+Version = "66053"
+AppName = "INIC Firmware"
+Checksum = "0474832d7e46fb1a631a4b67bc4d240616eb5b60"
+
+[INIC\ConfigString\1\default\Application]
+FileName = "OS81110_CS_V01_05_02.ipf"
+FileSize = "144"
+Version = "66818"
+AppName = "INIC Config String"
+Checksum = "194aed2d420a0e98a4fe8d508565ea75421a63d0"
+
+[INIC\Firmware\11\default\Application]
+Link = "[INIC\Firmware\1\default\Application]"
+
+[INIC\ConfigString\11\default\Application]
+Link = "[INIC\ConfigString\1\default\Application]"
+
+[MIBLite2_APN]
+VendorInfo = "Alpine Electronics"
+DeviceDescription = "Premium Audio Amplifier"
+DeviceRelease = "0150-0200"
+
+[MIBLite2_APN\MIBLite2_APPL\20\default\application]
+FileName = "PMVW302B_Ver1050_Apl.bin"
+FileSize = "655360"
+CheckSum = "10642c1f0b9e7d2b16753f1d1127663315163ed2"
+CheckSum1 = "c3c58e8b787b19c7c2a98d88a6a1251197a9d05e"
+Version = "1050"
+AppName = "AMP Application"
+
+[MIBLite2_APN\MIBLite2_APPL\30\default\application]
+Link = "[MIBLite2_APN\MIBLite2_APPL\20\default\application]"
+
+[MIBLite2_APN\MIBLite2_APPL\40\default\application]
+FileName = "PMVW302D_Ver1100_Apl.bin"
+FileSize = "655360"
+CheckSum = "6aab4724c324bb28dfa3f08078dcf2f7b3a7c1fc"
+CheckSum1 = "25786d4acf6d5dda11072b04521c7c8430a813c7"
+Version = "1100"
+AppName = "AMP Application"
+
+[MIBLite2_APN\MIBLite2_APPL\20\default\bootloader]
+FileName = "PMVW302B_Ver1050_Pbl.bin"
+FileSize = "98304"
+CheckSum = "b373bc1c1a09908a4220e9be8318231eaa6a789f"
+Version = "1050"
+AppName = "AMP Bootloader"
+
+[MIBLite2_APN\MIBLite2_APPL\30\default\bootloader]
+Link = "[MIBLite2_APN\MIBLite2_APPL\20\default\bootloader]"
+
+[MIBLite2_APN\MIBLite2_APPL\40\default\bootloader]
+FileName = "PMVW302D_Ver1100_Pbl.bin"
+FileSize = "98304"
+CheckSum = "35ab3961b04a47c0ed2aaf81a889c0421b7c45ec"
+Version = "1100"
+AppName = "AMP Bootloader"
+
+[TNRREF]
+VendorInfo = "Delphi"
+DeviceDescription = "AP"
+DeviceRelease = "13"
+
+[TNRREF\TNRREF\1\default\File]
+Source = "tnrref.csv"
+FileSize = "1699"
+Version = "13"
+Destination = "/extbin/swdl/"
+DisplayName = "TNRREF"
+Checksum = "3ab27d3d3496d9a19e9b59eb64490040d003db89"
+
+[VW_MIB2_AMP]
+VendorInfo = "Alpine Electronics"
+DeviceDescription = "Premium Audio Amplifier"
+DeviceRelease = "0260/0330/0440"
+
+[VW_MIB2_AMP\VW_MIB2_AMP\60\default\application]
+FileName = "PW00009A_Ver1440_Apl.bin"
+FileSize = "786432"
+CheckSum = "4bd8447d7e3539351692fe4264d6a6a800732851"
+CheckSum1 = "76a8bcc7a195e22de4448c4c0682f341943d9663"
+Version = "1440"
+AppName = "AMP Application"
+
+[VW_MIB2_AMP\VW_MIB2_AMP\50\default\application]
+FileName = "PMVW101C_Ver1330_Apl.bin"
+FileSize = "786432"
+CheckSum = "14739e4aa94b6c22d6889e892b6af2f012abbb71"
+CheckSum1 = "904d1b3f856e0f757dea3c4d5895661a1193cc51"
+Version = "1330"
+AppName = "AMP Application"
+
+[VW_MIB2_AMP\VW_MIB2_AMP\46\default\application]
+FileName = "PMVW101D_Ver1150_Apl.bin"
+FileSize = "786432"
+CheckSum = "019102135bd4011bb082dd4b149552f58b3ffd78"
+CheckSum1 = "5fdb822d69310af70c4b2e745ab4d2071e6c2cea"
+Version = "1150"
+AppName = "AMP Application"
+
+[VW_MIB2_AMP\VW_MIB2_AMP\45\default\application]
+FileName = "PMVW101A_Ver1100_Apl.bin"
+FileSize = "786432"
+CheckSum = "1e1f048aa412ff3cb388faccca672a58b9398c32"
+CheckSum1 = "b4320ffc377434485656dd9f5217a912e9cc05d7"
+Version = "1100"
+AppName = "AMP Application"
+
+[VW_MIB2_AMP\VW_MIB2_AMP\40\default\application]
+FileName = "PMVW101A_Ver1060_Apl.bin"
+FileSize = "786432"
+CheckSum = "6e0e81ab2499ffd482044c63a705d3968e172b64"
+CheckSum1 = "28994a87fbe491bfbe613b62bfc3a6186c398f33"
+Version = "1060"
+AppName = "AMP Application"
+
+[VW_MIB2_AMP\VW_MIB2_AMP\60\default\bootloader]
+FileName = "PW00009A_Ver1440_Pbl.bin"
+FileSize = "131072"
+CheckSum = "c66f30d8c72d1ee49387dbce104fea46185445f8"
+Version = "1440"
+AppName = "AMP Bootloader"
+
+[VW_MIB2_AMP\VW_MIB2_AMP\50\default\bootloader]
+FileName = "PMVW101C_Ver1330_Pbl.bin"
+FileSize = "131072"
+CheckSum = "3c27a17a01759198b7383d413915e29c1bb91866"
+Version = "1330"
+AppName = "AMP Bootloader"
+
+[VW_MIB2_AMP\VW_MIB2_AMP\46\default\bootloader]
+FileName = "PMVW101D_Ver1150_Pbl.bin"
+FileSize = "131072"
+CheckSum = "2ae2584668e668c005e31ba926eb6aa669d34c94"
+Version = "1150"
+AppName = "AMP Bootloader"
+
+[VW_MIB2_AMP\VW_MIB2_AMP\45\default\bootloader]
+FileName = "PMVW101A_Ver1100_Pbl.bin"
+FileSize = "131072"
+CheckSum = "1c22d9f8a3275ac6fba0d4b095461be2924da979"
+Version = "1100"
+AppName = "AMP Bootloader"
+
+[VW_MIB2_AMP\VW_MIB2_AMP\40\default\bootloader]
+FileName = "PMVW101A_Ver1060_Pbl.bin"
+FileSize = "131072"
+CheckSum = "5e7515d3c8b1c73dfa2200dc351d033f6c5a51ac"
+Version = "1060"
+AppName = "AMP Bootloader"
+
+[Signature]
+signature1 = "00000000000000000000000000000000"
+signature2 = "00000000000000000000000000000000"
+signature3 = "00000000000000000000000000000000"
+signature4 = "00000000000000000000000000000000"
+signature5 = "00000000000000000000000000000000"
+signature6 = "000000000001428261dacfc73a34a5f0"
+signature7 = "a51bce23eaa72f20afc5da30f85c84f2"
+signature8 = "37a1a3fde7df78181010f5590b225961"
