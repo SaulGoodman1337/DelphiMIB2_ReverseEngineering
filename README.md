@@ -13,8 +13,10 @@ dieses Repo als Submodul `reverse-engineering/` einbindet.
 - `docs/reverse-engineering/`: Ablage der Reverse-Engineering-Notizen
 - `research/androidauto-oem/`: Disassembly, ELF-Inventar, Symbole, Ghidra-Export
 - `research/video-codecs/`: Video-Codec- und Notification-ABI-Untersuchung
+- `firmware/mib2/`: Update-Paket MST2_EU_VW_P0879D, grosse Dateien in 40-MiB-Teilen, mit SHA256
+- `toolchain/qnx-sdp/`: QNX SDP 6.5.0 DVD-ISO in 40-MiB-Teilen, mit SHA256
 
 ## Nicht enthalten
-- Logs, Geraetedumps, Persistenz-Datenbanken, Secrets, Firmware-Images.
+- Logs, Geraetedumps (fs0*, mmc0t177 u. a.), Persistenz-Datenbanken, Secrets.
 
 Herkunft: Inhalte aus SaulGoodman1337/mib2delphiappconnect60fpsmod (Branch main, Stand 06.12.2026).
