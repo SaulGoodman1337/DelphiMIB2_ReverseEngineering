@@ -1,0 +1,378 @@
+public class org.dsi.ifc.cardriverassistance.TSDViewOptions {
+  public org.dsi.ifc.global.CarViewOption systemOnOff;
+
+  public org.dsi.ifc.global.CarViewOption trailerDetection;
+
+  public org.dsi.ifc.global.CarViewOption roadSign;
+
+  public org.dsi.ifc.global.CarViewOption roadSignFilter;
+
+  public org.dsi.ifc.global.CarViewOption tsdSetFactoryDefault;
+
+  public org.dsi.ifc.global.CarViewOption speedWarningThreshold;
+
+  public org.dsi.ifc.global.CarViewOption trailerSpeedLimit;
+
+  public org.dsi.ifc.global.CarViewOption systemMessages;
+
+  public org.dsi.ifc.global.CarViewOption speedWarnAcoustics;
+
+  public org.dsi.ifc.cardriverassistance.TSDConfiguration configuration;
+
+  public org.dsi.ifc.cardriverassistance.TSDViewOptions();
+    Code:
+       0: aload_0
+       1: invokespecial #30                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aconst_null
+       6: putfield      #32                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.systemOnOff:Lorg/dsi/ifc/global/CarViewOption;
+       9: aload_0
+      10: aconst_null
+      11: putfield      #33                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.trailerDetection:Lorg/dsi/ifc/global/CarViewOption;
+      14: aload_0
+      15: aconst_null
+      16: putfield      #34                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.roadSign:Lorg/dsi/ifc/global/CarViewOption;
+      19: aload_0
+      20: aconst_null
+      21: putfield      #35                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.roadSignFilter:Lorg/dsi/ifc/global/CarViewOption;
+      24: aload_0
+      25: aconst_null
+      26: putfield      #36                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.tsdSetFactoryDefault:Lorg/dsi/ifc/global/CarViewOption;
+      29: aload_0
+      30: aconst_null
+      31: putfield      #37                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.speedWarningThreshold:Lorg/dsi/ifc/global/CarViewOption;
+      34: aload_0
+      35: aconst_null
+      36: putfield      #38                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.trailerSpeedLimit:Lorg/dsi/ifc/global/CarViewOption;
+      39: aload_0
+      40: aconst_null
+      41: putfield      #39                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.systemMessages:Lorg/dsi/ifc/global/CarViewOption;
+      44: aload_0
+      45: aconst_null
+      46: putfield      #40                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.speedWarnAcoustics:Lorg/dsi/ifc/global/CarViewOption;
+      49: aload_0
+      50: aconst_null
+      51: putfield      #41                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.configuration:Lorg/dsi/ifc/cardriverassistance/TSDConfiguration;
+      54: return
+
+  public org.dsi.ifc.cardriverassistance.TSDViewOptions(org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.cardriverassistance.TSDConfiguration);
+    Code:
+       0: aload_0
+       1: invokespecial #30                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #32                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.systemOnOff:Lorg/dsi/ifc/global/CarViewOption;
+       9: aload_0
+      10: aload_2
+      11: putfield      #33                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.trailerDetection:Lorg/dsi/ifc/global/CarViewOption;
+      14: aload_0
+      15: aload_3
+      16: putfield      #34                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.roadSign:Lorg/dsi/ifc/global/CarViewOption;
+      19: aload_0
+      20: aload         4
+      22: putfield      #35                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.roadSignFilter:Lorg/dsi/ifc/global/CarViewOption;
+      25: aload_0
+      26: aload         5
+      28: putfield      #36                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.tsdSetFactoryDefault:Lorg/dsi/ifc/global/CarViewOption;
+      31: aload_0
+      32: aload         6
+      34: putfield      #37                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.speedWarningThreshold:Lorg/dsi/ifc/global/CarViewOption;
+      37: aload_0
+      38: aload         7
+      40: putfield      #38                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.trailerSpeedLimit:Lorg/dsi/ifc/global/CarViewOption;
+      43: aload_0
+      44: aload         8
+      46: putfield      #39                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.systemMessages:Lorg/dsi/ifc/global/CarViewOption;
+      49: aload_0
+      50: aconst_null
+      51: putfield      #40                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.speedWarnAcoustics:Lorg/dsi/ifc/global/CarViewOption;
+      54: aload_0
+      55: aload         9
+      57: putfield      #41                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.configuration:Lorg/dsi/ifc/cardriverassistance/TSDConfiguration;
+      60: return
+
+  public org.dsi.ifc.cardriverassistance.TSDViewOptions(org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.global.CarViewOption, org.dsi.ifc.cardriverassistance.TSDConfiguration);
+    Code:
+       0: aload_0
+       1: invokespecial #30                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #32                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.systemOnOff:Lorg/dsi/ifc/global/CarViewOption;
+       9: aload_0
+      10: aload_2
+      11: putfield      #33                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.trailerDetection:Lorg/dsi/ifc/global/CarViewOption;
+      14: aload_0
+      15: aload_3
+      16: putfield      #34                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.roadSign:Lorg/dsi/ifc/global/CarViewOption;
+      19: aload_0
+      20: aload         4
+      22: putfield      #35                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.roadSignFilter:Lorg/dsi/ifc/global/CarViewOption;
+      25: aload_0
+      26: aload         5
+      28: putfield      #36                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.tsdSetFactoryDefault:Lorg/dsi/ifc/global/CarViewOption;
+      31: aload_0
+      32: aload         6
+      34: putfield      #37                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.speedWarningThreshold:Lorg/dsi/ifc/global/CarViewOption;
+      37: aload_0
+      38: aload         7
+      40: putfield      #38                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.trailerSpeedLimit:Lorg/dsi/ifc/global/CarViewOption;
+      43: aload_0
+      44: aload         8
+      46: putfield      #39                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.systemMessages:Lorg/dsi/ifc/global/CarViewOption;
+      49: aload_0
+      50: aload         9
+      52: putfield      #40                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.speedWarnAcoustics:Lorg/dsi/ifc/global/CarViewOption;
+      55: aload_0
+      56: aload         10
+      58: putfield      #41                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.configuration:Lorg/dsi/ifc/cardriverassistance/TSDConfiguration;
+      61: return
+
+  public org.dsi.ifc.global.CarViewOption getSystemOnOff();
+    Code:
+       0: aload_0
+       1: getfield      #16                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.systemOnOff:Lorg/dsi/ifc/global/CarViewOption;
+       4: areturn
+
+  public org.dsi.ifc.global.CarViewOption getTrailerDetection();
+    Code:
+       0: aload_0
+       1: getfield      #17                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.trailerDetection:Lorg/dsi/ifc/global/CarViewOption;
+       4: areturn
+
+  public org.dsi.ifc.global.CarViewOption getRoadSign();
+    Code:
+       0: aload_0
+       1: getfield      #18                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.roadSign:Lorg/dsi/ifc/global/CarViewOption;
+       4: areturn
+
+  public org.dsi.ifc.global.CarViewOption getSpeedWarningThreshold();
+    Code:
+       0: aload_0
+       1: getfield      #21                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.speedWarningThreshold:Lorg/dsi/ifc/global/CarViewOption;
+       4: areturn
+
+  public org.dsi.ifc.global.CarViewOption getTsdSetFactoryDefault();
+    Code:
+       0: aload_0
+       1: getfield      #20                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.tsdSetFactoryDefault:Lorg/dsi/ifc/global/CarViewOption;
+       4: areturn
+
+  public org.dsi.ifc.global.CarViewOption getTrailerSpeedLimit();
+    Code:
+       0: aload_0
+       1: getfield      #22                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.trailerSpeedLimit:Lorg/dsi/ifc/global/CarViewOption;
+       4: areturn
+
+  public org.dsi.ifc.global.CarViewOption getRoadSignFilter();
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.roadSignFilter:Lorg/dsi/ifc/global/CarViewOption;
+       4: areturn
+
+  public org.dsi.ifc.global.CarViewOption getSystemMessages();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.systemMessages:Lorg/dsi/ifc/global/CarViewOption;
+       4: areturn
+
+  public org.dsi.ifc.global.CarViewOption getSpeedWarnAcoustics();
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.speedWarnAcoustics:Lorg/dsi/ifc/global/CarViewOption;
+       4: areturn
+
+  public org.dsi.ifc.cardriverassistance.TSDConfiguration getConfiguration();
+    Code:
+       0: aload_0
+       1: getfield      #25                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.configuration:Lorg/dsi/ifc/cardriverassistance/TSDConfiguration;
+       4: areturn
+
+  public java.lang.String toString();
+    Code:
+       0: new           #42                 // class java/lang/StringBuffer
+       3: dup
+       4: sipush        10450
+       7: invokespecial #31                 // Method java/lang/StringBuffer."<init>":(I)V
+      10: astore_1
+      11: aload_1
+      12: ldc           #3                  // String TSDViewOptions
+      14: invokevirtual #26                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      17: pop
+      18: aload_1
+      19: bipush        40
+      21: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+      24: pop
+      25: aload_1
+      26: ldc           #4                  // String systemOnOff
+      28: invokevirtual #26                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      31: pop
+      32: aload_1
+      33: bipush        61
+      35: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+      38: pop
+      39: aload_1
+      40: aload_0
+      41: getfield      #16                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.systemOnOff:Lorg/dsi/ifc/global/CarViewOption;
+      44: invokevirtual #28                 // Method java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;
+      47: pop
+      48: aload_1
+      49: bipush        44
+      51: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+      54: pop
+      55: aload_1
+      56: ldc           #5                  // String trailerDetection
+      58: invokevirtual #26                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      61: pop
+      62: aload_1
+      63: bipush        61
+      65: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+      68: pop
+      69: aload_1
+      70: aload_0
+      71: getfield      #17                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.trailerDetection:Lorg/dsi/ifc/global/CarViewOption;
+      74: invokevirtual #28                 // Method java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;
+      77: pop
+      78: aload_1
+      79: bipush        44
+      81: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+      84: pop
+      85: aload_1
+      86: ldc           #6                  // String roadSign
+      88: invokevirtual #26                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      91: pop
+      92: aload_1
+      93: bipush        61
+      95: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+      98: pop
+      99: aload_1
+     100: aload_0
+     101: getfield      #18                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.roadSign:Lorg/dsi/ifc/global/CarViewOption;
+     104: invokevirtual #28                 // Method java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;
+     107: pop
+     108: aload_1
+     109: bipush        44
+     111: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     114: pop
+     115: aload_1
+     116: ldc           #7                  // String roadSignFilter
+     118: invokevirtual #26                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+     121: pop
+     122: aload_1
+     123: bipush        61
+     125: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     128: pop
+     129: aload_1
+     130: aload_0
+     131: getfield      #19                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.roadSignFilter:Lorg/dsi/ifc/global/CarViewOption;
+     134: invokevirtual #28                 // Method java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;
+     137: pop
+     138: aload_1
+     139: bipush        44
+     141: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     144: pop
+     145: aload_1
+     146: ldc           #8                  // String tsdSetFactoryDefault
+     148: invokevirtual #26                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+     151: pop
+     152: aload_1
+     153: bipush        61
+     155: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     158: pop
+     159: aload_1
+     160: aload_0
+     161: getfield      #20                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.tsdSetFactoryDefault:Lorg/dsi/ifc/global/CarViewOption;
+     164: invokevirtual #28                 // Method java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;
+     167: pop
+     168: aload_1
+     169: bipush        44
+     171: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     174: pop
+     175: aload_1
+     176: ldc           #9                  // String speedWarningThreshold
+     178: invokevirtual #26                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+     181: pop
+     182: aload_1
+     183: bipush        61
+     185: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     188: pop
+     189: aload_1
+     190: aload_0
+     191: getfield      #21                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.speedWarningThreshold:Lorg/dsi/ifc/global/CarViewOption;
+     194: invokevirtual #28                 // Method java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;
+     197: pop
+     198: aload_1
+     199: bipush        44
+     201: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     204: pop
+     205: aload_1
+     206: ldc           #10                 // String trailerSpeedLimit
+     208: invokevirtual #26                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+     211: pop
+     212: aload_1
+     213: bipush        61
+     215: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     218: pop
+     219: aload_1
+     220: aload_0
+     221: getfield      #22                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.trailerSpeedLimit:Lorg/dsi/ifc/global/CarViewOption;
+     224: invokevirtual #28                 // Method java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;
+     227: pop
+     228: aload_1
+     229: bipush        44
+     231: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     234: pop
+     235: aload_1
+     236: ldc           #11                 // String systemMessages
+     238: invokevirtual #26                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+     241: pop
+     242: aload_1
+     243: bipush        61
+     245: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     248: pop
+     249: aload_1
+     250: aload_0
+     251: getfield      #23                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.systemMessages:Lorg/dsi/ifc/global/CarViewOption;
+     254: invokevirtual #28                 // Method java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;
+     257: pop
+     258: aload_1
+     259: bipush        44
+     261: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     264: pop
+     265: aload_1
+     266: ldc           #12                 // String speedWarnAcoustics
+     268: invokevirtual #26                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+     271: pop
+     272: aload_1
+     273: bipush        61
+     275: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     278: pop
+     279: aload_1
+     280: aload_0
+     281: getfield      #24                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.speedWarnAcoustics:Lorg/dsi/ifc/global/CarViewOption;
+     284: invokevirtual #28                 // Method java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;
+     287: pop
+     288: aload_1
+     289: bipush        44
+     291: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     294: pop
+     295: aload_1
+     296: ldc           #13                 // String configuration
+     298: invokevirtual #26                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+     301: pop
+     302: aload_1
+     303: bipush        61
+     305: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     308: pop
+     309: aload_1
+     310: aload_0
+     311: getfield      #25                 // Field org/dsi/ifc/cardriverassistance/TSDViewOptions.configuration:Lorg/dsi/ifc/cardriverassistance/TSDConfiguration;
+     314: invokevirtual #28                 // Method java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;
+     317: pop
+     318: aload_1
+     319: bipush        41
+     321: invokevirtual #27                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     324: pop
+     325: aload_1
+     326: invokevirtual #29                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+     329: areturn
+}
