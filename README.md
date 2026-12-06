@@ -13,8 +13,6 @@ dieses Repo als Submodul `reverse-engineering/` einbindet.
 - `research/video-codecs/`: Video-Codec- und Notification-ABI-Untersuchung
 
 ## Nicht enthalten
-- `research/androidauto-oem/04-strings.txt` und `05-section-hex.txt`: enthalten PEM-Schluessel-Strings
-  aus der Vendor-Binaerdatei. Sie wurden absichtlich nicht uebernommen.
 - Logs, Geraetedumps, Persistenz-Datenbanken, Secrets, Firmware-Images.
 
 Herkunft: Inhalte aus SaulGoodman1337/mib2delphiappconnect60fpsmod (Branch main, Stand 06.12.2026).
