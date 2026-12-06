@@ -3,6 +3,8 @@
 Dekompilate, Analysen, Firmware-Befunde und Forschung zum VW-Radio MIB2 STD Delphi 08xx
 (Firmware MST2_EU_VW_P0879D, HMI H29.319.115, QNX 6.5 ARMv7) und zu Android Auto.
 
+Einstieg: [INDEX.md](INDEX.md).
+
 Bauteile fuer den SD-Karten-Build und die App liegen im Repo DelphiMIB2_AppConnectPlus, das
 dieses Repo als Submodul `reverse-engineering/` einbindet.
 
