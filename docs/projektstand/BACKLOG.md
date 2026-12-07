@@ -83,6 +83,7 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 | aa-proxy-Config-Export | ausstehend | aa-proxy-setup | Daniel exportiert die aa-proxy-Config, dann Ping/Timeout (Wunsch 17) abstimmen |
 | BT/WLAN-Modul-Flash, 5 GHz | zurückgestellt (Bastelprojekt, ca. 16.12.) | PR #72, PR #71 | Daniel besorgt A1A-Modul (C-Firmware). C300 nie auf 01B flashen |
 | USB-WLAN-Stick MT7921AU | verworfen | PR #67 | – |
+| App ↔ Radio ohne MITM (WLAN direkt im Handy-Hotspot, Fund per Beacon/Scan) | **gesammelt, nicht gebaut** (07.12.) | `docs/android-auto/app-radio-ohne-mitm.md`, ACP `RadioFinder.java`, Hosttest `RadioFinderTest` | Mit der nächsten APK (Bau nur auf Daniels Anweisung): AA ohne MITM + Hotspot, debug.log „WLAN direkt aktiv … über Beacon“, Flash testen. aaappd-Beacon v2 (gerichteter Broadcast, r=) wartet auf den nächsten SD-Bau. Klartext-Patch #75 nicht mehr nötig |
 | SSH über WLAN (Dropbear) | erledigt am Hotspot | PR #45 | SSH über **Heim-WLAN** noch unbestätigt |
 
 ## E. Display, Bild, CarPlay

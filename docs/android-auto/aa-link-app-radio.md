@@ -1,5 +1,7 @@
 # Verbindung eigene Android-App -> Radio (aa-link) und Tempolimit in der MFA
 
+> **Ohne MITM (07.12.2026):** Der Tunnel braucht weiterhin `mitm=true`. Der Weg ohne MITM und ohne aa-proxy-Patch ist WLAN direkt im Handy-Hotspot mit Fund per Beacon/Scan, siehe [`app-radio-ohne-mitm.md`](app-radio-ohne-mitm.md). Der Klartext-Patch aus Abschnitt 6a (#75) wird nicht mehr verfolgt.
+
 Stand 2026-12-02. Thread "Tempolimit per Handy-App in die MFA", Branch `claude/project-thread-9u1xjz`.
 Firmware MST2_EU_VW_P0879D, Geraet MIB2 Delphi, Handy Pixel 8 Pro ueber aa-proxy-rs-Dongle (AAWireless-1-Hardware).
 
