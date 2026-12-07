@@ -72,6 +72,7 @@ Nicht enthalten: Logs, Geraetedumps (fs0*, mmc0t177 u. a.).
 - [docs/android-auto/img/aakompakt-vorschau.png](docs/android-auto/img/aakompakt-vorschau.png)
 - [docs/android-auto/logs/chipid-2026-12-01.log](docs/android-auto/logs/chipid-2026-12-01.log)
 - [docs/android-auto/logs/dcan-2026-12-01.log](docs/android-auto/logs/dcan-2026-12-01.log)
+- [docs/android-auto/wlan-aushandlung-tunnel.md](docs/android-auto/wlan-aushandlung-tunnel.md) – WLAN-Aushandlung über den Tunnel: App-Hotspot, DSIWLAN.requestConnectNetwork (07.12.)
 
 ## fahrten-auswertung: Auswertungen von Testfahrten und Tests
 - [docs/fahrten-auswertung/BACKLOG.md](docs/fahrten-auswertung/BACKLOG.md)
