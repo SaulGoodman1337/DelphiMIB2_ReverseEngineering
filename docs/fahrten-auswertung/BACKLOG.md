@@ -192,7 +192,8 @@ Stand 05.12. 21:00 MEZ. Diese Zeilen ersetzen bei Widerspruch ältere Zeilen obe
 | Rückfahrlinien Richtung (sign=-1) | **erledigt** (Daniel 05.12. 21:07: „stimmen") | rvcdyn-native.log | Feinheiten später (zurückgestellt) |
 | App-Flash über Tunnel | **gelöst** (Daniel 06.12.2026: erfolgreich getestet, 05.12. Stand-Test hatte noch den alten Wrapper) | 2114× unexpected ch0 ab 17:05 (alt) | RC57-AA7B behebt es, bestätigt |
 | HERE-Tempolimit mit OSM-Rückfall | freigegeben (A1), **gesammelt, nicht gebaut** | ACP 5208879/ac19b4c/16eadc8, Doku 5c54583, HereGateTest grün | wartet auf Bauanweisung App 1.0.32 |
-| App A3 (Radio im Hotspot finden) / A4 (Handy-Akku über Link) | nicht angefangen, nicht freigegeben | Plan 05.12. | Freigabe Daniel |
+| App A3 (Radio im Hotspot finden) | **gesammelt, nicht gebaut** (Daniel 07.12.: Alternative ohne aa-proxy-Patch) | `docs/android-auto/app-radio-ohne-mitm.md` | Test mit nächster APK |
+| App A4 (Handy-Akku über Link) | nicht angefangen, nicht freigegeben | Plan 05.12. | Freigabe Daniel |
 | VZE App → MX+ → Kombi | **funktioniert** | trafficSignOne 7/11/15/21 = 30/50/70/100 | – |
 | Handy-Akku in der MFA | kein Wert, Handy sendet nichts | aa6.log ohne B-Zeilen | App A4 |
 | Podcast pausiert bei Ansagen | Handy-Seite, kein Radiofehler | media.log ohne `A vw=` | Einstellung Podcast-App |
