@@ -98,6 +98,13 @@ Berührte Radio-Pfade: nur `/ramdisk/sdmods/{aalink,aaapp}`, `<Karte>/mods/log/w
 Keine Datei der AP-Schutzliste (`/etc/rc`, `procman_core.cfg`, `InstallationManager`, `APUpdate`, `SWaP`,
 `SystemManager`, `Online*Services.esd`, `runHMI.sh`, `AudioManager`, `ConsoleManager`) betroffen.
 
+## 4a. Gebaut (07.12.2026, GitHub Actions)
+
+- App: Release `app-dev`, `AppConnectPlus-1.0.42.apk` (1 611 078 Bytes, Lauf 47852867983 grün), kein app-v-Release.
+- SD: Release `sd-65-20261207` (Kanal test, AA RC58-AA7C), ZIP-SHA-256 `3d21041cc406b469e176252e638ae2334e88774671d352b16971a13ceceb9570`,
+  HMI-Jar 576 004 Bytes mit `aawlan/*` (boot.sh aktualisiert die HMI-Erweiterung selbst, weil die Größe abweicht).
+  Erster Lauf brach ab (`package.py` ließ das neue Paket `aawlan` nicht zu), Fix ACP 51fb01a.
+
 ## 5. Prüfplan für Daniel
 
 1. Test-SD-Paket (build-sd, Kanal test) flashen, Radio neu starten (HMI-Erweiterung aktualisiert sich selbst,
