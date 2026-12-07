@@ -101,6 +101,8 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 |---|---|---|---|
 | AP-Schutz verstanden, nie berühren | erledigt | PR #47 | gilt für jeden Patch |
 | SD-Overlay, gesamttest, GEM-Menü | läuft | PR #46, Branch `7yp1xk` | mit jeder neuen Variante aktualisieren |
+| Paketversion eindeutig: Paketstand SD-<n> getrennt von AA-Variante RC<n>-.. (Daniel 07.12.: „RC58-AA7C angezeigt, obwohl rc63 lief“) | erledigt im Code (ACP main c62467a), wartet auf nächsten SD-Bau | ACP `build-sd.yml`, `sd-karte/mods/boot.sh`, GEM `menu.sh` (Status), App `UpdateLogic.cardLabel`, Doku `wiki/Releases.md`, Thread „Paketversion eindeutig anzeigen“ | Nächster build-sd-Lauf (nur auf Daniels Anweisung) erzeugt `SD-64` (`sd-64-<datum>`). Danach prüfen: boot.log-Startzeile „Paketstand: SD-64“, GEM-Status, App-Karte. App-Anzeige kommt mit der nächsten gemeinsam gebauten APK |
+| flash.log von delphi.sh v2 lückenhaft (nur „Probelauf erfolgreich“) | erledigt im Code (delphi.sh v2.1, ACP main c62467a), wartet auf nächsten SD-Bau | ACP `sd-karte/delphi.sh`, `features/aa-flash/delphi.sh`, App `RadioFiles.flashLog`, `docs/firmware-system/flash-log-printf-20261207.md` | Ursache: Puffer mit `printf` geschrieben, `printf` fehlt auf dem Radio. Fix: echo über `/ramdisk/flash-pending.log`. Beim nächsten App-Flash flash.log prüfen (Einspielen, Probelauf Start N, Erfolg bzw. App-Bestätigung) |
 | Full-Backup im GEM | wartet auf Test | PR #59 | GEM „Quellen, Größen anzeigen" zuerst |
 | VIP-Firmware, Debug-Eingang | Analyse fertig | PR #57, #58, #60, #61 | nie theft_enable/dbg_lock |
 | Android Automotive | verworfen | PR #66 | – |
