@@ -37,6 +37,7 @@ Nicht enthalten: Logs, Geraetedumps (fs0*, mmc0t177 u. a.).
 - [docs/android-auto/aawireless-companion-8.9.2844-analysis.md](docs/android-auto/aawireless-companion-8.9.2844-analysis.md)
 - [docs/android-auto/android-automotive-machbarkeit.md](docs/android-auto/android-automotive-machbarkeit.md)
 - [docs/android-auto/androidauto-oem-binary-atlas.md](docs/android-auto/androidauto-oem-binary-atlas.md)
+- [docs/android-auto/gstreamer-qnx-portierung-latenz.md](docs/android-auto/gstreamer-qnx-portierung-latenz.md)
 - [docs/android-auto/navi-ansagen-spotify-mischen.md](docs/android-auto/navi-ansagen-spotify-mischen.md)
 - [docs/android-auto/proximity-sensor-aa.md](docs/android-auto/proximity-sensor-aa.md)
 - [docs/android-auto/rc1-first-device-test-display-refresh.md](docs/android-auto/rc1-first-device-test-display-refresh.md)
