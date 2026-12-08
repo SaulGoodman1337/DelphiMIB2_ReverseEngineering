@@ -196,3 +196,41 @@ jeder dauert etwa 16 s (08:43:34 j9, 08:43:50 SysServices, … 08:45:10 PrioWatc
 das Log ab. Die eigentliche Messung beginnt nie. Für AA misst es ohnehin nur Prozesslast im
 Sekundenraster, keine Millisekunden pro Touch. Empfehlung: hmilat nicht weiter reparieren, durch
 H0 ersetzen; der Schalter HMI_LAT bleibt aus.
+
+## 7. Umsetzung H0 + H1 (gebaut 08.12., Daniels Wahl „Gleich H1 mitnehmen“)
+
+Gebaut, Host-/Emulator-geprüft, **nicht am Radio**. Quellen im Repo DelphiMIB2_AppConnectPlus (Branch
+`touch-messung`, danach main): `features/aa-hmi-ext/src/aatouch/`, `features/aa-rc/rc60-aa7e/`, GEM-Seite in
+`sd-karte/mods/bin/menu/menu.sh`. Im SD-Paket erst nach Daniels Bauauftrag (beim Paket-Thread vorgemerkt).
+
+**HMI-Komponente `aatouch`** (Name statt „touchlat“, weil alle Komponenten `aa*` heißen und `package.py` nur
+diese Pakete zulässt):
+- Passive Interceptoren wie in H0 geplant: `updateGesture2` (Zeit aus Argument 8 = ABT-Zeit, belegt aus dem
+  Bytecode von `TouchInputDeviceImpl$1`; vorher fälschlich Argument 9 angenommen) und
+  `DSIAndroidAuto2.postTouchEvent` (erkannt an 4 Argumenten mit `TouchEvent[]` an Stelle 1).
+- Zuordnung P → G: nächstgelegene noch offene Geste (|dx|+|dy| ≤ 3) innerhalb 1,5 s, bei Gleichstand die ältere.
+  Erste Fassung nahm die erste passende und ordnete beim Wischen den Nachbarpunkt zu (Host-Test rot) → korrigiert.
+- Log `mods/log/aatouch.log`: `G`, `P` (q/ql), `A` (gelesene ABT-Werte 101–115), `W`/`R` (Schreiben/Rücksetzen),
+  `F` (AA vorne ja/nein), `S` alle 10 s (q Mittel/p90/max, nomatch, drag_hz_max, jit). Ring 1024 Ereignisse,
+  Schreiben alle 2 s, Deckel 2 MB.
+- H1: nur solange AA vorne ist (`AndroidAutoTarget`: Gerät verbunden und `getVideoFocusState()==1`), 102 und
+  105 auf 50 % des gelesenen Werts (mind. 1), 101 unverändert; beim Verlassen die gelesenen Werte zurück.
+  Geschrieben wird nur eine ID, die beim Lesen geantwortet hat. Einstellungen `mods/config/aatouch.cfg`.
+- Host-Test mit den echten OEM-Klassen aus MIBHMI.jar: 25 Prüfungen grün.
+
+**RC60-AA7E `tlat=1`** (statt Ereignis bei 0x11f964 im Profiler-Ring, weil der vorhandene reportTouch-GOT-Hook
+`six_touch` schon genau den Übergabepunkt an die Lib trifft und keine neue Aufrufstelle braucht):
+- `T <us> a n x y mv tid` beim Aufruf von `InputSource::reportTouch` (DOWN/UP/POINTER, erste MOVE nach DOWN),
+  `V <us> rt gap len` für das erste Videobild danach am Decoder-Eingang (`pipeline_decode`), `S` alle 10 s mit
+  n/Summe/Maximum/miss. Übergabe zwischen Lib-Thread und Decode-Thread über ein Wort (atomarer Tausch).
+- `gap` ≈ `rt` → das Bild ist sehr wahrscheinlich die Antwort auf den Touch; kleines `gap` → Strom lief ohnehin,
+  `rt` ist Obergrenze. `getprio()` wurde weggelassen (keine PLT-Adresse geprüft, Code-Platz: aa.bin 81912 von
+  81920 B; nächste RC muss die Grenze 0x14000 anheben).
+- Emulator `emu_rc60.py` 17 Prüfungen, alle älteren Emulatortests (RC26..RC59) mit RC60 grün.
+
+**Nebenbefund:** `mods/config/aa.cfg` war vor RC60 schon 16017 B groß, die Lesegrenze im Blob ist 16384 B
+(`CFG_HEAP_SIZE`); Schlüssel hinter der Grenze würden still ignoriert. Mit `tlat` jetzt 16165 B. Nächste
+Erweiterungen müssen Kommentare kürzen oder die Grenze anheben.
+
+**Messablauf am Radio:** 1–2 Minuten im Stand mit AA vorne tippen und wischen, einmal `abt=0`, einmal `abt=1`
+(GEM „AA Touch“), dann `aatouch.log` + `tlat.log` auswerten. Danach Entscheidung H2/H3/H4/H5 nach §5.

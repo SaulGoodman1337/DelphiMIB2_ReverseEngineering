@@ -14,7 +14,7 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 | 60 fps, vsync 0, 3 Puffer, Prio 21 (RC17) | erledigt | #29, RC17 | Basis aller Varianten |
 | Zero-Copy copy=4, Absturz bei Navigation (#26) | wartet auf Test | #26, RC19/RC24 | Fahrt 01.12. 12 min stabil; bleibt laut Daniel im Test-Image aktiv. Weitere Fahrten mit crash.log beobachten, dann #26 schließen |
 | Touch-Latenz im VW-Menü bei AA im Hintergrund | läuft | #30, Thread „Touch-Latenz", hmilat-Fix 7a6911a | hmilat-Daten aus der nächsten Fahrt lesen (bisher keine Messwerte) |
-| Touch-Latenz in Android Auto (Evaluierung 08.12.) | wartet auf Bauauftrag Messwerkzeug H0 | docs/android-auto/touch-latenz-aa.md | Hebel H0–H6 bewertet; hmilat durch H0 ersetzen |
+| Touch-Latenz in Android Auto (Evaluierung 08.12.) | H0+H1 gebaut (aatouch + RC60-AA7E), vorgemerkt, wartet auf Bauauftrag + Messung | docs/android-auto/touch-latenz-aa.md §7 | aatouch.log + tlat.log auswerten, abt=0/1 vergleichen, dann H2–H5 |
 | CPU-Kern-Aufteilung (AA auf einem A15, HMI+Touch auf dem anderen, schaltbar) | läuft, für **heute Abend** zugesagt | #32, Thread „Touch-Latenz" | Bauen und als Schalter ins gesamttest |
 | Absturz 19:04 (RC28 + 6.2 + afocus=2) | erledigt (Ursache afocus=2) | RC26 | afocus=2 nicht mehr verwenden |
 | Codecs H.265/VP9/AV1 | wartet auf Test | #27, PR #68, `tools/vbench` | vbench.log im Stand (Motor aus) vom Radio holen; danach Codec-Probe |
