@@ -126,6 +126,7 @@ deren Status unten unverändert „wartet auf Test“ bleibt. Nicht gemergt, wei
 
 | Thema | Status | Verweis | Nächster Schritt |
 |---|---|---|---|
+| VW-Soundmenü in Android Auto (Lautstärken, Dynaudio Klangcharakter/-fokus, Touchton, Navi-Ansagen bei Telefonat) | gebaut 08.12. als Quelle (HMI-Komponente aasound + App 1.0.43, Prüfbau app-dev), wartet auf Bauauftrag und Test am Radio | [docs/radio-hmi/vw-soundmenue.md](../radio-hmi/vw-soundmenue.md), ACP features/aa-hmi-ext/src/aasound, app car/SoundScreens.kt | Test: Kachel „Sound“ in AA, Werte erscheinen? Ändern wirkt und VW-Menü zeigt es? Danach optional mehr EQ-Bänder (DSISound setEqualizer, Verstärker prüfen) |
 | HMI-Jar ee726f61 mit neuer Struktur | wartet auf Test | ACP `n7xiz0` 978931f | Nach dem ersten Start mit neuer Karte hmi-ext.log prüfen (cfg aus mods/config gelesen?) |
 | MFA-Navi Nachlauf + Kreisverkehr (Fahrt 03.12.) | wartet auf Test | aanav e5773fc, predict/rb_guess/rb_text | Fahrt mit Zielführung, Symbol 29 im Kombi prüfen |
 | aanav leave=1 | wartet auf Daniel | 06c53fd | Wohin springt das Kombi nach Zielende? |

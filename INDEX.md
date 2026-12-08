@@ -208,6 +208,7 @@ Nicht enthalten: Logs, Geraetedumps (fs0*, mmc0t177 u. a.).
 - [docs/radio-hmi/gem-menu.md](docs/radio-hmi/gem-menu.md)
 - [docs/radio-hmi/hmi-autostart.md](docs/radio-hmi/hmi-autostart.md)
 - [docs/radio-hmi/touch-latenz-hmi.md](docs/radio-hmi/touch-latenz-hmi.md)
+- [docs/radio-hmi/vw-soundmenue.md](docs/radio-hmi/vw-soundmenue.md)
 
 ## sonstiges: Uebersicht und Archiv der Analysen, ALPS-Konfig-DB
 - [docs/sonstiges/ARCHIVE.md](docs/sonstiges/ARCHIVE.md)

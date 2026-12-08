@@ -59,6 +59,7 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 
 | Thema | Status | Verweis | Nächster Schritt |
 |---|---|---|---|
+| VW-Soundmenü in Android Auto (Lautstärken, Dynaudio Klangcharakter/-fokus, Touchton, Navi-Ansagen bei Telefonat) | gebaut 08.12. als Quelle (HMI-Komponente aasound + App 1.0.43, Prüfbau app-dev), wartet auf Bauauftrag und Test am Radio | [docs/radio-hmi/vw-soundmenue.md](../radio-hmi/vw-soundmenue.md), ACP features/aa-hmi-ext/src/aasound, app car/SoundScreens.kt | Test: Kachel „Sound“ in AA, Werte erscheinen? Ändern wirkt und VW-Menü zeigt es? Danach optional mehr EQ-Bänder (DSISound setEqualizer, Verstärker prüfen) |
 | Fahrzeugwerte in der MFA (aacar, Ladedruck usw.) | erledigt | PR #53 | Werteliste im Kombi-Telefonmenü „Calls“ (flach, Temperaturen oben); Telefon-Startseite ÖL/DSG (`phone_dev`/`phone_net`). „Call failed“ beim Anwählen bleibt (stiller Abbruch vom Classifier blockiert, Diff in `/mnt/project-files/aacar/phone-list/`) |
 | Tempolimit in der MFA per OSM und eigener Android-App | läuft | PR #64, #65, PR #56, Thread „Tempolimit per Handy-App in die MFA" | **Radio-Seite fertig** (`{limapp}` aus `limit.txt`). Offen: App ↔ Radio-Verbindung, Test auf der Fahrt |
 | Kommunikation Android-App ↔ Radio (aaappd über WLAN/PAN) | läuft | PR #56, Thread „Tempolimit per Handy-App in die MFA" | Daniel 02.12.: eigener Thread kümmert sich darum, dass die App sicher mit dem Radio spricht |
