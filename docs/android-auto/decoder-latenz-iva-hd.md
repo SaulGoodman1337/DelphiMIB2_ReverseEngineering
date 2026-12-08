@@ -1,6 +1,6 @@
 # Decoder-Latenz im Radio: IVA-HD, MCP-Firmware und Low-Latency-Hebel
 
-Stand 08.12.2026. Evaluierung, nichts gebaut, nichts am Radio geändert. Anlass: Daniels Frage, ob sich
+Stand 08.12.2026. **Update 23:55: mcpfast gebaut** (Daniels Auftrag), siehe §10. Anlass: Daniels Frage, ob sich
 der Videodecoder im Radio austauschen lässt, und der Auftrag, die Softwareseite (Decoder-Parameter,
 Low-Latency-Modus, Codec-Firmware) mit Belegen aus dem Disassembly zu prüfen.
 
@@ -254,3 +254,21 @@ Geprüfte Bereiche: 0x85e0f356–0x85e0f378 (Kanal-Setup), 0x85e10200–0x85e102
 0x85e1d088 (Deskriptor, tote Warteschleife), 0x85e2219c–0x85e2224c (EDMA-Register), 0x85e2ddf4–0x85e2de52
 (Task_sleep), 0x85e2651c–0x85e26668 (Statistik, Wrapper), 0x85e14c0a/0x85e17a34/0x85e15330/0x85e18118
 (weitere Kanäle und Sleeps). Keine OEM-Bytes im Repo außer den zitierten Befehlsworten.
+
+## 10. Umsetzung (08.12.2026, 23:55)
+
+Auf Daniels Anweisung gebaut, am Radio noch ungetestet.
+
+- ACP main bf023e0: `features/mcpfast/patch_mcp.py` (prüft OEM-SHA256, OEM-Bytes jeder Stelle und alle Record-CRCs,
+  setzt CRC32 Record 2 neu: 41c3846e → 51208ade), OEM-`mcp.bin` als Bauteil `build-deps/oem/mcp.bin`.
+  Ausgabe `mods/bin/mcp/mcp.bin` SHA256 `33294fa6cb007d4ffc2a45e9bedc8271a6a152f4e3e46215046a642af8d48f9a`;
+  zurück disassembliert, alle vier Aufrufstellen zeigen auf 0x85e1d03c, Poll-Funktion wie §6.1.
+- `mods/bin/mcp/mcp.sh --boot` (aus boot.sh, früh): wartet bis der OEM-ConnectMCP fertig ist, lädt nur ohne USB-AOA-Sitzung
+  (sonst nach dem Trennen), `ConnectMCP -b /ramdisk/sdmods/mcp.bin -CRC -a 2248146944 -s 33554432 -dw 1024 -dh 480 -ew 1024 -eh 480`,
+  Log `mods/log/mcp.log`, Status `/ramdisk/sdmods/mcp.state`. `MCP_LOG`: `MCPUtility -log -get` → `mods/log/mcplog.log`.
+- Schalter MCP_FAST und MCP_LOG standardmäßig an, GEM-Seite „AA Decoder (MCP)“.
+- Paket SD-67 (Release sd-67-20261208, Kanal test, ZIP-SHA256 95179907…057a), Lauf 48178741292.
+
+Prüfpunkte beim Test: (1) mcp.log zeigt „an: mcpfast geladen“ und ConnectMCP-Ausgabe ohne CRC FAIL; (2) AA-Bild kommt
+(EasyLink übersteht IPU2-Neustart); (3) profile.log dec mit MCP_FAST an vs. aus; (4) mcplog.log „[Decoder] Avg“.
+Bleibt das Bild schwarz: im GEM MCP_FAST aus und neu starten.
