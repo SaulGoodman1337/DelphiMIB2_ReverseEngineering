@@ -54,6 +54,7 @@ Nicht enthalten: Logs, Geraetedumps (fs0*, mmc0t177 u. a.).
 - [docs/android-auto/rc6-video-focus-capability-audit.md](docs/android-auto/rc6-video-focus-capability-audit.md)
 - [docs/android-auto/test-20261203-2233-jitter-rc48.md](docs/android-auto/test-20261203-2233-jitter-rc48.md)
 - [docs/android-auto/test-20261203-rc46-fluessigkeit.md](docs/android-auto/test-20261203-rc46-fluessigkeit.md)
+- [docs/android-auto/touch-latenz-aa.md](docs/android-auto/touch-latenz-aa.md)
 - [docs/android-auto/v0.2-latency-audit.md](docs/android-auto/v0.2-latency-audit.md)
 - [docs/android-auto/v0.2.1-mcp-decoder.md](docs/android-auto/v0.2.1-mcp-decoder.md)
 - [docs/android-auto/v0.2.2-flow-control-quality.md](docs/android-auto/v0.2.2-flow-control-quality.md)
