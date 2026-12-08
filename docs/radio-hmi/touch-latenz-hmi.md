@@ -103,3 +103,10 @@ Ohne Messdaten nur aus Architektur und Daniels Aussage (Menü war schon vor jede
   AA-Render-Thread (prio 21) und kommt später dran. Touch gehört zur HMI oder bleibt frei auf beiden Kernen.
 - Eine Runmask ändert keine Priorität, der PrioWatchdog ist damit nicht direkt betroffen. Eine Stufe
   kann aber auf einem einzelnen Kern länger blockiert sein. Darum vorsichtig und abschaltbar bauen.
+
+## 9. Nachtrag 08.12.2026: Touch in Android Auto
+
+Der AA-Touch-Pfad, das Latenzbudget und die Hebel stehen in
+[`../android-auto/touch-latenz-aa.md`](../android-auto/touch-latenz-aa.md). Dort auch der Befund,
+warum `hmilat` nie misst (pidin-Schnappschuss je Prozess ~16 s, die Messschleife startet nie) und
+die Empfehlung, es durch das Messwerkzeug H0 zu ersetzen.
