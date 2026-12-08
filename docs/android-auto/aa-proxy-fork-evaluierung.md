@@ -336,5 +336,14 @@ Prüfung nach dem Einspielen (nur Daniel, nur auf seine Anweisung):
 - Achtung: Liegt in `/data` (Overlay von `/etc`) eine eigene Kopie von `hostapd.conf.in` oder
   `network/interfaces.in`, überdeckt sie die neuen Dateien aus dem Image.
 
+Gebaut 08.12.: buildroot-Lauf 48037436747 grün (11:26 UTC), main f108d9d, Artefakt `aaw1-cs317-swu`
+(ID 16162447649), `.swu` sha256 `f4b38703…09ef97` (43 384 832 B). Im rootfs geprüft: Template mit Platzhalter
+und `dtim_period=1`, `/usr/sbin/hostapd-start`, `interfaces.in` ruft es auf, aa-proxy-rs enthält
+`wifi_channel_width` und `plain_link`. Nicht geflasht.
+
+Flashen: Laptop ins Dongle-WLAN, `http://10.0.0.1:8080` (swupdate-Webserver, `/etc/swupdate.cfg`), `.swu`
+hochladen. swupdate schreibt die inaktive Partition (`-e stable,partN`), setzt `upgrade_available=1` und startet
+neu; nach 5 Fehlversuchen bootet U-Boot die alte Partition. `/data` (Konfig) bleibt.
+
 Upstream: Bewährt sich der Patch, geht Commit 0002 als PR an `aa-proxy/aa-proxy-rs` (zusammen mit dem
 CS317-Template als PR an `aa-proxy/buildroot`). Der PR ist **noch nicht** geöffnet.
