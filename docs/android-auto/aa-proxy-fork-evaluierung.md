@@ -292,3 +292,49 @@ auf Daniels Anweisung, gebaut in GitHub Actions (buildroot `build.yml`).
 3. Auf Anweisung: buildroot A1+A2 + Patch 0003 (Kanalbreite als Konfigschlüssel), gebaut in Actions.
 4. Auf Anweisung, zusammen mit der nächsten App-Version: B1 (Dongle-Seite in AppConnect+ über 9999).
 5. Optional danach: B2 (Companion-BT) und Patch `GET /status`.
+
+---
+
+## 5. Umsetzung 08.12.: Dongle-Image mit 80-MHz-Kanal (Bauauftrag Daniel 10:06)
+
+Daniels Auftrag: Dongle-Image mit aa-proxy-Tunnel-Patch (`plain_link`), Übertaktung, Undervolting und
+80-MHz-Kanalpatch. Den Kanalpatch als möglichen Upstream-PR an aa-proxy-rs vormerken, falls er sich bewährt.
+
+buildroot-Branch `wifi-80mhz` (auf main 60f3262, das schon `plain_link`, OPP950/1512 MHz, 800 mV,
+Governor performance und S99cpufreq enthält). Zwei Commits:
+
+1. **`external/package/aa-proxy-rs/0002-hostapd-configurable-Wi-Fi-channel-width.patch`**:
+   eigenständiger aa-proxy-rs-Commit auf 35a266d + 0001, als Upstream-PR gedacht.
+   - Neuer Konfigschlüssel `wifi_channel_width` (u16): `0` = auto (Standard), `20`, `40`, `80`.
+     Steht in `static/config.json` (Web-UI) und wird von `AppConfig::save()` geschrieben.
+   - Neues Modul `src/hostapd_width.rs`, eine reine Funktion `channel_width(requested, band, wifi_version, channel)`:
+     - auto: 80 MHz auf 5 GHz ab Wi-Fi 5, 40 MHz bei Wi-Fi 4, 20 MHz auf 2,4 GHz (dort nie breiter).
+     - HT40-Vorzeichen aus dem Kanal (36/44/52/60/100/…/149/157 → `+`, die anderen → `-`).
+     - 80-MHz-Mitte aus dem Kanal (36–48 → 42, 52–64 → 58, 100–112 → 106, …, 149–161 → 155).
+     - Ohne passenden Block fällt es eine Stufe zurück (Kanal 165 → 20 MHz).
+   - `--generate-hostapd` ersetzt den Platzhalter `{{CHANNEL_WIDTH_OPTIONS}}` im Template. Boards ohne den
+     Platzhalter (heute alle Upstream-Boards) bleiben unverändert. So hält sich der Patch an die
+     Kompatibilitätsregel in `AGENTS.md` von aa-proxy-rs.
+   - Geprüft: 3 neue Unit-Tests (Breite, Mitte, Vorzeichen, Rückfälle), `cargo check --no-default-features`
+     und `cargo test --lib --no-default-features` (120 grün) im Container. Gebaut wird nur in Actions.
+2. **CS317-Board** (`external/board/aaw1-cs317/rootfs_overlay`):
+   - `etc/hostapd.conf.in`: `{{CHANNEL_WIDTH_OPTIONS}}` und `dtim_period=1`. Für Kanal 36 ergibt das
+     `ht_capab=[HT40+][SHORT-GI-20][SHORT-GI-40]`, `vht_capab=[SHORT-GI-80]`, `vht_oper_chwidth=1` und
+     `vht_oper_centr_freq_seg0_idx=42`.
+   - `usr/sbin/hostapd-start` + eigenes `etc/network/interfaces.in` (ruft das Skript statt `hostapd -B`):
+     wartet bis 8 s auf `state=ENABLED` (`hostapd_cli status`). Kommt der AP nicht hoch, entfernt es die
+     Breitenzeilen und startet mit 20 MHz neu. Ein vom Treiber abgelehnter 80-MHz-Kanal kann den Dongle
+     damit nicht ohne WLAN lassen. Das Ergebnis steht im Syslog (Tag `hostapd-start`).
+
+Prüfung nach dem Einspielen (nur Daniel, nur auf seine Anweisung):
+
+- `logread | grep hostapd-start` → „AP up with: ht_capab=[HT40+]… vht_oper_chwidth=1 …“ oder Rückfall-Meldung.
+- `iw dev wlan0 info` → `width: 80 MHz`, `center1: 5210 MHz`.
+- Unter AA `iw dev wlan0 station dump` → tx/rx bitrate deutlich über 100 Mbit/s (bei 20 MHz max. 86,7).
+- Radio mit `jitter=1`: lateness p90/p99 gegen 46/91 ms.
+- Zurück auf 20 MHz ohne neues Image: in der Web-UI `wifi_channel_width = 20` und neu starten.
+- Achtung: Liegt in `/data` (Overlay von `/etc`) eine eigene Kopie von `hostapd.conf.in` oder
+  `network/interfaces.in`, überdeckt sie die neuen Dateien aus dem Image.
+
+Upstream: Bewährt sich der Patch, geht Commit 0002 als PR an `aa-proxy/aa-proxy-rs` (zusammen mit dem
+CS317-Template als PR an `aa-proxy/buildroot`). Der PR ist **noch nicht** geöffnet.
