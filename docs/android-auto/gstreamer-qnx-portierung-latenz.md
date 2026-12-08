@@ -92,7 +92,7 @@ libautoreceiver) bis nach `screen_post_window`.
 
 Folgerungen:
 
-- **Der Radio-Anteil ab Videosink ist 6,9 ms, davon 6,7 ms Hardware-Decode.** Mit Zero-Copy
+- **Der Radio-Anteil ab Videosink ist 6,9 ms, davon 6,7 ms Hardware-Decode.** (Korrektur 08.12.: Die 6,7 ms enthalten geschätzt 3–4 ms feste `Task_sleep(2)`-Wartezeiten in mcp.bin, siehe [decoder-latenz-iva-hd.md](decoder-latenz-iva-hd.md).) Mit Zero-Copy
   (copy=4), vsync=0 und 3 Puffern bleibt für Kopie und Anzeige-Übergabe 0,2 ms. Hier ist mit
   keiner Software, auch nicht mit GStreamer, nennenswert etwas zu holen.
 - **Keine B-Frames** (B=0 in allen Fahrten): Der Decoder muss nicht umsortieren, es gibt keine
