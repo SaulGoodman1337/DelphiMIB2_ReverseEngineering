@@ -157,7 +157,10 @@ trotzdem schaltbar bauen.
 
 ### H5 Dongle: WMM-Klasse für die Richtung Radio → Handy (klein)
 
-aa-proxy-rs setzt NODELAY schon. Zusätzlich `IP_TOS` 0xB8 (EF → WMM AC_VO) auf dem Socket zum Handy
+**Gestrichen 08.12.:** wirkungslos, weil aa-proxy-rs `35a266dd` schon `SO_PRIORITY 5` (AC_VI) setzt, dhd
+DSCP nur bei Priorität 0 auswertet und `IP_TOS` 0xB8 unter Linux `sk_priority` auf 4 setzt (weiter AC_VI).
+Begründung: [`aa-proxy-fork-evaluierung.md`](aa-proxy-fork-evaluierung.md) Abschnitt 3.4.
+Ursprünglicher Plan: Zusätzlich `IP_TOS` 0xB8 (EF → WMM AC_VO) auf dem Socket zum Handy
 setzen. Der Touch und die Steuerdaten bekommen dann am Access Point Vorrang, wenn die Luft mit dem
 Video vom Handy belegt ist. Patch im buildroot-Fork neben `plain_link`. Wirkung nur bei Funkkonkurrenz,
 daher erst nach H0 (Kabel gegen Dongle) entscheiden.
