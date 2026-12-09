@@ -14,10 +14,12 @@ nur auf Daniels Anweisung; alles Neue kommt in den Dev-Kanal.
 | 6 | Piep (InputFeedback) | **gebaut** als VW-Klickton bei jeder AA-Berührung | aatouch `beep=1` |
 | 7 | Volle Tastatur bei Feststellbremse | **läuft schon** seit RC54 (vim=2: immer UNRESTRICTED) und RC41 (Feststellbremse ans Handy) | – |
 | 8 | Tank und Reichweite | **läuft schon** seit RC41 (Reichweite); Füllstand liefert das Kombi nicht | – |
-| 5 | System-Audiokanal | zurückgestellt, Nutzen gering (Frage an Daniel) | – |
-| 12 | Koppelnavigation | zurückgestellt: keine Raddrehzahlen, nur Lenkwinkel + Tempo (Frage an Daniel) | – |
+| 5 | System-Audiokanal | **gebaut** (F5 c): eigener SYSTEM_AUDIO-Sink, im Blob in AA-Musik/Ansage gemischt | RC63-AA7H `sysaudio=1` |
+| 12 | Koppelnavigation | **gebaut als Test-RC** (F4 b): Lenkradwinkel + Fahrzeugtempo für vier Räder | RC63-AA7H `dr=1` |
 
-Keine neue RC-Variante, keine AP-geschützte Datei. Berührte Pfade auf dem Radio: HMI-Erweiterung
+Nachtrag 09.12. abends (Daniels Antworten F1 a, F3 a, F4 b, F5 c, F7 c): 5 und 12 sind in **RC63-AA7H** gebaut
+(Doku `features/aa-rc/rc63-aa7h/README-DE.md` im ACP-Repo), F7 = App-Auswahl der Benachrichtigungs-Apps in
+AppConnect+ 1.0.48. Keine AP-geschützte Datei. Berührte Pfade auf dem Radio: HMI-Erweiterung
 (`mods/bin/hmi-ext`, Jar über `bundles.properties`), `mods/config/aanotif.cfg`, `aatouch.cfg`,
 `aacar.cfg`, GEM-Menü `menu.sh`, RAM-Dateien unter `/ramdisk/sdmods/aaapp/`.
 
@@ -143,3 +145,20 @@ gemeldeten GPS-Position, ist offen; der Gewinn ist vermutlich klein. Nur auf Wun
   GitHub Actions (Branch `app/wunschliste` → app-dev).
 - Am Auto ungetestet. Prüfen: hmi-ext.log `notif #`/`queue #`, Popup in der MFA, Telefonmenü
   „Nachrichten“/„Playlist“, Titelwahl, Klickton bei AA-Berührung (aatouch.log `beeps=`).
+
+## Nachtrag 09.12. abends: F4, F5, F7 umgesetzt
+
+- **F4 b, RC63 `dr=`**: `SensorSource::reportDeadReckoningData` (lib v62 0x87c74, Prolog `e92d47f0 e24ddfae`),
+  Sensortyp 14 im SDR mit `car=1`. Lenkradwinkel aus `/ramdisk/sdmods/rvc` (aacar `rvc=1`) als `steering_angle_e1`,
+  `wheel_speed_e3` ×4 = Fahrzeugtempo des OEM-Tempoberichts (mm/s). Aufruf aus `gps_tick` im live/busy-Gate (RC44-Regel),
+  `gps_rate`/s. Abo-Slot SensorSource +0x90. `dr=2` spiegelt das Vorzeichen. carsens.log `D`-Zeilen.
+- **F5 c, RC63 `sysaudio=`**: dritter AudioSink mit OEM-Konstruktor 0x1217e8; Felder aus OEM-Init 0x1283d4
+  (+0x14 Codec 1, +0x1c max. unbestätigt 4, +0x48 StreamType 2, +0x30/+0x34 shared_ptr Callbacks), PLT 0x104b54
+  addSupportedConfiguration(16000,16,1), PLT 0x104df4 registerService, PLT 0x1048cc ackFrames. Callback-Slots aus lib
+  0x6dc34..0x6dcfc (+0xc Daten, +0x10 Codec-Config, +0x14 Setup, +0x18 Start, +0x1c Stop). Mischen in place vor
+  `rx_media_data` (0x1276fc, 16k→48k Stereo) bzw. `rx_guid_data` (0x128b84). Ohne laufendes AA-Audio wird verworfen.
+  Grund: kein dritter VW-Audioweg, `/extbin/apps/bin/AudioManager` ist AP-geschützt. sysaudio.log.
+- **F7 c**: AppConnect+ 1.0.48 Werkzeuge → Benachrichtigungen: Vorauswahl Messenger/SMS/Telefon, Schalter „Alle Apps“,
+  Auswahldialog startbarer Apps (`Prefs.notifApps`, `NotifFormat.allowed`).
+- Emulator: emu_rc63 35 Checks + Regression (emu_radio 597, emu_rc41 165, emu_gps 69 u. a.) grün; am Radio ungetestet.
+- Test am Radio: gps.log `P type=14`, carsens.log `D`, Lenkwinkel-Vorzeichen (Linkskurve positiv), sysaudio.log `O setup/start`, `S mixm=`.
