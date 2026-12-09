@@ -1,7 +1,7 @@
 # AA-Video beim Wechsel VW-Menü ↔ Android Auto: warum es neu aufgebaut wird und wie es weiterlaufen kann
 
-Stand 08.12.2026, Thread „AA-Video beim Menüwechsel weiterlaufen lassen“. Status: **Evaluierung abgeschlossen, Plan
-liegt Daniel vor, nichts gebaut.** Firmware MST2_EU_VW_P0879D, AndroidAuto OEM sha256 797264de…1e0, Lib
+Stand 08.12.2026, Thread „AA-Video beim Menüwechsel weiterlaufen lassen“. Status: **Daniel hat Variante A freigegeben (09.12., „Ja“). Umgesetzt als RC61-AA7F (`vkeep=`), Emulator
+geprüft, nicht am Radio** (ACP `features/aa-rc/rc61-aa7f`, siehe §5). Firmware MST2_EU_VW_P0879D, AndroidAuto OEM sha256 797264de…1e0, Lib
 `libautoreceiver.so.1` (Analyse an `.v62`, nur 2 Byte von OEM verschieden), HMI `MIBHMI.jar` fd630fee…
 
 Daniels Frage: Beim Zurückwechseln vom VW-Menü zu AA wird das Video neu aufgebaut. Kann das Video im Hintergrund
@@ -138,6 +138,20 @@ Verworfen.
   aa6.log zeigt nachgeschicktes NATIVE + Abbau, danach Rückkehr normal; (5) Standby/Klemme 15 aus und wieder an;
   (6) Handy-Akku/Temperatur subjektiv.
 - AP-Schutz: nur AndroidAuto-Variante auf der Karte/Ramdisk (erlaubt). Keine HMI-, Lib-, IFS- oder geschützte Datei.
+
+## 5. Umsetzung RC61-AA7F (09.12.2026)
+- AndroidAuto.RC61-AA7F sha256 `0f65bb60bcde3818eb61b79bfca36781c9f05d1afa026f36981831ff94f04daa` (566540 B), aus
+  Quellen gebaut (build.sh-Kette, bitgleich), Code-Grenze auf 0x18000 angehoben (aa.bin 83212 B).
+- `six_vfocus`: Mode 2 → `0x11d590(0)`, nichts ans Handy; Mode 1 → `0x11d590(1)`, nichts ans Handy; nach `vkeep` s
+  versteckt sendet `vk_tick` im Empfangsthread das echte NATIVE (gemerkter VideoSink); Zustandsautomat
+  SHOWN/HIDDEN/SENDING/NATIVE mit atomarem Tausch, damit nie ein NATIVE nach einem PROJECTED rausgeht.
+- `vk_session` je GalReceiver-Start: Sichtbarkeit 0x1765c8 wieder 1.
+- Messung: Vtable 0x175d28/0x175d2c → `vk_pstart`/`vk_pstop`, aa6.log `P start|ready|stop|down`.
+- aa.cfg `vkeep=300` (Paket), GEM „AA-Video im VW-Menue weiterlaufen vkeep“ (0/60/300/900) auf der Seite
+  „AA 6.x GPS und Karte“. aa.cfg jetzt 16313/16384 B.
+- Emulator: emu_rc61 28 Prüfungen (Verstecken/Zeigen ohne Senden, Zeitgrenze einmalig, PROJECTED nach Zeitgrenze,
+  Mode 3 durch, vkeep=0 = OEM, vk_session, Vtable und Rückgabewerte), Regression RC60/49/59/57/43/42/41/50/54/56/26/27.
+- Offen: Gerätetest (Liste in §4), danach Werte aus `P`-Zeilen eintragen (Anteil Handy/Radio der alten 0,39 s).
 
 ## Quellen
 - HMI: `MIBHMI.jar` (ACP build-deps/hmi), CFR 0.152: ASLHandler, RequestHandler, DSIHandler, DisplayableListener,
