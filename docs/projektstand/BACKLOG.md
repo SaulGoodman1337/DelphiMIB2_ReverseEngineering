@@ -36,7 +36,7 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 | RC38-AA6G | wartet auf Test | `/mnt/project-files/sd-write/20261202-0811` | GPS-Rate, Vorhalt, Navi-Taste |
 | RC39: Stufe 1 komplett | geplant | Roadmap Stufe 1 | ui_hide (Uhr/Signal/Akku, Schalter), Ränder/Theme sichtbar (13), UpdateUiConfigRequest 0x8009, CallAvailabilityStatus (24), ServiceDiscoveryUpdate (26), Diagnose-Klartext (0x800B/0x8013/0x8015), **Kompass** aus GPS-Kurs, Audio-Geräte-Logger (/dev/snd) |
 | RC40: Sensoren aus der HMI-Erweiterung | läuft (Radio-Seite fertig) | Jar-Seite: aacar `feed`, cfc83b0 auf `n7xiz0` | aacar schreibt jede Sekunde `/ramdisk/sdmods/aa_car` (pbrake, range_km, temp_c10, light, odo_km falls abonniert; rpm/steer_deg10/wheel_* nur bei ViewOption normal). fuel_pct und Türen liefert DSI auf dem Radio nicht. Offen: RC40-Blob im AndroidAuto, Test |
-| RC41/RC42: neue Kanäle | geplant | Roadmap Stufe 3 | Benachrichtigungen in der MFA (13), Playlist in der MFA per Lenkrad (11), InputFeedback-Piep 0x8004 |
+| Wunschliste 1/2/6 (Benachrichtigungen, Playlist, Piep) | gebaut 09.12. (Dev, ungetestet): App 1.0.48 + HMI aanotif + aatouch beep, keine RC | `android-auto/wunschliste-umsetzung-20261209.md` | Test mit nächstem befohlenen Bau; Fragen F1–F7 |
 | RC43+: Audio | geplant | Roadmap Stufe 4 | Systemtöne in den Ansage-Strom mischen (Weg A), Telefonie-Kanal über AA; kein neuer AudioManager (AP-Schutz) |
 | aa-proxy-Übernahme | wartet auf Daniel | Roadmap Stufe 5 | Config-Export von Daniel, dann Proxy auf Durchreichen |
 | Anzeigename „Golf" (16), Ping/Timeout für aa-proxy (17) | geplant | Wunschliste 07:11 | kleine Dienstlisten-Punkte, mit RC39 |
@@ -47,8 +47,8 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 | Navigation im Kombi (AA-Pfeile, Entfernung) | wartet auf Test | #5, PR #42, RC30, aanav | dir_cw=0 Standard (39b44b8). Kreisel ohne Winkel: Ausfahrt*90 (19dac6e). Test `leave=1`: nach Zielende 2 s Navi aus, damit das Kombi die Navi-Seite verlässt (06c53fd). Daniel: wohin springt das Kombi? |
 | Titel/Interpret/Cover in der VW-Anzeige | erledigt (Titel/Album/Interpret in MFA) | #4, #9, PR #52 | Cover im Radio-Display offen |
 | Phone Status | erledigt (Decoder/Trace) | #10, PR #41 | – |
-| Media Browser | offen | #11 | Teil von Wunsch 2 |
-| Benachrichtigungen | offen | #15 | Teil von Wunsch 1 |
+| Media Browser | über App gelöst (Playlist, 09.12.) | #11 | siehe Wunschliste-Zeile |
+| Benachrichtigungen | über App gelöst (09.12.) | #15 | siehe Wunschliste-Zeile |
 | Dynamische DPI/Insets/Themes | läuft | #12, RC31 `ui=` | Wunsch 13 |
 | Zusätzliche Displays / Cluster-Projektion | zurückgestellt | #13 | Kombi ist analog mit MFA, nur Text |
 | Native LocalMedia | offen | #36 | über cmedia |
