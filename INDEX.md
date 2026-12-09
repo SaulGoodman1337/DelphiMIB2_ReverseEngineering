@@ -32,6 +32,7 @@ Nicht enthalten: Logs, Geraetedumps (fs0*, mmc0t177 u. a.).
 - [docs/android-auto/aa-private-apps-dhu.md](docs/android-auto/aa-private-apps-dhu.md)
 - [docs/android-auto/aa-protocol-upgrade.md](docs/android-auto/aa-protocol-upgrade.md)
 - [docs/android-auto/aa-proxy-export-befund.md](docs/android-auto/aa-proxy-export-befund.md)
+- [docs/android-auto/dongle-latenz-ausreizen.md](docs/android-auto/dongle-latenz-ausreizen.md) (CS317-Dongle auf maximale Latenz: Handy wach halten, SDIO/CPU-Schlaf aus, USB-Pipelining, latency_stats, App-Konzept)
 - [docs/android-auto/aa-tastatur-skalierung.md](docs/android-auto/aa-tastatur-skalierung.md)
 - [docs/android-auto/aa6-protokoll-funktionen.md](docs/android-auto/aa6-protokoll-funktionen.md)
 - [docs/android-auto/aa6-roadmap-vollausbau.md](docs/android-auto/aa6-roadmap-vollausbau.md)
