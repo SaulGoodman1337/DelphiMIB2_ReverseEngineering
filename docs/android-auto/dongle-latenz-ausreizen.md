@@ -24,14 +24,17 @@ Grundlage dieser Auswertung:
 
 ## 1. Kurzfassung
 
-1. **Der größte Brocken liegt nicht im Dongle-Code, sondern im WLAN-Stromsparen des Handys.** Gemessen
-   (09.12. 08:09): Zeit vom Touch (reportTouch im Radio) bis zum ersten geänderten Bild, wenn der Videostrom
-   vorher ruhig war: **median 75 ms, p90 133 ms, max 136 ms**. Der Radio-Anteil davon ist 2–4 ms. Die Streuung
-   über rund 100 ms ist genau ein Beacon-Intervall (102,4 ms): Bei ruhigem Bild schickt das Handy kein Video,
-   sein WLAN döst, und das Touch-Paket wartet im Dongle-AP, bis das Handy zum nächsten Beacon aufwacht.
-   Gegenmittel ist gebaut: **`phone_keepawake_ms = 25`** (Dongle pingt das Handy alle 25 ms an und misst dabei die
-   Laufzeit). Erwartung: ruhiger Fall von median 75 ms auf etwa 25–35 ms, max von 136 auf unter 60 ms. Das ist eine
-   Abschätzung aus der Verteilung, keine Messung.
+1. **Größter Einzelverdacht ist das WLAN-Stromsparen des Handys, belegt ist es nicht.** Gemessen (09.12. 08:09):
+   Zeit vom Touch (reportTouch im Radio) bis zum ersten geänderten Bild, wenn der Videostrom vorher ruhig war:
+   **median 75 ms, p90 133 ms, max 136 ms**, Radio-Anteil 2–4 ms. Die Streuung über rund 100 ms passt auf ein
+   Beacon-Intervall (102,4 ms): ruhiges Bild → kein Video → Handy-WLAN döst → Touch wartet im Dongle-AP auf den
+   nächsten Beacon. **Gegenprüfung des Ketten-Threads** (`latenz-gesamtkette.md` §9): Bei ruhigem Bild sendet das
+   Handy alle 100–130 ms ein Wiederholbild (21 % der Bilder); tlat nimmt das erste Bild nach dem Touch, oft genau
+   dieses Wiederholbild. Die 100-ms-Streuung passt darauf genauso. Entschieden wird es mit zwei unabhängigen
+   Messungen: `phone_rtt` aus diesem Paket (Dongle → Handy, ICMP) und RC64-AA7I `plat=1` (AA-Ping des Radios beim
+   Touch-DOWN gegen Ping direkt nach einem Handy-Ping). Gegenmittel ist gebaut und schaltbar:
+   **`phone_keepawake_ms = 25`** (Dongle pingt das Handy alle 25 ms an). Wirkt es, sinkt der Ruhefall im Median
+   deutlich; ist es das Wiederholbild, bleibt er gleich und der Schalter kann auf 0.
 2. **Im Dongle selbst** gab es noch vier Latenzquellen pro Bild, alle jetzt gebaut und abschaltbar:
    SDIO-Bus-Schlaf zwischen zwei Bildern (bcmdhd gibt den Busclock nach 10 ms frei), CPU-Tiefschlaf
    (PSCI-Power-Down, 250 µs Aufwachzeit), serielle USB-Schreibvorgänge (Warten auf die Completion je AA-Frame) und
@@ -49,7 +52,7 @@ Grundlage dieser Auswertung:
    Latenzprofil und die neue Live-Anzeige `GET /latency-stats`. Konzept in Abschnitt 7, Bau mit der nächsten
    befohlenen APK.
 
-Gebaut (Daniel 21:36 „kann direkt gebaut werden“): buildroot-Branch `dongle-latenz`, Lauf 48413375153.
+Gebaut (Daniel 21:36 „kann direkt gebaut werden“): buildroot-Branch `dongle-latenz`, Lauf 48414917325.
 Ergebnis und sha256 stehen in Abschnitt 10.
 
 ---
@@ -71,8 +74,14 @@ Encoder) ─WLAN→ Dongle ─USB→ Radio (Decoder 3,5 ms mit mcpfast) → Anze
 | Luftzeit Keyframe 100 KB | 20 MHz ≈ 16 ms, 80 MHz ≈ 4 ms (Rechenwert, 1x1) | Vorgänger-Doc §3.1 |
 | Dongle-Hotpath je 16-KiB-Fragment | ≈ 50–60 µs Kopien + mpsc | Vorgänger-Doc §1.3 |
 
-Warum der Ruhefall auf Stromsparen deutet: Die Differenz „ruhig“ minus „alle“ (median 75 gegen 11 ms) ist zu
-groß für Kodierung allein, und die Spannweite (min bis max gut 100 ms) entspricht dem Beacon-Raster. Android-
+Warum der Ruhefall auf Stromsparen deuten kann: Die Differenz „ruhig“ minus „alle“ (median 75 gegen 11 ms) ist zu
+groß für Kodierung allein, und die Spannweite (min bis max gut 100 ms) entspricht dem Beacon-Raster. Gleich gut
+passt der Wiederholbild-Takt des Handys (alle 100–130 ms bei ruhigem Bild, Ketten-Thread §9), siehe Kurzfassung.
+Neue Zahlen des Ketten-Threads (23 703 Bilder, 09.12.): Transportverspätung gegen das schnellste Bild median 13 /
+p90 23 / p99 39 ms; nach Bildgröße bis 20 kB 12–15 ms, 20–40 kB 16 ms, über 40 kB (0,6 % der Bilder) 26 ms.
+80 MHz und 16-KiB-USB wirken also vor allem bei I-Frames (~10 ms), sonst 1–3 ms. L3/L4 sollten am Median sichtbar
+werden. Die 30-fps-Phasen entstehen an der Quelle (Handy/Maps), nicht im Transport. Ausreißer über 50 ms (61 in
+~35 min) kommen gehäuft im Abstand von 40–60 s. Android-
 Handys nutzen dynamisches Stromsparen (Broadcom PM2/„fast PS“): nach einer kurzen Zeit ohne Rahmen
 (typisch einige 10 bis 200 ms) meldet die Station Doze beim AP. Der AP puffert dann Unicast an das Handy und setzt
 das TIM-Bit im nächsten Beacon. Das Handy holt die Rahmen erst nach dem Aufwachen ab. Mit Bildschirm aus (Handy in
@@ -99,6 +108,8 @@ Spalten: erwarteter Gewinn (Rechen-/Schätzwert, wenn nicht anders gesagt), Risi
 | L5 | **Touch nicht mehr hinter Video** (Patch 0003): beide Passthrough-Richtungen nebenläufig statt eines `select!` | bis zu einem USB-Videoschreibvorgang (≈ 0,5 ms bei 16 KiB, mehrere ms bei 512 B) je Touch; im Keyframe-Schub, wenn die Warteschlange voll ist, mehr | gering (gleiche Queues, gleiche Reihenfolge je Richtung) | ~50 Zeilen | `tcp_write` p90, Touch-Messung | **gebaut** (immer an) |
 | L6 | **USB-Pipelining** (Patch 0004 `usb_gadget_write_pipelined`) + 16-KiB-Transfers (v1) | eine Completion-Runde (IRQ → eventfd → Task → nächster Submit, ≈ 50–150 µs) je AA-Frame, ≈ 0,5–1 ms je Keyframe | mittel: UDC-abhängig; Rückweg per Web-UI/App | ~20 Zeilen | `usb_write` p50/p90, `usb_backlog_max`, AA stabil? | **gebaut**, Standard per Tune v2 = an |
 | L7 | **Messung** `latency_stats` (Patch 0005) | ermöglicht die übrigen Entscheidungen | keins (nur Dev, im Stabil-Bau aus) | ~250 Zeilen | Syslog `latency:` alle 10 s, `GET /latency-stats` | **gebaut**, nur Kanal dev |
+| L7b | TCP-Sicht und Spitzen (Patch 0007): `tcp_rtt`, `tcp_retrans`, Werte ≥ 50 ms mit Uhrzeit; S95wlanstats (nur dev): Station alle 10 s (Signal, Raten, tx retries/failed, inactive) | klärt die 40–60-s-Ausreißer (Handy-Scan? etwas Periodisches im Dongle?) | keins | ~100 Zeilen + Skript | Syslog `latency: … spikes:`, `wlanstats` | **gebaut** (Vorschlag Ketten-Thread) |
+| L9a | `phone_tcp_quickack` (Patch 0007): TCP_QUICKACK nach jedem Lesen neu setzen | Delayed-ACK/kleines cwnd nach einer Pause passt zu den +13 ms der Bilder über 40 kB | gering: doppelte ACK-Zahl auf der Luft | ~40 Zeilen | `assembly` p90 der großen Bilder, `tcp_retrans` | **gebaut**, Standard per Tune v2 = an (Vorschlag Ketten-Thread) |
 | L8 | Beacon-Intervall 100 → 50 TU (hostapd `beacon_int`) | halbiert die Doze-Wartezeit, falls L1 nicht greift | gering (Beacons 2 × so oft, ~0,3 % Luftzeit) | 1 Zeile Template | wie L1 | **nicht gebaut**, nur falls L1 wirkungslos |
 | L9 | bcmdhd `tcpack_sup_mode` REPLACE → OFF (config.txt) | ungewiss: REPLACE ersetzt wartende TCP-ACKs an das Handy, gröberer ACK-Takt für dessen Sender | gering | 1 Zeile | `assembly` p90 vorher/nachher | Messoption, nicht gebaut |
 | L10 | WMM-EDCA für das Handy (config.txt `wme_ac_sta_*`, z. B. BE wie VI) | nur in vollen Kanälen (Parkhaus, Stau mit vielen Hotspots); µs bis wenige ms | mittel (Fairness) | 1 Zeile | `assembly` p99 in vollen Umgebungen | Option |
@@ -109,7 +120,8 @@ Spalten: erwarteter Gewinn (Rechen-/Schätzwert, wenn nicht anders gesagt), Risi
 Geprüft und verworfen (Begründung im Vorgänger-Doc §3.4/3.5 bzw. hier):
 
 - `SO_PRIORITY 6`/`IP_TOS EF`: AC_VO gegen AC_VI bringt bei zwei Teilnehmern 10–50 µs.
-- `TCP_QUICKACK`: doppelte ACK-Rate konkurriert mit dem Video-Uplink des Handys, Nutzen ungewiss.
+- `TCP_QUICKACK`: zuerst verworfen (doppelte ACK-Rate), auf Vorschlag des Ketten-Threads doch als schaltbare
+  Option gebaut (L9a), weil die großen Bilder +13 ms zeigen.
 - Echtzeitpriorität für aa-proxy-rs: Risiko für dhd-/SDIO-Threads, Last ≤ 34 %; `nice -10` ist drin.
 - ACS (automatische Kanalwahl beim Start): kostet Sekunden Scan beim Start.
 - DDR/DMC, SDIO-Takt (schon 200 MHz SDR104), Hotpath-Umbau (< 0,1 ms).
@@ -133,6 +145,7 @@ durchleuchten“ gemeldet):
 | 0003 `mitm: run both passthrough directions concurrently` | `proxy()` im Passthrough: zwei Futures `to_device` (Frames an das eigene Gerät, plain_link-Injektion) und `from_reader` (Frames des Lesers an die Gegenseite) mit `tokio::try_join!` im selben Task statt eines `select!`. Vorher wartete ein Touch des Radios, bis der laufende 16-KiB-USB-Schreibvorgang samt Completion fertig war, und der USB-Schreibvorgang wartete, wenn `tx.send()` an einer vollen Queue hing. | – |
 | 0004 `ffs_io: optional pipelined USB writes` | Am Ende jedes AA-Frames stand `flush_async()` (wartet, bis alle AIO-Transfers des Frames fertig sind). Mit der Option werden die Transfers nur eingereiht. Die AIO-Queue (16 Einträge, usb-gadget 1.2.0) hält die Reihenfolge und blockiert, wenn sie voll ist, Gegendruck bleibt also. Der ZLP-Fall behält seinen Flush. | `usb_gadget_write_pipelined` |
 | 0005 `latency_stats` | Histogramme ohne Allokation (Viertel-Oktaven-Buckets, Auflösung 12,5–25 %): `assembly` (erster bis letzter Fragment-Eingang einer Nachricht vom Handy), `usb_write`, `tcp_write`, `usb_backlog_max`, `phone_rtt`, Ping-Verluste. Ausgabe mit der Transferstatistik (`stats_interval`) und als JSON auf `GET /latency-stats`. | `latency_stats` |
+| 0007 `phone_tcp` | TCP_INFO der Handy-Verbindung einmal pro Sekunde (`tcp_rtt`, `tcp_retrans`), Spitzen ≥ 50 ms mit Laufzeit und Uhrzeit im Statistik-Log, Option `phone_tcp_quickack` (TCP_QUICKACK nach jedem Lesen, tokio-Backend) | `phone_tcp_quickack` |
 | 0006 `phone_keepawake` | Je Sitzung ein Task (Abbruch über das Cancel-Token der Rückwärtsbrücken): ICMP-Echo (Raw-Socket, `SO_PRIORITY 5`) an die IP des Handys im Takt der Option, Antworten → `phone_rtt`. Fehler beenden nur die Probe, nie die Sitzung. | `phone_keepawake_ms` (0 = aus, sonst 5–1000) |
 
 Geprüft im Container: `cargo check --no-default-features` (so baut CS317), `cargo test --lib` 125 grün (neu: Bucket-,
@@ -145,8 +158,9 @@ worauf getestet wurde und was es anderswo betreffen kann (Regel aus aa-proxy-rs 
 |---|---|---|
 | `boot.cmd`: `bcmdhd.dhd_idletime=0` | bcmdhd gibt den SDIO-Busclock im Leerlauf nicht mehr frei. Quelle: `dhd_sdio.c` Watchdog: bei `idletime != 0` und `idlecount >= idletime` → `dhdsdio_bussleep()` bzw. `clkctl(CLK_NONE)`; Standard 1 Tick (`DHD_IDLETIME_TICKS`), Watchdog 10 ms. `dhd_idletime` ist `module_param`, wirkt für den eingebauten Treiber über die Kernel-Kommandozeile mit Präfix `bcmdhd.` | Zeile entfernen (Image) |
 | `etc/init.d/S94cpuidle` + `etc/default/cs317-tune` | sperrt `cpu-sleep` (rv1126.dtsi: PSCI 0x0010000, entry 120 µs, exit 250 µs, `local-timer-stop`, min residency 900 µs) auf allen Kernen; loggt die Zustände und den dhd-Parameter (`logger -t cs317-cpuidle`) | `CPUIDLE_DEEP=1` in `/etc/default/cs317-tune` (liegt im /etc-Overlay auf /data), Neustart |
-| `etc/init.d/S92aa-proxy-tune` v2 | einmalig (Marker `/data/.cs317-tune-v2`): `usb_gadget_write_pipelined = true`, `phone_keepawake_ms = 25`. Bei jedem Start nach `/etc/cs317-kanal`: dev → `latency_stats = true` und `stats_interval = 10`, falls 0; stabil → `latency_stats = false` | Web-UI/App, bleibt danach so |
+| `etc/init.d/S92aa-proxy-tune` v2 | einmalig (Marker `/data/.cs317-tune-v2`): `usb_gadget_write_pipelined = true`, `phone_keepawake_ms = 25`, `phone_tcp_quickack = true`. Bei jedem Start nach `/etc/cs317-kanal`: dev → `latency_stats = true` und `stats_interval = 10`, falls 0; stabil → `latency_stats = false` | Web-UI/App, bleibt danach so |
 | `etc/cs317-kanal` | `dev`; der Stabil-Bau (build-dongle.yml) schreibt `stabil` hinein | – |
+| `etc/init.d/S95wlanstats` | nur Kanal dev: alle 10 s `iw dev wlan0 station dump` verdichtet ins Syslog (`logger -t wlanstats`) | Stabil startet es nicht |
 
 Unverändert aus Dongle-1: 1512 MHz bei 800 mV (performance), 80 MHz/US/0/DTIM 1 mit Rückfall, 16-KiB-Transfers,
 `nice -10`, ohne WASM/OpenSSL/wican/obd, plain_link.
@@ -184,6 +198,7 @@ Dienste schlafen während der Sitzung.
 | `usb_gadget_write_transfer_bytes` | 16384 | L6 |
 | `usb_gadget_write_pipelined` | true | L6 |
 | `phone_keepawake_ms` | 25 | L1 |
+| `phone_tcp_quickack` | true | L9a |
 | `latency_stats` + `stats_interval` | dev: true + 10 | L7 |
 | `legacy` | true (Standard) | MTP-Vorlauf vor dem Accessory-Modus; ob der MIB2 ihn braucht, ist ungeprüft (Startzeit-Hebel S3) |
 | `enable_companion_bt` | true | späterer App-Weg ohne AA-Sitzung (B2) |
@@ -257,21 +272,35 @@ Gebaut wird erst mit der nächsten APK, die Daniel befiehlt.
 
 ---
 
-## 9. Messplan nach dem Einspielen (eine Fahrt, Kanal dev)
+## 9. Messplan nach dem Einspielen (abgestimmt mit dem Ketten-Thread, dessen §8)
+
+Je Fahrt eine Änderung, Radio mit `jitter=1`, aatouch/tlat, RC64-AA7I `plat=1` (sobald im SD-Paket):
+
+| Fahrt | Dongle | Zweck |
+|---|---|---|
+| M1 | altes Image (heutiger Stand) | Boden |
+| M2 | Latenzpaket, `phone_keepawake_ms = 0`, `phone_tcp_quickack = false` (Web-UI/App) | Wirkung von 80 MHz/US0, dhd_idletime, CPU-Idle, Pipelining, 0003 |
+| M3 | wie M2, `phone_keepawake_ms = 25` | Stromspar-Hypothese (phone_rtt, plat k=1 gegen k=2, T→V ruhig) |
+| M4 | wie M3, `phone_tcp_quickack = true` | Quickack an Bildern > 40 kB |
+
+Auswertung:
 
 1. `logread | grep -E "cs317-tune|cs317-cpuidle|hostapd-start|S99cpufreq|keepawake"`:
-   `v2: usb_gadget_write_pipelined=true phone_keepawake_ms=25`, `deep idle disabled … bcmdhd.dhd_idletime=0`,
-   `AP up with … vht_oper_chwidth=1`, `keeping the phone … awake`.
-2. `logread | grep latency:` alle 10 s: `phone_rtt p90` deutlich unter 20 ms (sonst döst das Handy trotz Ping →
-   L8 nachschieben), `assembly p90` gegen 20-MHz-Erwartung, `usb_write p90`, `usb_backlog_max`.
-3. Radio wie gewohnt mit `jitter=1`, aatouch/tlat an: Touch „T→V ruhig“ gegen median 75 / max 136 ms.
+   Tune-v2-Werte, `deep idle disabled … bcmdhd.dhd_idletime=0`, `AP up with … vht_oper_chwidth=1`.
+2. `logread | grep -E "latency:|wlanstats"` alle 10 s: `phone_rtt` p90 (≈ 100 ms = Handy döst trotz Ping → L8),
+   `assembly` p90, `usb_write` p90, `usb_backlog_max`, `tcp_retrans`, Spitzen mit Uhrzeit gegen die
+   40–60-s-Ausreißer, Station retries/failed/inactive.
+3. Radio: Transportverspätung median/p90/p99 gegen 13/23/39 ms, Touch „T→V ruhig“ gegen 75/136 ms, plat k=1/k=2.
 4. Bei Problemen einzeln zurück: `usb_gadget_write_pipelined=false` (AA hängt), `phone_keepawake_ms=0`,
-   `CPUIDLE_DEEP=1`.
+   `phone_tcp_quickack=false`, `CPUIDLE_DEEP=1`.
 
----
+Hinweis zur Standardbelegung: Projektregel „neue Funktionen im Dev-Paket an und schaltbar“. Der Ketten-Thread
+hätte Keepalive erst nach Messung eingeschaltet (Wärme im Handy könnte mehr 30-fps-Phasen bringen). Deshalb ist
+M2 mit Keepalive aus geplant; die Wärme zeigt sich am 30-fps-Anteil zwischen M2 und M3.
 
 ## 10. Bau
 
-buildroot-Branch `dongle-latenz` (auf main 80636a4), Commit 5d8382e, Lauf 48413375153 (workflow_dispatch,
-Board aaw1-cs317). Ergebnis, sha256 und Größen werden nach dem Bau hier eingetragen. Danach Merge nach buildroot
+buildroot-Branch `dongle-latenz` (auf main 80636a4): Commit 5d8382e (Patches 0003–0006, Board), Lauf 48413375153
+als Kompilierprobe; Commit 4723956 (+ 0007, Quickack, S95wlanstats), Lauf 48414917325 = maßgeblicher Bau
+(workflow_dispatch, Board aaw1-cs317). Ergebnis, sha256 und Größen werden nach dem Bau hier eingetragen. Danach Merge nach buildroot
 `main` und Übergabe an den Release-Thread (Submodul `dongle/buildroot` in ACP, Release `dongle-<n>` Kanal dev).
