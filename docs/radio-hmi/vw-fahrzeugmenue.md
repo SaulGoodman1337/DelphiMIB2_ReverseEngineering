@@ -91,7 +91,51 @@ Listen: `generated.de.vw.mib.asl.internal.ListManager.getGenericASLList(id).getR
 - Die Sound-Schreibstrecke (aasound) ist bis heute nicht am Radio belegt: In den Logs vom 09.12. (08:09, 08:37) kam nur
   `snd get` an, nie ein Setzbefehl, das heißt in der App wurde kein Regler bewegt. Die Strecke App → cmd.txt → aaapp ist
   für `get` und Setzbefehle identisch; aasetup nutzt sie ebenso.
-- Ausgelassen (eigene Entscheidung, siehe Fragenliste 2026-12-09-fahrzeugmenue): Werkseinstellungen, Ölwechsel-Reset,
-  Ambientebeleuchtung/Farben (Golf 7 VFL ohne), Fahrerassistenz (Front Assist/Lane Assist nicht verbaut), ESC-Modus,
-  Datum/Uhrzeit/Einheiten (DSICarTimeUnitsLanguage, eigener Teil), Radio-Einstellungen (SETUP-Taste: Anzeige, Ton, …).
-- Möglicher Ausbau: CAR-Taste am Radio öffnet die AA-App (wie SOUND-Taste, Tastencode noch nicht gemessen).
+- Weiterhin ausgelassen: Ambientebeleuchtung/Farben (Golf 7 VFL ohne), Fahrerassistenz (Front Assist/Lane Assist nicht
+  verbaut), ESC-Modus, Menüsprache, Bluetooth/WLAN-Einstellungen. Werkseinstellungen, Ölwechsel-Reset, Datum/Uhrzeit,
+  Einheiten, Radio-SETUP-Anzeige und CAR-Taste sind seit dem Nachtrag 09.12. abends drin (Abschnitt 6).
+
+## 6. Nachtrag 09.12. abends: Daniels Antworten (F1 B, F2 Kachel, F3 CAR-Taste, F4 Resets, F5 Uhrzeit/Einheiten)
+
+Dekompilat: `research/hmi-setup/dekompilat/` (ASLSystemSetter, ASLSystemPropertyManager, AslTargetSystemDate/Units/General,
+ASLSystemAPIImpl, ASLDisplayManagementTarget, SystemServicesImpl, ProximityEnablementManager, ASLCarServiceSetter,
+keypanel Constants).
+
+**Empfang.** Die Radio-SETUP-Events sind in `ASLSystemAPIImpl` als PreRegisteredIds für die System-Targets 5602 (General),
+5603 (Uhr/Anzeige), 5604 (Annäherung) und in `ASLDisplaymanagementAPIImpl` für 0x111700 (Helligkeit) eingetragen;
+Uhrzeit/Datum empfängt `AslTargetSystemDate`, Einheiten `AslTargetSystemUnits`. `triggerObserver(id, ev)` erreicht sie
+genauso wie die CAR-Events, aasetup v2 nutzt denselben Weg.
+
+| Schlüssel | Event (ASLSystemSetter) | Parameter | Wert lesen (Datapool) | vorhanden / bedienbar |
+|---|---|---|---|---|
+| disp.bright | DISPLAY_BRIGHTNESS 1073743164 | P0 0 (hell) .. 4 | 1605 | immer |
+| disp.daynight | DAY_NIGHT_MODE 1073743156 | 0 Tag, 1 Nacht, 2 Auto | 1602 | immer |
+| disp.prox | TOGGLE_PROXIMITY_ON_OFF 1073743194 | Toggle | 1684 bool | immer |
+| disp.clock | TOGGLE_SHOW_CLOCK 1073743198 | Toggle (ClockManager) | 1693 bool | immer |
+| time.h / time.m | INCREASE/DECREASE_TIME_HOUR/MINUTE | ohne | 1640 / 1641 | 1705 / 1706 |
+| date.d / date.mo / date.y | INCREASE/DECREASE_DATE_DAY/MONTH/YEAR | ohne | 1598 / 1599 / 1600 | 1653 / 1655 |
+| time.src | TIME_MASTER 1073743195 | 0 manuell, 2 GPS (1 lehnt der Empfänger ab) | 1593 | 1703 / 1704 |
+| time.zone | TIME_ZONE 1073743196 | Index 0..34 | 1594 | 1707 / 1708 |
+| time.dst / time.autodst | TOGGLE_SUMMERTIME / TOGGLE_AUTO_SUMMERTIME | Toggle | 1631 / 1648 | 1696 bzw. 1649 / 1697 |
+| time.fmt | TOGGLE_TIME_FORMAT 1073743204 | Toggle | 1643 (0 = 12 h, 1 = 24 h) | 1657 / 1659 |
+| date.fmt | DATE_FORMAT 1073743155 | 0 TMJ, 1 JMT, 2 MTJ | 1601 | 1656 / 1658 |
+| unit.dist / unit.speed / unit.temp | TOGGLE_DISTANCE/SPEED/TEMPERATURE_UNIT | Toggle | 1584 / 1590 / 1592 (0/1) | 1662/1663, 1694/1695, 1699/1700 |
+| unit.vol | VOLUME_UNIT 1073743210 | 0 l, 1 gal US, 2 gal UK | 1596 | 1716 / 1717 |
+| unit.press | PRESSURE_UNIT 1073743182 | 0 kPa, 1 bar, 2 psi | 1588 | 1682 / 1683 |
+| unit.cons | PETROL_CONSUMPTION_UNIT 1073743181 | 0 l/100km, 1 km/l, 2 mpg US, 3 mpg UK | 1587 | 1679 / 1668 |
+| reset.oil | ASLCarServiceSetter.RESET_SIA_OIL 1073744978 | ohne → `dsiCarKombi.resetSIAValue(3)` | – | FunctionIds 80 |
+| reset.factory | ASLCarSetter.RESET_TO_FACTORY_SETTING 1073744866 | P0 0 → `FactoryResetService.reset(CAR)` | – | FunctionIds 112 |
+
+Uhrzeit/Datum: Die Pfeil-Events ändern nur den Zwischenwert im Target und starten einen 1-s-Timer
+(`EV_TIME_SETUP_TIMER`), danach geht die Zeit per DSICarTimeUnitsLanguage an Kombi/Radio, wie bei den Pfeilen im VW-Menü.
+Die Toggle-Events für Einheiten und Uhrzeitformat lesen den eigenen Ist-Zustand (`systemData.isDistanceUnitKm()` …) und
+setzen das Gegenteil; aasetup sendet sie daher nur, wenn der Datapool-Wert vom Wunsch abweicht.
+Die Werkseinstellungen betreffen nur die Fahrzeugeinstellungen (P0 0 = `FactoryResetComponents.CAR`), nicht das Radio.
+
+**CAR-Taste.** `org.dsi.ifc.keypanel.Constants.KEY_CAR = 6` (KEY_MED 1, KEY_TEL 3, KEY_TUN 15, KEY_MENU 78, KEY_TONE 86
+stimmen mit den am Auto gemessenen Codes überein, daher ist 13:6 sehr wahrscheinlich). aakeys v4.3: Aktion `setup`,
+Regel `x:6 = setup`; kurz = AA + open.txt „setup“ → App startet per `CarContext.startCarApp` den eigenen
+`SetupCarService`; lang = VW-Fahrzeugmenü (long=1). Muss beim Test im aakeys.log bestätigt werden.
+
+**Kachel.** AppConnect+ hat jetzt die Kachel „Fahrzeug“ (ersetzt „Reifen“, damit das Gitter bei 6 Kacheln bleibt;
+Reifen ist eine Zeile in „Fahrzeug“).
