@@ -347,3 +347,42 @@ neu; nach 5 Fehlversuchen bootet U-Boot die alte Partition. `/data` (Konfig) ble
 
 Upstream: Bewährt sich der Patch, geht Commit 0002 als PR an `aa-proxy/aa-proxy-rs` (zusammen mit dem
 CS317-Template als PR an `aa-proxy/buildroot`). Der PR ist **noch nicht** geöffnet.
+
+## 6. Ländercode CN/38 am Dongle (09.12.)
+
+Befund aus der Fahrt 09.12. 08:37 (`docs/fahrten-auswertung/test-20261209-0837-auswertung.md` §5): Der
+80-MHz-Start schlug fehl, `hostapd-start` fiel auf 20 MHz zurück. Der Treiber meldete das Land **CN/38**.
+
+Ursache im Treiber-Quelltext (cpebit/kernel f7f6605, `drivers/net/wireless/rockchip_wlan/rkwifi/bcmdhd`):
+
+- `dhd_config.c::dhd_conf_preinit()` setzt für `BCM4345_CHIP_ID` (AP6255) fest
+  `country_abbrev = ccode = "CN"`, `rev = 38`. Das ist der Rockchip-Standard für China-Geräte.
+- Überschreiben lässt es sich nur über die Modul-Konfig `config.txt` mit `ccode=` und `regrev=`
+  (`dhd_conf_read_config`). Gelesen wird sie im Verzeichnis der nvram-Datei. Weil
+  `CONFIG_PATH_AUTO_SELECT` in `dhd_config.h` auskommentiert ist, heißt die Datei genau `config.txt` und nicht
+  `config_ap6255.txt`.
+- Das rkwifibt-Paket liefert weder `config.txt` noch eine CLM-Blob (`dhd_apply_default_clm: Ignore clm file`).
+  Es gilt die in die Firmware 7.45.100.18 eingebaute CLM 7.14.8 von 2014. Deren Kanalfreigaben für CN/38
+  bestimmen die Kanalflags, die dhd an cfg80211 meldet. Damit lehnt hostapd die 80-MHz-Konfiguration ab,
+  bevor `wl_cfg80211_set_channel` überhaupt aufgerufen wird. Die hostapd-Einstellung `country_code=US` ändert
+  daran nichts, weil die Firmware-CLM den Kanalsatz des Treibers vorgibt.
+
+Welcher Code die geringsten Einschränkungen hat: Broadcom-CLMs kennen Test-Locales wie `ALL` oder `XZ`/`XV`.
+Ob die eingebaute CLM 7.14.8 sie enthält, ist ohne `wl country list` am Gerät nicht feststellbar, und ein
+unbekannter Code wird von der Firmware abgelehnt. Für 36–48 bei 80 MHz ohne DFS reicht **US/0**: UNII-1 ist
+dort ohne DFS und mit bis zu 30 dBm (EIRP-Grenze FCC) erlaubt, mehr als in der EU (23 dBm). US/0 passt außerdem
+zum aa-proxy-Standard `country_code = US`.
+
+Umsetzung buildroot (Branch `wifi-country-us`):
+
+- `external/board/aaw1-cs317/rootfs_overlay/system/etc/firmware/config.txt`: `ccode=US`, `regrev=0`.
+- `hostapd-start` schreibt zusätzlich die Länderzeilen des Treibers aus dmesg ins Syslog
+  (`hostapd-start:   dhd: … Country code: US (US/0)`).
+- Mit dabei ist v2 von `hostapd-start` (49e006e): hostapd-Fehlerzeilen und `iw phy`-Kanalflags im Syslog,
+  dazwischen eine 40-MHz-Stufe.
+
+Prüfen nach dem Einspielen: `logread | grep hostapd-start` zeigt `Country code: US (US/0)` und „AP up with: … vht_oper_chwidth=1“.
+Kommt trotzdem nur 40 oder 20 MHz, stehen die Fehlerzeilen und die Flags für 36–48 im selben Log.
+
+Upstream: zusammen mit Patch 0002 (aa-proxy-rs) als PR an `aa-proxy/buildroot` vorgemerkt (CS317-Template,
+`hostapd-start`, `config.txt`). Noch nicht geöffnet.
