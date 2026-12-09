@@ -1,0 +1,904 @@
+final class de.vw.mib.asl.internal.radio.amfm.presets.AmFmPresetTarget extends de.vw.mib.genericevents.AbstractTarget {
+  private final de.vw.mib.asl.internal.radio.amfm.presets.AmFmPresetModel mModel;
+
+  de.vw.mib.asl.internal.radio.amfm.presets.AmFmPresetTarget(de.vw.mib.genericevents.Target, de.vw.mib.asl.internal.radio.amfm.presets.AmFmPresetModel) throws java.lang.Exception;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokeinterface #151,  1          // InterfaceMethod de/vw/mib/genericevents/Target.getMainObject:()Lde/vw/mib/genericevents/GenericEvents;
+       7: invokespecial #148                // Method de/vw/mib/genericevents/AbstractTarget."<init>":(Lde/vw/mib/genericevents/GenericEvents;)V
+      10: aload_0
+      11: aload_2
+      12: putfield      #152                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      15: aload_0
+      16: invokevirtual #111                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.getEventDispatcher:()Lde/vw/mib/genericevents/EventDispatcherHSM;
+      19: aload_1
+      20: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/genericevents/Target.getTargetId:()I
+      25: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/genericevents/EventDispatcherHSM.getTaskId:(I)Ljava/lang/String;
+      30: astore_3
+      31: aload_0
+      32: invokevirtual #111                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.getEventDispatcher:()Lde/vw/mib/genericevents/EventDispatcherHSM;
+      35: aload_0
+      36: aload_3
+      37: invokeinterface #155,  3          // InterfaceMethod de/vw/mib/genericevents/EventDispatcherHSM.registerTarget:(Lde/vw/mib/genericevents/Target;Ljava/lang/String;)I
+      42: pop
+      43: return
+
+  public int getClassifier();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public int getSubClassifier();
+    Code:
+       0: sipush        128
+       3: ireturn
+
+  public void gotEvent(de.vw.mib.genericevents.EventGeneric) throws java.lang.Exception;
+    Code:
+       0: aload_1
+       1: invokevirtual #112                // Method de/vw/mib/genericevents/EventGeneric.getReceiverEventId:()I
+       4: lookupswitch  { // 19
+                     8: 168
+                     9: 306
+                100255: 1604
+                100256: 2021
+            1073742987: 1769
+            1073742991: 1895
+            1073742996: 938
+            1073742997: 438
+            1073743003: 1010
+            1073743004: 1133
+            1073743005: 1257
+            1073743019: 1497
+            1073743038: 503
+            1073743040: 580
+            1073743042: 652
+            1073743071: 724
+            1073743079: 577
+            1073744214: 1597
+            1073744427: 1380
+               default: 2078
+          }
+     168: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     171: sipush        128
+     174: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+     179: ifeq          213
+     182: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     185: sipush        128
+     188: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+     193: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+     196: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     201: ldc           #4                  // String PresetTarget received NOTIFY_TARGET_REGISTERED
+     203: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     208: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+     213: aload_0
+     214: ldc           #5                  // int 1073742996
+     216: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     219: aload_0
+     220: ldc           #6                  // int 1073742997
+     222: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     225: aload_0
+     226: ldc           #7                  // int 1073743019
+     228: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     231: aload_0
+     232: ldc           #8                  // int 1073743003
+     234: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     237: aload_0
+     238: ldc           #9                  // int 1073743004
+     240: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     243: aload_0
+     244: ldc           #10                 // int 1073743005
+     246: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     249: aload_0
+     250: ldc           #11                 // int 1073743040
+     252: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     255: aload_0
+     256: ldc           #12                 // int 1073743042
+     258: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     261: aload_0
+     262: ldc           #13                 // int 1073743071
+     264: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     267: aload_0
+     268: ldc           #14                 // int 1073743079
+     270: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     273: aload_0
+     274: ldc           #15                 // int 1073743038
+     276: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     279: aload_0
+     280: ldc           #16                 // int 1073742987
+     282: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     285: aload_0
+     286: ldc           #17                 // int 1073742991
+     288: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     291: aload_0
+     292: ldc           #18                 // int 1073744427
+     294: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     297: aload_0
+     298: ldc           #19                 // int 1073744214
+     300: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.addObserver:(I)V
+     303: goto          2078
+     306: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     309: sipush        128
+     312: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+     317: ifeq          351
+     320: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     323: sipush        128
+     326: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+     331: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+     334: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     339: ldc           #20                 // String PresetTarget received NOTIFY_TARGET_UNREGISTERED
+     341: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     346: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+     351: aload_0
+     352: ldc           #5                  // int 1073742996
+     354: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.removeObserver:(I)V
+     357: aload_0
+     358: ldc           #6                  // int 1073742997
+     360: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.removeObserver:(I)V
+     363: aload_0
+     364: ldc           #7                  // int 1073743019
+     366: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.removeObserver:(I)V
+     369: aload_0
+     370: ldc           #8                  // int 1073743003
+     372: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.removeObserver:(I)V
+     375: aload_0
+     376: ldc           #9                  // int 1073743004
+     378: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.removeObserver:(I)V
+     381: aload_0
+     382: ldc           #10                 // int 1073743005
+     384: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.removeObserver:(I)V
+     387: aload_0
+     388: ldc           #11                 // int 1073743040
+     390: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.removeObserver:(I)V
+     393: aload_0
+     394: ldc           #12                 // int 1073743042
+     396: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.removeObserver:(I)V
+     399: aload_0
+     400: ldc           #13                 // int 1073743071
+     402: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.removeObserver:(I)V
+     405: aload_0
+     406: ldc           #14                 // int 1073743079
+     408: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.removeObserver:(I)V
+     411: aload_0
+     412: ldc           #15                 // int 1073743038
+     414: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.removeObserver:(I)V
+     417: aload_0
+     418: ldc           #16                 // int 1073742987
+     420: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.removeObserver:(I)V
+     423: aload_0
+     424: ldc           #17                 // int 1073742991
+     426: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.removeObserver:(I)V
+     429: aload_0
+     430: ldc           #18                 // int 1073744427
+     432: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.removeObserver:(I)V
+     435: goto          2078
+     438: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     441: sipush        128
+     444: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+     449: ifeq          483
+     452: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     455: sipush        128
+     458: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+     463: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+     466: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     471: ldc           #21                 // String PresetTarget received ASL_RADIO_ACTIVATE_STATION_PRESET__BY_ID
+     473: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     478: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+     483: invokestatic  #22                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isAm:()Z
+     486: ifne          495
+     489: invokestatic  #23                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isFm:()Z
+     492: ifeq          2078
+     495: aload_0
+     496: aload_1
+     497: invokevirtual #115                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.tunePresetStationTriggeredBySpeechControl:(Lde/vw/mib/genericevents/EventGeneric;)V
+     500: goto          2078
+     503: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     506: sipush        128
+     509: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+     514: ifeq          548
+     517: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     520: sipush        128
+     523: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+     528: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+     531: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     536: ldc           #24                 // String PresetTarget received ASL_RADIO_SET_PRESET_ICON_DIMENSION
+     538: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     543: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+     548: invokestatic  #25                 // Method de/vw/mib/asl/internal/radio/RadioData.getAmfmDatabase:()Lde/vw/mib/asl/internal/radio/amfm/AmfmController;
+     551: aload_1
+     552: iconst_0
+     553: invokevirtual #116                // Method de/vw/mib/genericevents/EventGeneric.getInt:(I)I
+     556: invokeinterface #160,  2          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/AmfmController.setPresetWidth:(I)V
+     561: invokestatic  #25                 // Method de/vw/mib/asl/internal/radio/RadioData.getAmfmDatabase:()Lde/vw/mib/asl/internal/radio/amfm/AmfmController;
+     564: aload_1
+     565: iconst_1
+     566: invokevirtual #116                // Method de/vw/mib/genericevents/EventGeneric.getInt:(I)I
+     569: invokeinterface #161,  2          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/AmfmController.setPresetHeigth:(I)V
+     574: goto          2078
+     577: goto          2078
+     580: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     583: sipush        128
+     586: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+     591: ifeq          625
+     594: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     597: sipush        128
+     600: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+     605: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+     608: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     613: ldc           #26                 // String PresetTarget received ASL_RADIO_SET_INDEX_OF_PRESET_BANK_AM
+     615: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     620: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+     625: aload_1
+     626: iconst_0
+     627: invokevirtual #116                // Method de/vw/mib/genericevents/EventGeneric.getInt:(I)I
+     630: istore_2
+     631: aload_0
+     632: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+     635: iconst_0
+     636: iload_2
+     637: getstatic     #27                 // Field de/vw/mib/asl/internal/radio/RadioConstants.PRESETS_PER_BANK:I
+     640: idiv
+     641: invokevirtual #117                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setBankIndex:(II)V
+     644: aload_0
+     645: iconst_0
+     646: invokespecial #149                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.setIndexOfCurrStInPresetList:(I)V
+     649: goto          2078
+     652: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     655: sipush        128
+     658: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+     663: ifeq          697
+     666: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     669: sipush        128
+     672: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+     677: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+     680: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     685: ldc           #28                 // String PresetTarget received ASL_RADIO_SET_INDEX_OF_PRESET_BANK_FM
+     687: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     692: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+     697: aload_1
+     698: iconst_0
+     699: invokevirtual #116                // Method de/vw/mib/genericevents/EventGeneric.getInt:(I)I
+     702: istore_2
+     703: aload_0
+     704: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+     707: iconst_1
+     708: iload_2
+     709: getstatic     #27                 // Field de/vw/mib/asl/internal/radio/RadioConstants.PRESETS_PER_BANK:I
+     712: idiv
+     713: invokevirtual #117                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setBankIndex:(II)V
+     716: aload_0
+     717: iconst_1
+     718: invokespecial #149                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.setIndexOfCurrStInPresetList:(I)V
+     721: goto          2078
+     724: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     727: sipush        128
+     730: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+     735: ifeq          769
+     738: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     741: sipush        128
+     744: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+     749: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+     752: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     757: ldc           #29                 // String PresetTarget received ASL_RADIO_STORE_CURRENT_STATION_PRESET
+     759: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     764: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+     769: invokestatic  #22                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isAm:()Z
+     772: ifne          781
+     775: invokestatic  #23                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isFm:()Z
+     778: ifeq          899
+     781: aload_1
+     782: iconst_0
+     783: invokevirtual #116                // Method de/vw/mib/genericevents/EventGeneric.getInt:(I)I
+     786: istore_2
+     787: aload_0
+     788: invokevirtual #118                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.isTraceEnabled:()Z
+     791: ifeq          824
+     794: aload_0
+     795: invokevirtual #119                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.trace:()Lde/vw/mib/log4mib/LogMessage;
+     798: getstatic     #30                 // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM:Ljava/lang/String;
+     801: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     806: ldc           #31                 // String ASL_RADIO_STORE_CURRENT_STATION_PRESET, preset index:
+     808: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     813: iload_2
+     814: invokeinterface #162,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(I)Lde/vw/mib/log4mib/LogMessage;
+     819: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+     824: getstatic     #32                 // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.configManagerDiag:Lde/vw/mib/configuration/ConfigurationManagerDiag;
+     827: iconst_2
+     828: invokeinterface #163,  2          // InterfaceMethod de/vw/mib/configuration/ConfigurationManagerDiag.isFeatureFlagSet:(I)Z
+     833: ifeq          857
+     836: invokestatic  #25                 // Method de/vw/mib/asl/internal/radio/RadioData.getAmfmDatabase:()Lde/vw/mib/asl/internal/radio/amfm/AmfmController;
+     839: invokeinterface #164,  1          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/AmfmController.getCurrentStation:()Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;
+     844: astore_3
+     845: aload_0
+     846: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+     849: iload_2
+     850: aload_3
+     851: invokevirtual #120                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.storeStationOnPreset:(ILde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+     854: goto          865
+     857: aload_0
+     858: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+     861: iload_2
+     862: invokevirtual #121                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.storeFreezedStationOnPreset:(I)V
+     865: invokestatic  #33                 // Method de/vw/mib/asl/internal/radio/amfm/AmFmFactory.getAslAmfmModelController:()Lde/vw/mib/asl/internal/radio/amfm/model/AmFmModelController;
+     868: invokeinterface #165,  1          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/model/AmFmModelController.presetStoredSuccessfully:()V
+     873: invokestatic  #25                 // Method de/vw/mib/asl/internal/radio/RadioData.getAmfmDatabase:()Lde/vw/mib/asl/internal/radio/amfm/AmfmController;
+     876: invokeinterface #166,  1          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/AmfmController.getCurrentStationList:()Lde/vw/mib/asl/internal/radio/amfm/lists/AmFmStationList;
+     881: astore_3
+     882: aconst_null
+     883: aload_3
+     884: if_acmpeq     891
+     887: aload_3
+     888: invokevirtual #122                // Method de/vw/mib/asl/internal/radio/amfm/lists/AmFmStationList.updateStationListToHMI:()V
+     891: invokestatic  #34                 // Method de/vw/mib/asl/internal/radio/amfm/AmFmFactory.getInstanceEUStationListViewWalker:()Lde/vw/mib/asl/internal/radio/amfm/lists/AmFmUIStationList;
+     894: invokeinterface #167,  1          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/lists/AmFmUIStationList.updateStationIsOnPreset:()V
+     899: invokestatic  #35                 // Method de/vw/mib/asl/internal/radio/RadioCodingAdapter.isRadioTileFeatureActivated:()Z
+     902: ifeq          922
+     905: invokestatic  #36                 // Method de/vw/mib/asl/internal/radio/RadioServiceManager.getServiceManager:()Lde/vw/mib/asl/internal/radio/RadioServiceManager;
+     908: invokevirtual #123                // Method de/vw/mib/asl/internal/radio/RadioServiceManager.getTileStationList:()Lde/vw/mib/asl/internal/radio/tile/list/TileStationList;
+     911: astore_2
+     912: aconst_null
+     913: aload_2
+     914: if_acmpeq     922
+     917: aload_2
+     918: invokevirtual #124                // Method de/vw/mib/asl/internal/radio/tile/list/TileStationList.initTiles:()[Lde/vw/mib/asl/internal/radio/transformer/TileListCollector;
+     921: pop
+     922: goto          2078
+     925: astore_2
+     926: getstatic     #38                 // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+     929: aload_2
+     930: invokeinterface #168,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+     935: goto          2078
+     938: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     941: sipush        128
+     944: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+     949: ifeq          983
+     952: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+     955: sipush        128
+     958: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+     963: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+     966: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     971: ldc           #39                 // String PresetTarget received ASL_RADIO_ACTIVATE_STATION_PRESET
+     973: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+     978: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+     983: invokestatic  #22                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isAm:()Z
+     986: ifne          995
+     989: invokestatic  #23                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isFm:()Z
+     992: ifeq          2078
+     995: aload_1
+     996: iconst_0
+     997: invokevirtual #116                // Method de/vw/mib/genericevents/EventGeneric.getInt:(I)I
+    1000: istore_2
+    1001: aload_0
+    1002: iload_2
+    1003: invokevirtual #125                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.activateStationPreset:(I)Z
+    1006: pop
+    1007: goto          2078
+    1010: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1013: sipush        128
+    1016: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+    1021: ifeq          1055
+    1024: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1027: sipush        128
+    1030: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+    1035: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+    1038: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1043: ldc           #40                 // String PresetTarget received ASL_RADIO_DELETE_ALL_PRESETS
+    1045: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1050: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+    1055: aload_1
+    1056: iconst_0
+    1057: invokevirtual #116                // Method de/vw/mib/genericevents/EventGeneric.getInt:(I)I
+    1060: istore_2
+    1061: iload_2
+    1062: invokestatic  #41                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isAm:(I)Z
+    1065: ifne          1075
+    1068: iload_2
+    1069: invokestatic  #42                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isFm:(I)Z
+    1072: ifeq          1120
+    1075: aload_0
+    1076: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+    1079: iload_2
+    1080: iconst_0
+    1081: invokevirtual #126                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.deletePresets:(IZ)V
+    1084: invokestatic  #35                 // Method de/vw/mib/asl/internal/radio/RadioCodingAdapter.isRadioTileFeatureActivated:()Z
+    1087: ifeq          1107
+    1090: invokestatic  #36                 // Method de/vw/mib/asl/internal/radio/RadioServiceManager.getServiceManager:()Lde/vw/mib/asl/internal/radio/RadioServiceManager;
+    1093: invokevirtual #123                // Method de/vw/mib/asl/internal/radio/RadioServiceManager.getTileStationList:()Lde/vw/mib/asl/internal/radio/tile/list/TileStationList;
+    1096: astore_3
+    1097: aconst_null
+    1098: aload_3
+    1099: if_acmpeq     1107
+    1102: aload_3
+    1103: invokevirtual #124                // Method de/vw/mib/asl/internal/radio/tile/list/TileStationList.initTiles:()[Lde/vw/mib/asl/internal/radio/transformer/TileListCollector;
+    1106: pop
+    1107: goto          1120
+    1110: astore_3
+    1111: getstatic     #38                 // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+    1114: aload_3
+    1115: invokeinterface #168,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+    1120: invokestatic  #33                 // Method de/vw/mib/asl/internal/radio/amfm/AmFmFactory.getAslAmfmModelController:()Lde/vw/mib/asl/internal/radio/amfm/model/AmFmModelController;
+    1123: iload_2
+    1124: iconst_0
+    1125: invokeinterface #169,  3          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/model/AmFmModelController.updateAtLeastOnePresetHasLogo:(IZ)V
+    1130: goto          2078
+    1133: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1136: sipush        128
+    1139: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+    1144: ifeq          1178
+    1147: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1150: sipush        128
+    1153: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+    1158: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+    1161: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1166: ldc           #43                 // String PresetTarget received ASL_RADIO_DELETE_PRESET
+    1168: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1173: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+    1178: aload_1
+    1179: iconst_0
+    1180: invokevirtual #116                // Method de/vw/mib/genericevents/EventGeneric.getInt:(I)I
+    1183: istore_2
+    1184: iload_2
+    1185: invokestatic  #41                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isAm:(I)Z
+    1188: ifne          1198
+    1191: iload_2
+    1192: invokestatic  #42                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isFm:(I)Z
+    1195: ifeq          2078
+    1198: aload_1
+    1199: iconst_1
+    1200: invokevirtual #116                // Method de/vw/mib/genericevents/EventGeneric.getInt:(I)I
+    1203: istore_3
+    1204: aload_0
+    1205: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+    1208: iload_2
+    1209: iload_3
+    1210: invokevirtual #127                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.deletePreset:(II)V
+    1213: invokestatic  #35                 // Method de/vw/mib/asl/internal/radio/RadioCodingAdapter.isRadioTileFeatureActivated:()Z
+    1216: ifeq          1239
+    1219: invokestatic  #36                 // Method de/vw/mib/asl/internal/radio/RadioServiceManager.getServiceManager:()Lde/vw/mib/asl/internal/radio/RadioServiceManager;
+    1222: invokevirtual #123                // Method de/vw/mib/asl/internal/radio/RadioServiceManager.getTileStationList:()Lde/vw/mib/asl/internal/radio/tile/list/TileStationList;
+    1225: astore        4
+    1227: aconst_null
+    1228: aload         4
+    1230: if_acmpeq     1239
+    1233: aload         4
+    1235: invokevirtual #124                // Method de/vw/mib/asl/internal/radio/tile/list/TileStationList.initTiles:()[Lde/vw/mib/asl/internal/radio/transformer/TileListCollector;
+    1238: pop
+    1239: goto          1254
+    1242: astore        4
+    1244: getstatic     #38                 // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+    1247: aload         4
+    1249: invokeinterface #168,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+    1254: goto          2078
+    1257: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1260: sipush        128
+    1263: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+    1268: ifeq          1302
+    1271: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1274: sipush        128
+    1277: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+    1282: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+    1285: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1290: ldc           #44                 // String PresetTarget received DELETE_PRESET_LOGO
+    1292: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1297: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+    1302: aload_1
+    1303: iconst_0
+    1304: invokevirtual #116                // Method de/vw/mib/genericevents/EventGeneric.getInt:(I)I
+    1307: istore_2
+    1308: invokestatic  #22                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isAm:()Z
+    1311: ifne          1320
+    1314: invokestatic  #23                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isFm:()Z
+    1317: ifeq          1331
+    1320: invokestatic  #45                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.get:()I
+    1323: iload_2
+    1324: invokestatic  #46                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.deletePresetLogo:(II)Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;
+    1327: pop
+    1328: goto          1361
+    1331: invokestatic  #47                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isDab:()Z
+    1334: ifeq          1361
+    1337: invokestatic  #48                 // Method de/vw/mib/asl/internal/radio/RadioData.getDabDatabase:()Lde/vw/mib/asl/internal/radio/dab/DabDatabase;
+    1340: getfield      #128                // Field de/vw/mib/asl/internal/radio/dab/DabDatabase.dabPresetList:Lde/vw/mib/asl/internal/radio/dab/presets/DabPresetList;
+    1343: iload_2
+    1344: invokevirtual #129                // Method de/vw/mib/asl/internal/radio/dab/presets/DabPresetList.deletePresetPictureForAllMatchingServices:(I)Lorg/dsi/ifc/radio/ServiceInfo;
+    1347: astore_3
+    1348: invokestatic  #48                 // Method de/vw/mib/asl/internal/radio/RadioData.getDabDatabase:()Lde/vw/mib/asl/internal/radio/dab/DabDatabase;
+    1351: getfield      #128                // Field de/vw/mib/asl/internal/radio/dab/DabDatabase.dabPresetList:Lde/vw/mib/asl/internal/radio/dab/presets/DabPresetList;
+    1354: invokevirtual #130                // Method de/vw/mib/asl/internal/radio/dab/presets/DabPresetList.notifyHmi:()V
+    1357: aload_3
+    1358: invokestatic  #49                 // Method de/vw/mib/asl/internal/radio/radiodata/RadioDataApi.deleteDabLogoFromHmiLogoBuffer:(Lorg/dsi/ifc/radio/ServiceInfo;)V
+    1361: invokestatic  #50                 // Method de/vw/mib/asl/internal/radio/radiodata/RadioDataApi.requestPersistStationLogosInSouthSideDb:()V
+    1364: goto          2078
+    1367: astore_2
+    1368: getstatic     #38                 // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+    1371: aload_2
+    1372: invokeinterface #168,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+    1377: goto          2078
+    1380: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1383: sipush        128
+    1386: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+    1391: ifeq          1425
+    1394: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1397: sipush        128
+    1400: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+    1405: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+    1408: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1413: ldc           #51                 // String PresetTarget received DELETE_ALL_PRESET_LOGOS
+    1415: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1420: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+    1425: aload_1
+    1426: iconst_0
+    1427: invokevirtual #116                // Method de/vw/mib/genericevents/EventGeneric.getInt:(I)I
+    1430: istore_2
+    1431: iload_2
+    1432: ifne          1442
+    1435: iconst_0
+    1436: invokestatic  #52                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.deleteAllPresetLogos:(I)V
+    1439: goto          1468
+    1442: iload_2
+    1443: iconst_1
+    1444: if_icmpne     1454
+    1447: iconst_1
+    1448: invokestatic  #52                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.deleteAllPresetLogos:(I)V
+    1451: goto          1468
+    1454: iload_2
+    1455: iconst_2
+    1456: if_icmpne     1468
+    1459: invokestatic  #48                 // Method de/vw/mib/asl/internal/radio/RadioData.getDabDatabase:()Lde/vw/mib/asl/internal/radio/dab/DabDatabase;
+    1462: getfield      #128                // Field de/vw/mib/asl/internal/radio/dab/DabDatabase.dabPresetList:Lde/vw/mib/asl/internal/radio/dab/presets/DabPresetList;
+    1465: invokevirtual #131                // Method de/vw/mib/asl/internal/radio/dab/presets/DabPresetList.deleteAllPresetLogos:()V
+    1468: invokestatic  #33                 // Method de/vw/mib/asl/internal/radio/amfm/AmFmFactory.getAslAmfmModelController:()Lde/vw/mib/asl/internal/radio/amfm/model/AmFmModelController;
+    1471: iload_2
+    1472: iconst_0
+    1473: invokeinterface #169,  3          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/model/AmFmModelController.updateAtLeastOnePresetHasLogo:(IZ)V
+    1478: invokestatic  #50                 // Method de/vw/mib/asl/internal/radio/radiodata/RadioDataApi.requestPersistStationLogosInSouthSideDb:()V
+    1481: goto          2078
+    1484: astore_2
+    1485: getstatic     #38                 // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+    1488: aload_2
+    1489: invokeinterface #168,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+    1494: goto          2078
+    1497: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1500: sipush        128
+    1503: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+    1508: ifeq          1542
+    1511: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1514: sipush        128
+    1517: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+    1522: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+    1525: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1530: ldc           #53                 // String PresetTarget received ASL_RADIO_LOAD_PRESET_LOGO
+    1532: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1537: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+    1542: invokestatic  #22                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isAm:()Z
+    1545: ifne          1554
+    1548: invokestatic  #23                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isFm:()Z
+    1551: ifeq          2078
+    1554: aload_1
+    1555: iconst_0
+    1556: invokevirtual #116                // Method de/vw/mib/genericevents/EventGeneric.getInt:(I)I
+    1559: istore_2
+    1560: aload_1
+    1561: iconst_1
+    1562: invokevirtual #132                // Method de/vw/mib/genericevents/EventGeneric.getObject:(I)Ljava/lang/Object;
+    1565: checkcast     #54                 // class org/dsi/ifc/global/ResourceLocator
+    1568: astore_3
+    1569: aload_0
+    1570: iload_2
+    1571: aload_3
+    1572: ldc           #55                 // int 100255
+    1574: invokestatic  #25                 // Method de/vw/mib/asl/internal/radio/RadioData.getAmfmDatabase:()Lde/vw/mib/asl/internal/radio/amfm/AmfmController;
+    1577: invokeinterface #170,  1          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/AmfmController.getSettingsPersistable:()Lde/vw/mib/asl/internal/radio/amfm/persistence/AmFmSettingsPersistable;
+    1582: invokevirtual #133                // Method de/vw/mib/asl/internal/radio/amfm/persistence/AmFmSettingsPersistable.getAmFmNoOfPresets:()I
+    1585: bipush        14
+    1587: imul
+    1588: sipush        5100
+    1591: invokestatic  #56                 // Method de/vw/mib/asl/internal/radio/presets/PresetManualPictureStore.storePresetPicture:(Lde/vw/mib/genericevents/AbstractTarget;ILorg/dsi/ifc/global/ResourceLocator;III)V
+    1594: goto          2078
+    1597: aload_1
+    1598: invokestatic  #57                 // Method de/vw/mib/asl/internal/radio/presets/PresetRadioStationLogoSelection.setUserSelectedStationLogo:(Lde/vw/mib/genericevents/EventGeneric;)V
+    1601: goto          2078
+    1604: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1607: sipush        128
+    1610: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+    1615: ifeq          1649
+    1618: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1621: sipush        128
+    1624: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+    1629: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+    1632: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1637: ldc           #58                 // String PresetTarget received EV_AMFM_ANSWER_PICTURESTORE
+    1639: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1644: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+    1649: aload_1
+    1650: iconst_4
+    1651: invokevirtual #134                // Method de/vw/mib/genericevents/EventGeneric.getBoolean:(I)Z
+    1654: istore_2
+    1655: iload_2
+    1656: ifeq          1763
+    1659: aload_1
+    1660: iconst_3
+    1661: invokevirtual #132                // Method de/vw/mib/genericevents/EventGeneric.getObject:(I)Ljava/lang/Object;
+    1664: checkcast     #54                 // class org/dsi/ifc/global/ResourceLocator
+    1667: astore_3
+    1668: aload_1
+    1669: iconst_2
+    1670: invokevirtual #132                // Method de/vw/mib/genericevents/EventGeneric.getObject:(I)Ljava/lang/Object;
+    1673: checkcast     #59                 // class java/lang/Integer
+    1676: astore        4
+    1678: aload_0
+    1679: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+    1682: invokestatic  #45                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.get:()I
+    1685: aload         4
+    1687: invokevirtual #135                // Method java/lang/Integer.intValue:()I
+    1690: aload_3
+    1691: iconst_1
+    1692: invokevirtual #136                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setImage:(IILorg/dsi/ifc/global/ResourceLocator;Z)Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;
+    1695: astore        5
+    1697: aconst_null
+    1698: aload_3
+    1699: if_acmpeq     1753
+    1702: aconst_null
+    1703: aload         5
+    1705: if_acmpeq     1753
+    1708: invokestatic  #60                 // Method de/vw/mib/asl/internal/radio/radiodata/RadioDataApi.isSouthSideStationLogoDbActive:()Z
+    1711: ifeq          1753
+    1714: invokestatic  #22                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isAm:()Z
+    1717: ifeq          1735
+    1720: aload_3
+    1721: aload         5
+    1723: invokestatic  #61                 // Method de/vw/mib/asl/internal/radio/radiodata/RadioDataApi.setAmStationLogoInHmiLogoBuffer:(Lorg/dsi/ifc/global/ResourceLocator;Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+    1726: aload_3
+    1727: aload         5
+    1729: invokestatic  #62                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.setManualAssignedAmStationLogoForAllPresets:(Lorg/dsi/ifc/global/ResourceLocator;Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+    1732: goto          1753
+    1735: invokestatic  #23                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isFm:()Z
+    1738: ifeq          1753
+    1741: aload_3
+    1742: aload         5
+    1744: invokestatic  #63                 // Method de/vw/mib/asl/internal/radio/radiodata/RadioDataApi.setFmStationLogoInHmiLogoBuffer:(Lorg/dsi/ifc/global/ResourceLocator;Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+    1747: aload_3
+    1748: aload         5
+    1750: invokestatic  #64                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.setManualAssignedFmStationLogoForAllPresets:(Lorg/dsi/ifc/global/ResourceLocator;Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+    1753: aload_0
+    1754: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+    1757: invokestatic  #45                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.get:()I
+    1760: invokevirtual #137                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.updateGuiList:(I)V
+    1763: invokestatic  #50                 // Method de/vw/mib/asl/internal/radio/radiodata/RadioDataApi.requestPersistStationLogosInSouthSideDb:()V
+    1766: goto          2078
+    1769: invokestatic  #25                 // Method de/vw/mib/asl/internal/radio/RadioData.getAmfmDatabase:()Lde/vw/mib/asl/internal/radio/amfm/AmfmController;
+    1772: invokeinterface #171,  1          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/AmfmController.getStationListViewIsOpen:()Z
+    1777: ifne          2078
+    1780: getstatic     #65                 // Field de/vw/mib/asl/internal/radio/amfm/main/StateAmFmTrafficInformationJapan.amFmJapanTrafficInfIsActive:Z
+    1783: ifne          2078
+    1786: invokestatic  #36                 // Method de/vw/mib/asl/internal/radio/RadioServiceManager.getServiceManager:()Lde/vw/mib/asl/internal/radio/RadioServiceManager;
+    1789: invokevirtual #123                // Method de/vw/mib/asl/internal/radio/RadioServiceManager.getTileStationList:()Lde/vw/mib/asl/internal/radio/tile/list/TileStationList;
+    1792: invokevirtual #138                // Method de/vw/mib/asl/internal/radio/tile/list/TileStationList.isTileSVisible:()Z
+    1795: ifne          2078
+    1798: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1801: sipush        128
+    1804: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+    1809: ifeq          1843
+    1812: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1815: sipush        128
+    1818: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+    1823: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+    1826: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1831: ldc           #66                 // String PresetTarget received ASL_RADIO_ACTIVATE_NEXT_STATION
+    1833: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1838: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+    1843: invokestatic  #22                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isAm:()Z
+    1846: ifne          1855
+    1849: invokestatic  #23                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isFm:()Z
+    1852: ifeq          2078
+    1855: invokestatic  #67                 // Method de/vw/mib/asl/internal/radio/amfm/settings/AmfmScopeOfArrowKeys.get:()I
+    1858: istore_2
+    1859: iload_2
+    1860: ifne          1892
+    1863: invokestatic  #45                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.get:()I
+    1866: istore_3
+    1867: aload_0
+    1868: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+    1871: iload_3
+    1872: invokevirtual #139                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.activateNextPreset:(I)Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset;
+    1875: astore        4
+    1877: aconst_null
+    1878: aload         4
+    1880: if_acmpeq     1892
+    1883: aload_0
+    1884: aload         4
+    1886: invokevirtual #140                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset.getPresetStation:()Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;
+    1889: invokespecial #150                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.updateGui:(Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+    1892: goto          2078
+    1895: invokestatic  #25                 // Method de/vw/mib/asl/internal/radio/RadioData.getAmfmDatabase:()Lde/vw/mib/asl/internal/radio/amfm/AmfmController;
+    1898: invokeinterface #171,  1          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/AmfmController.getStationListViewIsOpen:()Z
+    1903: ifne          2078
+    1906: getstatic     #65                 // Field de/vw/mib/asl/internal/radio/amfm/main/StateAmFmTrafficInformationJapan.amFmJapanTrafficInfIsActive:Z
+    1909: ifne          2078
+    1912: invokestatic  #36                 // Method de/vw/mib/asl/internal/radio/RadioServiceManager.getServiceManager:()Lde/vw/mib/asl/internal/radio/RadioServiceManager;
+    1915: invokevirtual #123                // Method de/vw/mib/asl/internal/radio/RadioServiceManager.getTileStationList:()Lde/vw/mib/asl/internal/radio/tile/list/TileStationList;
+    1918: invokevirtual #138                // Method de/vw/mib/asl/internal/radio/tile/list/TileStationList.isTileSVisible:()Z
+    1921: ifne          2078
+    1924: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1927: sipush        128
+    1930: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+    1935: ifeq          1969
+    1938: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    1941: sipush        128
+    1944: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+    1949: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+    1952: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1957: ldc           #68                 // String PresetTarget received ASL_RADIO_ACTIVATE_PREVIOUS_STATION
+    1959: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    1964: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+    1969: invokestatic  #22                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isAm:()Z
+    1972: ifne          1981
+    1975: invokestatic  #23                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.isFm:()Z
+    1978: ifeq          2078
+    1981: invokestatic  #67                 // Method de/vw/mib/asl/internal/radio/amfm/settings/AmfmScopeOfArrowKeys.get:()I
+    1984: istore_2
+    1985: iload_2
+    1986: ifne          2018
+    1989: invokestatic  #45                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.get:()I
+    1992: istore_3
+    1993: aload_0
+    1994: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+    1997: iload_3
+    1998: invokevirtual #141                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.activatePreviousPreset:(I)Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset;
+    2001: astore        4
+    2003: aconst_null
+    2004: aload         4
+    2006: if_acmpeq     2018
+    2009: aload_0
+    2010: aload         4
+    2012: invokevirtual #140                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset.getPresetStation:()Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;
+    2015: invokespecial #150                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.updateGui:(Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+    2018: goto          2078
+    2021: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    2024: sipush        128
+    2027: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+    2032: ifeq          2066
+    2035: getstatic     #2                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+    2038: sipush        128
+    2041: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+    2046: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+    2049: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    2054: ldc           #69                 // String PresetTarget received EV_PRESET_HIGHLIGHTING_TIMER
+    2056: invokeinterface #158,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+    2061: invokeinterface #159,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+    2066: iconst_0
+    2067: iconst_0
+    2068: invokestatic  #70                 // Method de/vw/mib/asl/internal/radio/amfm/presets/SelectedStationHighlighting.setStationSelectionIsActive:(ZZ)V
+    2071: iconst_1
+    2072: invokestatic  #71                 // Method de/vw/mib/asl/internal/radio/amfm/presets/SelectedStationHighlighting.updateGui:(Z)V
+    2075: goto          2078
+    2078: return
+    Exception table:
+       from    to  target type
+         899   922   925   Class java/lang/Exception
+        1084  1107  1110   Class java/lang/Exception
+        1213  1239  1242   Class java/lang/Exception
+        1257  1364  1367   Class java/lang/Exception
+        1380  1481  1484   Class java/lang/Exception
+
+  public boolean activateStationPreset(int);
+    Code:
+       0: invokestatic  #45                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.get:()I
+       3: istore_2
+       4: iconst_0
+       5: istore_3
+       6: iload_2
+       7: ifeq          15
+      10: iload_2
+      11: iconst_1
+      12: if_icmpne     63
+      15: aload_0
+      16: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      19: iload_2
+      20: iload_1
+      21: invokevirtual #142                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getPresetByIndex:(II)Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset;
+      24: astore        4
+      26: aconst_null
+      27: aload         4
+      29: if_acmpeq     63
+      32: aload         4
+      34: invokevirtual #143                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset.isEmpty:()Z
+      37: ifne          63
+      40: aload_0
+      41: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      44: iload_2
+      45: iload_1
+      46: invokevirtual #144                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.activatePreset:(II)Z
+      49: istore_3
+      50: iload_3
+      51: ifeq          63
+      54: aload_0
+      55: aload         4
+      57: invokevirtual #140                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset.getPresetStation:()Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;
+      60: invokespecial #150                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.updateGui:(Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+      63: iload_3
+      64: ireturn
+
+  private void updateGui(de.vw.mib.asl.internal.radio.amfm.common.AmFmStation);
+    Code:
+       0: aconst_null
+       1: aload_1
+       2: if_acmpeq     34
+       5: iconst_1
+       6: iconst_0
+       7: invokestatic  #70                 // Method de/vw/mib/asl/internal/radio/amfm/presets/SelectedStationHighlighting.setStationSelectionIsActive:(ZZ)V
+      10: invokestatic  #33                 // Method de/vw/mib/asl/internal/radio/amfm/AmFmFactory.getAslAmfmModelController:()Lde/vw/mib/asl/internal/radio/amfm/model/AmFmModelController;
+      13: aload_1
+      14: invokestatic  #72                 // Method de/vw/mib/asl/internal/radio/RadioUtil.computeUniqueID:(Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)J
+      17: invokestatic  #73                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.getCurrentIndex:()I
+      20: invokeinterface #172,  4          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/model/AmFmModelController.updateNewStationListIDAndPresetIndexForBAP:(JI)V
+      25: invokestatic  #33                 // Method de/vw/mib/asl/internal/radio/amfm/AmFmFactory.getAslAmfmModelController:()Lde/vw/mib/asl/internal/radio/amfm/model/AmFmModelController;
+      28: aload_1
+      29: invokeinterface #173,  2          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/model/AmFmModelController.updateCurrentStationInfo:(Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+      34: return
+
+  private void setIndexOfCurrStInPresetList(int);
+    Code:
+       0: aload_0
+       1: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: iload_1
+       5: invokevirtual #145                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getList:(I)Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetList;
+       8: astore_2
+       9: aload_2
+      10: ifnull        19
+      13: aload_2
+      14: invokeinterface #174,  1          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetList.setIndexOfCurrentStation:()V
+      19: return
+
+  public void tunePresetStationTriggeredBySpeechControl(de.vw.mib.genericevents.EventGeneric);
+    Code:
+       0: aload_1
+       1: iconst_0
+       2: invokevirtual #146                // Method de/vw/mib/genericevents/EventGeneric.getLong:(I)J
+       5: lstore_2
+       6: invokestatic  #45                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.get:()I
+       9: istore        4
+      11: iconst_m1
+      12: istore        5
+      14: iload         4
+      16: ifeq          25
+      19: iload         4
+      21: iconst_1
+      22: if_icmpne     76
+      25: lload_2
+      26: invokestatic  #74                 // Method de/vw/mib/asl/internal/radio/RadioUtil.isIdADatabaseStationId:(J)Z
+      29: ifeq          50
+      32: aload_0
+      33: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      36: iload         4
+      38: lload_2
+      39: iconst_1
+      40: lshr
+      41: iconst_1
+      42: invokevirtual #147                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getPresetIndexByStationId:(IJZ)I
+      45: istore        5
+      47: goto          63
+      50: aload_0
+      51: getfield      #110                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      54: iload         4
+      56: lload_2
+      57: iconst_0
+      58: invokevirtual #147                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getPresetIndexByStationId:(IJZ)I
+      61: istore        5
+      63: iload         5
+      65: iconst_m1
+      66: if_icmple     76
+      69: aload_0
+      70: iload         5
+      72: invokevirtual #125                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.activateStationPreset:(I)Z
+      75: pop
+      76: goto          89
+      79: astore_2
+      80: getstatic     #38                 // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      83: aload_2
+      84: invokeinterface #168,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      89: return
+    Exception table:
+       from    to  target type
+           0    76    79   Class java/lang/Exception
+}

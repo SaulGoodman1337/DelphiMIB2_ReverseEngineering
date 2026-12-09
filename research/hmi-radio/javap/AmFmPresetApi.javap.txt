@@ -1,0 +1,1716 @@
+public final class de.vw.mib.asl.internal.radio.amfm.presets.AmFmPresetApi {
+  private static de.vw.mib.asl.internal.radio.amfm.main.HsmTarget mParent;
+
+  private static de.vw.mib.asl.internal.radio.amfm.presets.AmFmPresetTarget mTarget;
+
+  private static de.vw.mib.asl.internal.radio.amfm.presets.AmFmPresetModel mModel;
+
+  private static de.vw.mib.asl.internal.radio.amfm.presets.AmFmPresetUpdater mUpdater;
+
+  private static boolean userCanSelectPresetImage;
+
+  private static boolean isPresetHighlightingEnabled;
+
+  private static boolean amPresetsLoadedAndInitialized;
+
+  private static boolean fmPresetsLoadedAndInitialized;
+
+  private static int amfmPresetCountFromModel;
+
+  private static boolean amfmPresetCountTriggeredFromModel;
+
+  private static boolean isPresetPersistenceBlocked;
+
+  private de.vw.mib.asl.internal.radio.amfm.presets.AmFmPresetApi();
+    Code:
+       0: aload_0
+       1: invokespecial #136                // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static boolean isAmPresetsLoadedAndInitialized();
+    Code:
+       0: getstatic     #2                  // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.amPresetsLoadedAndInitialized:Z
+       3: ireturn
+
+  public static boolean isFmPresetsLoadedAndInitialized();
+    Code:
+       0: getstatic     #3                  // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.fmPresetsLoadedAndInitialized:Z
+       3: ireturn
+
+  public static void setAmPresetsLoadedAndInitialized(boolean);
+    Code:
+       0: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+       3: sipush        128
+       6: invokeinterface #151,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.info:(I)Lde/vw/mib/log4mib/LogMessage;
+      11: ldc           #5                  // String AM Presets are Initialized
+      13: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      18: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      23: iload_0
+      24: putstatic     #137                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.amPresetsLoadedAndInitialized:Z
+      27: goto          40
+      30: astore_1
+      31: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      34: aload_1
+      35: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      40: return
+    Exception table:
+       from    to  target type
+           0    27    30   Class java/lang/Exception
+
+  public static void setFmPresetsLoadedAndInitialized(boolean);
+    Code:
+       0: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+       3: sipush        128
+       6: invokeinterface #151,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.info:(I)Lde/vw/mib/log4mib/LogMessage;
+      11: ldc           #8                  // String FM Presets are Initialized
+      13: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      18: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      23: iload_0
+      24: putstatic     #138                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.fmPresetsLoadedAndInitialized:Z
+      27: goto          40
+      30: astore_1
+      31: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      34: aload_1
+      35: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      40: return
+    Exception table:
+       from    to  target type
+           0    27    30   Class java/lang/Exception
+
+  public static int getAmfmPresetCountFromModel();
+    Code:
+       0: getstatic     #9                  // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.amfmPresetCountFromModel:I
+       3: bipush        15
+       5: if_icmplt     20
+       8: getstatic     #9                  // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.amfmPresetCountFromModel:I
+      11: bipush        18
+      13: if_icmpgt     20
+      16: getstatic     #9                  // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.amfmPresetCountFromModel:I
+      19: ireturn
+      20: bipush        15
+      22: ireturn
+      23: astore_0
+      24: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      27: aload_0
+      28: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      33: bipush        15
+      35: ireturn
+    Exception table:
+       from    to  target type
+           0    19    23   Class java/lang/Exception
+          20    22    23   Class java/lang/Exception
+
+  public static void setAmfmPresetCountFromModel(int);
+    Code:
+       0: iload_0
+       1: bipush        15
+       3: if_icmplt     16
+       6: iload_0
+       7: bipush        18
+       9: if_icmpgt     16
+      12: iload_0
+      13: putstatic     #139                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.amfmPresetCountFromModel:I
+      16: goto          29
+      19: astore_1
+      20: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      23: aload_1
+      24: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      29: return
+    Exception table:
+       from    to  target type
+           0    16    19   Class java/lang/Exception
+
+  public static boolean isAmfmPresetCountTriggeredFromModel();
+    Code:
+       0: getstatic     #10                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.amfmPresetCountTriggeredFromModel:Z
+       3: ireturn
+
+  public static void setAmFmPresetCountTriggeredFromModel(boolean);
+    Code:
+       0: iload_0
+       1: putstatic     #140                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.amfmPresetCountTriggeredFromModel:Z
+       4: return
+
+  public static void createNewAmFmPresets();
+    Code:
+       0: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+       3: sipush        128
+       6: invokeinterface #155,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+      11: ifeq          45
+      14: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      17: sipush        128
+      20: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+      25: getstatic     #11                 // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+      28: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      33: ldc           #12                 // String AmFmPresetApi - createNewAmFmPresets()
+      35: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      40: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      45: invokestatic  #13                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.isAmPresetsLoadedAndInitialized:()Z
+      48: ifeq          130
+      51: invokestatic  #14                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.isFmPresetsLoadedAndInitialized:()Z
+      54: ifeq          130
+      57: invokestatic  #15                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.isAmfmPresetCountTriggeredFromModel:()Z
+      60: ifeq          130
+      63: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      66: sipush        128
+      69: invokeinterface #155,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+      74: ifeq          108
+      77: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      80: sipush        128
+      83: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+      88: ldc           #16                 // String Create new AM/FM Presets with new preset count:
+      90: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      95: invokestatic  #17                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.getAmfmPresetCountFromModel:()I
+      98: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(I)Lde/vw/mib/log4mib/LogMessage;
+     103: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+     108: invokestatic  #18                 // Method de/vw/mib/asl/internal/radio/RadioData.getAmfmDatabase:()Lde/vw/mib/asl/internal/radio/amfm/AmfmController;
+     111: invokeinterface #158,  1          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/AmfmController.getSettingsPersistable:()Lde/vw/mib/asl/internal/radio/amfm/persistence/AmFmSettingsPersistable;
+     116: invokestatic  #17                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.getAmfmPresetCountFromModel:()I
+     119: invokevirtual #79                 // Method de/vw/mib/asl/internal/radio/amfm/persistence/AmFmSettingsPersistable.setAmFmNoOfPresets:(I)V
+     122: iconst_0
+     123: invokestatic  #19                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.createNewNoOfPresets:(I)V
+     126: iconst_1
+     127: invokestatic  #19                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.createNewNoOfPresets:(I)V
+     130: goto          143
+     133: astore_0
+     134: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+     137: aload_0
+     138: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+     143: return
+    Exception table:
+       from    to  target type
+           0   130   133   Class java/lang/Exception
+
+  public static void autoCompare();
+    Code:
+       0: getstatic     #20                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.isPresetHighlightingEnabled:Z
+       3: ifeq          19
+       6: aconst_null
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: if_acmpeq     19
+      13: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      16: invokevirtual #80                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.autoCompare:()V
+      19: goto          32
+      22: astore_0
+      23: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      26: aload_0
+      27: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      32: return
+    Exception table:
+       from    to  target type
+           0    19    22   Class java/lang/Exception
+
+  public static void autoCompareJapan(int, boolean);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     15
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: iload_1
+      12: invokevirtual #81                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.autoCompareJapan:(IZ)V
+      15: goto          28
+      18: astore_2
+      19: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      22: aload_2
+      23: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      28: return
+    Exception table:
+       from    to  target type
+           0    15    18   Class java/lang/Exception
+
+  public static void resetAutoCompare(int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     14
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: invokevirtual #82                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.resetAutoCompare:(I)V
+      14: goto          27
+      17: astore_1
+      18: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      21: aload_1
+      22: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      27: return
+    Exception table:
+       from    to  target type
+           0    14    17   Class java/lang/Exception
+
+  public static void autoCompare(int, de.vw.mib.asl.internal.radio.amfm.common.AmFmStation);
+    Code:
+       0: aconst_null
+       1: aload_1
+       2: if_acmpeq     12
+       5: aconst_null
+       6: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       9: if_acmpne     36
+      12: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      15: sipush        128
+      18: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      23: ldc           #22                 // String AmFmPresetApi - autoCompare() - null == amFmStation
+      25: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      30: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      35: return
+      36: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      39: iload_0
+      40: aload_1
+      41: invokevirtual #83                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.autoCompare:(ILde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+      44: goto          57
+      47: astore_2
+      48: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      51: aload_2
+      52: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      57: return
+    Exception table:
+       from    to  target type
+           0    35    47   Class java/lang/Exception
+          36    44    47   Class java/lang/Exception
+
+  public static void changeName(int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     14
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: invokevirtual #84                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.changeName:(I)V
+      14: goto          27
+      17: astore_1
+      18: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      21: aload_1
+      22: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      27: return
+    Exception table:
+       from    to  target type
+           0    14    17   Class java/lang/Exception
+
+  public static void setAmStationLogoFromDatabaseSouthSide(org.dsi.ifc.global.ResourceLocator, org.dsi.ifc.radiodata.RadioStationDataRequest, int);
+    Code:
+       0: aconst_null
+       1: aload_0
+       2: if_acmpne     29
+       5: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+       8: sipush        128
+      11: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      16: ldc           #23                 // String AmFmPresetApi - setAmStationLogoFromDatabaseSouthSide() - null == resourceLocator
+      18: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      23: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      28: return
+      29: aconst_null
+      30: aload_1
+      31: if_acmpne     58
+      34: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      37: sipush        128
+      40: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      45: ldc           #24                 // String AmFmPresetApi - setAmStationLogoFromDatabaseSouthSide() - null == radioStationDataRequest
+      47: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      52: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      57: return
+      58: aconst_null
+      59: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      62: if_acmpeq     74
+      65: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      68: aload_0
+      69: aload_1
+      70: iload_2
+      71: invokevirtual #85                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setAmStationLogoFromDatabaseSouthSide:(Lorg/dsi/ifc/global/ResourceLocator;Lorg/dsi/ifc/radiodata/RadioStationDataRequest;I)V
+      74: goto          87
+      77: astore_3
+      78: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      81: aload_3
+      82: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      87: return
+    Exception table:
+       from    to  target type
+           0    28    77   Class java/lang/Exception
+          29    57    77   Class java/lang/Exception
+          58    74    77   Class java/lang/Exception
+
+  public static void setFmStationLogoFromDatabaseSouthSide(org.dsi.ifc.global.ResourceLocator, org.dsi.ifc.radiodata.RadioStationDataRequest, int);
+    Code:
+       0: aconst_null
+       1: aload_0
+       2: if_acmpne     29
+       5: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+       8: sipush        128
+      11: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      16: ldc           #25                 // String AmFmPresetApi - setFmStationLogoFromDatabaseSouthSide() - null == resourceLocator
+      18: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      23: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      28: return
+      29: aconst_null
+      30: aload_1
+      31: if_acmpne     58
+      34: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      37: sipush        128
+      40: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      45: ldc           #26                 // String AmFmPresetApi - setFmStationLogoFromDatabaseSouthSide() - null == radioStationDataRequest
+      47: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      52: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      57: return
+      58: aconst_null
+      59: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      62: if_acmpeq     74
+      65: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      68: aload_0
+      69: aload_1
+      70: iload_2
+      71: invokevirtual #86                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setFmStationLogoFromDatabaseSouthSide:(Lorg/dsi/ifc/global/ResourceLocator;Lorg/dsi/ifc/radiodata/RadioStationDataRequest;I)V
+      74: goto          87
+      77: astore_3
+      78: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      81: aload_3
+      82: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      87: return
+    Exception table:
+       from    to  target type
+           0    28    77   Class java/lang/Exception
+          29    57    77   Class java/lang/Exception
+          58    74    77   Class java/lang/Exception
+
+  public static void setDatabaseDataForAmPreset(org.dsi.ifc.radiodata.RadioStationLogoResponse, org.dsi.ifc.radiodata.RadioStationDataRequest, int);
+    Code:
+       0: aconst_null
+       1: aload_0
+       2: if_acmpne     29
+       5: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+       8: sipush        128
+      11: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      16: ldc           #27                 // String AmFmPresetApi - setDatabaseDataForAmPreset() - null == stationLogoResponse
+      18: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      23: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      28: return
+      29: aconst_null
+      30: aload_1
+      31: if_acmpne     58
+      34: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      37: sipush        128
+      40: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      45: ldc           #28                 // String AmFmPresetApi - setDatabaseDataForAmPreset() - null == radioStationDataRequest
+      47: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      52: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      57: return
+      58: aconst_null
+      59: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      62: if_acmpeq     74
+      65: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      68: aload_0
+      69: aload_1
+      70: iload_2
+      71: invokevirtual #87                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setDatabaseDataForAmPreset:(Lorg/dsi/ifc/radiodata/RadioStationLogoResponse;Lorg/dsi/ifc/radiodata/RadioStationDataRequest;I)V
+      74: goto          87
+      77: astore_3
+      78: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      81: aload_3
+      82: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      87: return
+    Exception table:
+       from    to  target type
+           0    28    77   Class java/lang/Exception
+          29    57    77   Class java/lang/Exception
+          58    74    77   Class java/lang/Exception
+
+  public static void setDatabaseDataForFmPreset(org.dsi.ifc.radiodata.RadioStationLogoResponse, org.dsi.ifc.radiodata.RadioStationDataRequest, int);
+    Code:
+       0: aconst_null
+       1: aload_0
+       2: if_acmpne     29
+       5: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+       8: sipush        128
+      11: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      16: ldc           #29                 // String AmFmPresetApi - setDatabaseDataForFmPreset() - null == stationLogoResponse
+      18: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      23: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      28: return
+      29: aconst_null
+      30: aload_1
+      31: if_acmpne     58
+      34: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      37: sipush        128
+      40: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      45: ldc           #30                 // String AmFmPresetApi - setDatabaseDataForFmPreset() - null == radioStationDataRequest
+      47: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      52: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      57: return
+      58: aconst_null
+      59: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      62: if_acmpeq     74
+      65: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      68: aload_0
+      69: aload_1
+      70: iload_2
+      71: invokevirtual #88                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setDatabaseDataForFmPreset:(Lorg/dsi/ifc/radiodata/RadioStationLogoResponse;Lorg/dsi/ifc/radiodata/RadioStationDataRequest;I)V
+      74: goto          87
+      77: astore_3
+      78: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      81: aload_3
+      82: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      87: return
+    Exception table:
+       from    to  target type
+           0    28    77   Class java/lang/Exception
+          29    57    77   Class java/lang/Exception
+          58    74    77   Class java/lang/Exception
+
+  public static void setManualAssignedFmStationLogoForAllPresets(org.dsi.ifc.global.ResourceLocator, de.vw.mib.asl.internal.radio.amfm.common.AmFmStation);
+    Code:
+       0: aconst_null
+       1: aload_0
+       2: if_acmpne     29
+       5: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+       8: sipush        128
+      11: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      16: ldc           #31                 // String AmFmPresetApi - setManualAssignedFmStationLogoForAllPresets() - null == resourceLocator
+      18: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      23: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      28: return
+      29: aconst_null
+      30: aload_1
+      31: if_acmpne     58
+      34: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      37: sipush        128
+      40: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      45: ldc           #32                 // String AmFmPresetApi - setManualAssignedFmStationLogoForAllPresets() - null == amFmStation
+      47: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      52: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      57: return
+      58: aconst_null
+      59: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      62: if_acmpeq     73
+      65: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      68: aload_0
+      69: aload_1
+      70: invokevirtual #89                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setManualAssignedFmStationLogoForAllPresets:(Lorg/dsi/ifc/global/ResourceLocator;Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+      73: goto          86
+      76: astore_2
+      77: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      80: aload_2
+      81: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      86: return
+    Exception table:
+       from    to  target type
+           0    28    76   Class java/lang/Exception
+          29    57    76   Class java/lang/Exception
+          58    73    76   Class java/lang/Exception
+
+  public static void setManualAssignedAmStationLogoForAllPresets(org.dsi.ifc.global.ResourceLocator, de.vw.mib.asl.internal.radio.amfm.common.AmFmStation);
+    Code:
+       0: aconst_null
+       1: aload_0
+       2: if_acmpne     29
+       5: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+       8: sipush        128
+      11: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      16: ldc           #33                 // String AmFmPresetApi - setManualAssignedAmStationLogoForAllPresets() - null == resourceLocator
+      18: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      23: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      28: return
+      29: aconst_null
+      30: aload_1
+      31: if_acmpne     58
+      34: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      37: sipush        128
+      40: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      45: ldc           #34                 // String AmFmPresetApi - setManualAssignedAmStationLogoForAllPresets() - null == amFmStation
+      47: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      52: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      57: return
+      58: aconst_null
+      59: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      62: if_acmpeq     73
+      65: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      68: aload_0
+      69: aload_1
+      70: invokevirtual #90                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setManualAssignedAmStationLogoForAllPresets:(Lorg/dsi/ifc/global/ResourceLocator;Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+      73: goto          86
+      76: astore_2
+      77: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      80: aload_2
+      81: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      86: return
+    Exception table:
+       from    to  target type
+           0    28    76   Class java/lang/Exception
+          29    57    76   Class java/lang/Exception
+          58    73    76   Class java/lang/Exception
+
+  public static void setPresetsToDefault(int, boolean);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     15
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: iload_1
+      12: invokevirtual #91                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setPresetsToDefault:(IZ)V
+      15: goto          28
+      18: astore_2
+      19: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      22: aload_2
+      23: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      28: return
+    Exception table:
+       from    to  target type
+           0    15    18   Class java/lang/Exception
+
+  public static void deletePresets(int, boolean);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     15
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: iload_1
+      12: invokevirtual #92                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.deletePresets:(IZ)V
+      15: goto          28
+      18: astore_2
+      19: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      22: aload_2
+      23: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      28: return
+    Exception table:
+       from    to  target type
+           0    15    18   Class java/lang/Exception
+
+  public static void forceHmiUpdate();
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     18
+       7: invokestatic  #35                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.get:()I
+      10: istore_0
+      11: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      14: iload_0
+      15: invokevirtual #93                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.forceHmiUpdate:(I)V
+      18: goto          31
+      21: astore_0
+      22: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      25: aload_0
+      26: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      31: return
+    Exception table:
+       from    to  target type
+           0    18    21   Class java/lang/Exception
+
+  public static org.dsi.ifc.global.ResourceLocator getCurrentImage();
+    Code:
+       0: invokestatic  #18                 // Method de/vw/mib/asl/internal/radio/RadioData.getAmfmDatabase:()Lde/vw/mib/asl/internal/radio/amfm/AmfmController;
+       3: invokeinterface #160,  1          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/AmfmController.getCurrentStation:()Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;
+       8: invokestatic  #36                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.getImage:(Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)Lorg/dsi/ifc/global/ResourceLocator;
+      11: areturn
+      12: astore_0
+      13: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      16: aload_0
+      17: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      22: aconst_null
+      23: areturn
+    Exception table:
+       from    to  target type
+           0    11    12   Class java/lang/Exception
+
+  public static org.dsi.ifc.global.ResourceLocator getImage(de.vw.mib.asl.internal.radio.amfm.common.AmFmStation);
+    Code:
+       0: aload_0
+       1: ifnull        18
+       4: aload_0
+       5: invokestatic  #37                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.getPreset:(Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset;
+       8: astore_1
+       9: aload_1
+      10: ifnull        18
+      13: aload_1
+      14: invokevirtual #94                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset.getImage:()Lorg/dsi/ifc/global/ResourceLocator;
+      17: areturn
+      18: aconst_null
+      19: areturn
+      20: astore_1
+      21: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      24: aload_1
+      25: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      30: aconst_null
+      31: areturn
+    Exception table:
+       from    to  target type
+           0    17    20   Class java/lang/Exception
+          18    19    20   Class java/lang/Exception
+
+  public static int getCurrentIndex();
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     19
+       7: invokestatic  #35                 // Method de/vw/mib/asl/internal/radio/RadioCurrentWaveband.get:()I
+      10: istore_0
+      11: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      14: iload_0
+      15: invokevirtual #95                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getIndex:(I)I
+      18: ireturn
+      19: iconst_m1
+      20: ireturn
+      21: astore_0
+      22: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      25: aload_0
+      26: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      31: iconst_m1
+      32: ireturn
+    Exception table:
+       from    to  target type
+           0    18    21   Class java/lang/Exception
+          19    20    21   Class java/lang/Exception
+
+  public static java.lang.String getCurrentPresetName();
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     14
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: invokevirtual #96                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getCurrentPresetName:()Ljava/lang/String;
+      13: areturn
+      14: ldc           #38                 // String
+      16: areturn
+      17: astore_0
+      18: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      21: aload_0
+      22: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      27: ldc           #38                 // String
+      29: areturn
+    Exception table:
+       from    to  target type
+           0    13    17   Class java/lang/Exception
+          14    16    17   Class java/lang/Exception
+
+  public static int getIndexOfPreset(de.vw.mib.asl.internal.radio.amfm.common.AmFmStation);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     28
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: aload_0
+      11: invokevirtual #97                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getPreset:(Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset;
+      14: astore_1
+      15: aload_1
+      16: ifnonnull     23
+      19: iconst_m1
+      20: goto          27
+      23: aload_1
+      24: invokevirtual #98                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset.getIndex:()I
+      27: ireturn
+      28: iconst_m1
+      29: ireturn
+      30: astore_1
+      31: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      34: aload_1
+      35: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      40: iconst_m1
+      41: ireturn
+    Exception table:
+       from    to  target type
+           0    27    30   Class java/lang/Exception
+          28    29    30   Class java/lang/Exception
+
+  static de.vw.mib.asl.internal.radio.amfm.main.HsmTarget getParent();
+    Code:
+       0: getstatic     #39                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mParent:Lde/vw/mib/asl/internal/radio/amfm/main/HsmTarget;
+       3: areturn
+
+  public static de.vw.mib.asl.internal.radio.amfm.presets.AmFmPreset getPreset(de.vw.mib.asl.internal.radio.amfm.common.AmFmStation);
+    Code:
+       0: aconst_null
+       1: aload_0
+       2: if_acmpeq     12
+       5: aconst_null
+       6: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       9: if_acmpne     44
+      12: aconst_null
+      13: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      16: if_acmpeq     42
+      19: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      22: sipush        128
+      25: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      30: ldc           #40                 // String AmFmPresetApi - getPreset() - null == amFmStation
+      32: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      37: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      42: aconst_null
+      43: areturn
+      44: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      47: aload_0
+      48: invokevirtual #97                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getPreset:(Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset;
+      51: areturn
+      52: astore_1
+      53: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      56: aload_1
+      57: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      62: aconst_null
+      63: areturn
+    Exception table:
+       from    to  target type
+           0    43    52   Class java/lang/Exception
+          44    51    52   Class java/lang/Exception
+
+  public static de.vw.mib.asl.internal.radio.amfm.presets.AmFmPreset getPreset(int, de.vw.mib.asl.internal.radio.amfm.common.AmFmStation);
+    Code:
+       0: aconst_null
+       1: aload_1
+       2: if_acmpeq     12
+       5: aconst_null
+       6: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       9: if_acmpne     37
+      12: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      15: sipush        128
+      18: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      23: ldc           #40                 // String AmFmPresetApi - getPreset() - null == amFmStation
+      25: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      30: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      35: aconst_null
+      36: areturn
+      37: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      40: iload_0
+      41: aload_1
+      42: invokevirtual #99                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getPreset:(ILde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset;
+      45: areturn
+      46: astore_2
+      47: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      50: aload_2
+      51: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      56: aconst_null
+      57: areturn
+    Exception table:
+       from    to  target type
+           0    36    46   Class java/lang/Exception
+          37    45    46   Class java/lang/Exception
+
+  public static de.vw.mib.asl.internal.radio.amfm.presets.AmFmPreset getPresetByIndex(int, int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     16
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: iload_1
+      12: invokevirtual #100                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getPresetByIndex:(II)Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset;
+      15: areturn
+      16: aconst_null
+      17: areturn
+      18: astore_2
+      19: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      22: aload_2
+      23: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      28: aconst_null
+      29: areturn
+    Exception table:
+       from    to  target type
+           0    15    18   Class java/lang/Exception
+          16    17    18   Class java/lang/Exception
+
+  public static de.vw.mib.genericevents.AbstractTarget getTarget();
+    Code:
+       0: getstatic     #41                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mTarget:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget;
+       3: areturn
+
+  public static void setBankIndex(int, int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     15
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: iload_1
+      12: invokevirtual #101                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setBankIndex:(II)V
+      15: goto          28
+      18: astore_2
+      19: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      22: aload_2
+      23: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      28: return
+    Exception table:
+       from    to  target type
+           0    15    18   Class java/lang/Exception
+
+  public static int getBankIndex(int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     15
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: invokevirtual #102                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getBankIndex:(I)I
+      14: ireturn
+      15: iconst_m1
+      16: ireturn
+      17: astore_1
+      18: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      21: aload_1
+      22: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      27: iconst_m1
+      28: ireturn
+    Exception table:
+       from    to  target type
+           0    14    17   Class java/lang/Exception
+          15    16    17   Class java/lang/Exception
+
+  public static void setImage(int, int, org.dsi.ifc.global.ResourceLocator, boolean);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     18
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: iload_1
+      12: aload_2
+      13: iload_3
+      14: invokevirtual #103                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setImage:(IILorg/dsi/ifc/global/ResourceLocator;Z)Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;
+      17: pop
+      18: goto          33
+      21: astore        4
+      23: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      26: aload         4
+      28: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      33: return
+    Exception table:
+       from    to  target type
+           0    18    21   Class java/lang/Exception
+
+  public static org.dsi.ifc.global.ResourceLocator getImage(int, int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     16
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: iload_1
+      12: invokevirtual #104                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getImage:(II)Lorg/dsi/ifc/global/ResourceLocator;
+      15: areturn
+      16: aconst_null
+      17: areturn
+      18: astore_2
+      19: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      22: aload_2
+      23: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      28: aconst_null
+      29: areturn
+    Exception table:
+       from    to  target type
+           0    15    18   Class java/lang/Exception
+          16    17    18   Class java/lang/Exception
+
+  public static void start(de.vw.mib.asl.internal.radio.amfm.main.HsmTarget) throws java.lang.Exception;
+    Code:
+       0: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       3: ifnonnull     62
+       6: aload_0
+       7: putstatic     #143                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mParent:Lde/vw/mib/asl/internal/radio/amfm/main/HsmTarget;
+      10: new           #161                // class de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel
+      13: dup
+      14: invokespecial #145                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel."<init>":()V
+      17: putstatic     #142                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      20: new           #162                // class de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget
+      23: dup
+      24: aload_0
+      25: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      28: invokespecial #146                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget."<init>":(Lde/vw/mib/genericevents/Target;Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;)V
+      31: putstatic     #144                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mTarget:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget;
+      34: new           #163                // class de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetUpdater
+      37: dup
+      38: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      41: invokespecial #147                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetUpdater."<init>":(Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;)V
+      44: putstatic     #148                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mUpdater:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetUpdater;
+      47: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      50: getstatic     #45                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mUpdater:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetUpdater;
+      53: invokevirtual #105                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setUpdater:(Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetUpdater;)V
+      56: getstatic     #41                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mTarget:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget;
+      59: invokestatic  #46                 // Method de/vw/mib/asl/internal/radio/amfm/presets/SelectedStationHighlighting.setPresetTarget:(Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget;)V
+      62: goto          75
+      65: astore_1
+      66: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      69: aload_1
+      70: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      75: return
+    Exception table:
+       from    to  target type
+           0    62    65   Class java/lang/Exception
+
+  public static de.vw.mib.asl.internal.radio.amfm.presets.AmFmPresetUpdater getAmFmPresetUpdater();
+    Code:
+       0: getstatic     #45                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mUpdater:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetUpdater;
+       3: areturn
+
+  public static void storeStationOnPreset(int, de.vw.mib.asl.internal.radio.amfm.common.AmFmStation);
+    Code:
+       0: aconst_null
+       1: aload_1
+       2: if_acmpeq     25
+       5: iload_0
+       6: iconst_m1
+       7: if_icmple     25
+      10: aconst_null
+      11: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      14: if_acmpeq     25
+      17: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      20: iload_0
+      21: aload_1
+      22: invokevirtual #106                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.storeStationOnPreset:(ILde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+      25: goto          38
+      28: astore_2
+      29: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      32: aload_2
+      33: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      38: return
+    Exception table:
+       from    to  target type
+           0    25    28   Class java/lang/Exception
+
+  public static void storeAmStationOnPreset(int, de.vw.mib.asl.internal.radio.amfm.common.AmFmStation, boolean);
+    Code:
+       0: aconst_null
+       1: aload_1
+       2: if_acmpeq     26
+       5: iload_0
+       6: iconst_m1
+       7: if_icmple     26
+      10: aconst_null
+      11: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      14: if_acmpeq     26
+      17: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      20: iload_0
+      21: aload_1
+      22: iload_2
+      23: invokevirtual #107                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.storeAmStationOnPreset:(ILde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;Z)V
+      26: goto          39
+      29: astore_3
+      30: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      33: aload_3
+      34: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      39: return
+    Exception table:
+       from    to  target type
+           0    26    29   Class java/lang/Exception
+
+  public static void storeFmStationOnPreset(int, de.vw.mib.asl.internal.radio.amfm.common.AmFmStation, boolean, boolean);
+    Code:
+       0: aconst_null
+       1: aload_1
+       2: if_acmpeq     27
+       5: iload_0
+       6: iconst_m1
+       7: if_icmple     27
+      10: aconst_null
+      11: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      14: if_acmpeq     27
+      17: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      20: iload_0
+      21: aload_1
+      22: iload_2
+      23: iload_3
+      24: invokevirtual #108                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.storeFmStationOnPreset:(ILde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;ZZ)V
+      27: goto          42
+      30: astore        4
+      32: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      35: aload         4
+      37: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      42: return
+    Exception table:
+       from    to  target type
+           0    27    30   Class java/lang/Exception
+
+  public static void syncFmName(de.vw.mib.asl.internal.radio.amfm.common.AmFmStation);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     33
+       7: aconst_null
+       8: aload_0
+       9: if_acmpeq     33
+      12: getstatic     #47                 // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.configManagerDiag:Lde/vw/mib/configuration/ConfigurationManagerDiag;
+      15: sipush        424
+      18: invokeinterface #164,  2          // InterfaceMethod de/vw/mib/configuration/ConfigurationManagerDiag.isFeatureFlagSet:(I)Z
+      23: ifne          33
+      26: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      29: aload_0
+      30: invokevirtual #109                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.syncFmName:(Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+      33: goto          46
+      36: astore_1
+      37: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      40: aload_1
+      41: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      46: return
+    Exception table:
+       from    to  target type
+           0    33    36   Class java/lang/Exception
+
+  public static boolean activateStationPreset(int);
+    Code:
+       0: aconst_null
+       1: getstatic     #41                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mTarget:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget;
+       4: if_acmpeq     15
+       7: getstatic     #41                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mTarget:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget;
+      10: iload_0
+      11: invokevirtual #110                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget.activateStationPreset:(I)Z
+      14: ireturn
+      15: iconst_0
+      16: ireturn
+      17: astore_1
+      18: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      21: aload_1
+      22: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      27: iconst_0
+      28: ireturn
+    Exception table:
+       from    to  target type
+           0    14    17   Class java/lang/Exception
+          15    16    17   Class java/lang/Exception
+
+  public static void setFeedbackEvent(int, int);
+    Code:
+       0: iload_0
+       1: iload_1
+       2: invokestatic  #48                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPreset.setFeedbackEvent:(II)V
+       5: goto          18
+       8: astore_2
+       9: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      12: aload_2
+      13: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      18: return
+    Exception table:
+       from    to  target type
+           0     5     8   Class java/lang/Exception
+
+  public static void updateGui(boolean) throws de.vw.mib.genericevents.GenericEventException;
+    Code:
+       0: iload_0
+       1: invokestatic  #49                 // Method de/vw/mib/asl/internal/radio/amfm/presets/SelectedStationHighlighting.updateGui:(Z)V
+       4: goto          17
+       7: astore_1
+       8: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      11: aload_1
+      12: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      17: return
+    Exception table:
+       from    to  target type
+           0     4     7   Class java/lang/Exception
+
+  public static boolean isImageAvailableForPreset(de.vw.mib.asl.internal.radio.amfm.common.AmFmStation);
+    Code:
+       0: aconst_null
+       1: aload_0
+       2: if_acmpeq     12
+       5: aconst_null
+       6: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       9: if_acmpne     14
+      12: iconst_0
+      13: ireturn
+      14: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      17: aload_0
+      18: invokevirtual #111                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.isImageAvailableForPreset:(Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)Z
+      21: ireturn
+      22: astore_1
+      23: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      26: aload_1
+      27: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      32: iconst_0
+      33: ireturn
+    Exception table:
+       from    to  target type
+           0    13    22   Class java/lang/Exception
+          14    21    22   Class java/lang/Exception
+
+  public static void setFreezedListStation(int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     14
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: invokevirtual #112                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setFreezedListStation:(I)V
+      14: goto          27
+      17: astore_1
+      18: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      21: aload_1
+      22: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      27: return
+    Exception table:
+       from    to  target type
+           0    14    17   Class java/lang/Exception
+
+  public static void setFreezedStation(de.vw.mib.asl.internal.radio.amfm.common.AmFmStation);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     14
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: aload_0
+      11: invokevirtual #113                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setFreezedStation:(Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)V
+      14: goto          27
+      17: astore_1
+      18: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      21: aload_1
+      22: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      27: return
+    Exception table:
+       from    to  target type
+           0    14    17   Class java/lang/Exception
+
+  public static de.vw.mib.asl.internal.radio.amfm.common.AmFmStation getFreezedStation();
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     14
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: invokevirtual #114                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getFreezedStation:()Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;
+      13: areturn
+      14: aconst_null
+      15: areturn
+      16: astore_0
+      17: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      20: aload_0
+      21: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      26: aconst_null
+      27: areturn
+    Exception table:
+       from    to  target type
+           0    13    16   Class java/lang/Exception
+          14    15    16   Class java/lang/Exception
+
+  public static void initializePresetBankForBand();
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     13
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: invokevirtual #115                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.initializePresetBankForBand:()V
+      13: goto          26
+      16: astore_0
+      17: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      20: aload_0
+      21: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      26: return
+    Exception table:
+       from    to  target type
+           0    13    16   Class java/lang/Exception
+
+  public static void setUserCanSelectPresetImage(boolean);
+    Code:
+       0: iload_0
+       1: putstatic     #149                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.userCanSelectPresetImage:Z
+       4: return
+
+  public static boolean getUserCanSelectPresetImage();
+    Code:
+       0: getstatic     #50                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.userCanSelectPresetImage:Z
+       3: ireturn
+
+  public static void updateHdPresetList();
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     13
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: invokevirtual #116                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.updateHdPresetList:()V
+      13: goto          26
+      16: astore_0
+      17: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      20: aload_0
+      21: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      26: return
+    Exception table:
+       from    to  target type
+           0    13    16   Class java/lang/Exception
+
+  public static void dehighlightPresets();
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     13
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: invokevirtual #117                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.dehighlightPresets:()V
+      13: goto          26
+      16: astore_0
+      17: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      20: aload_0
+      21: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      26: return
+    Exception table:
+       from    to  target type
+           0    13    16   Class java/lang/Exception
+
+  public static void updateGuiList(int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     14
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: invokevirtual #118                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.updateGuiList:(I)V
+      14: goto          27
+      17: astore_1
+      18: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      21: aload_1
+      22: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      27: return
+    Exception table:
+       from    to  target type
+           0    14    17   Class java/lang/Exception
+
+  public static void deleteAllPresetLogos(int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     24
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: invokevirtual #119                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.deleteAllPresetLogos:(I)V
+      14: invokestatic  #51                 // Method de/vw/mib/asl/internal/radio/amfm/AmFmFactory.getAslAmfmModelController:()Lde/vw/mib/asl/internal/radio/amfm/model/AmFmModelController;
+      17: iload_0
+      18: iconst_0
+      19: invokeinterface #165,  3          // InterfaceMethod de/vw/mib/asl/internal/radio/amfm/model/AmFmModelController.updateAtLeastOnePresetHasLogo:(IZ)V
+      24: goto          37
+      27: astore_1
+      28: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      31: aload_1
+      32: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      37: return
+    Exception table:
+       from    to  target type
+           0    24    27   Class java/lang/Exception
+
+  public static void deleteAllDatabaseStationIds(int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     14
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: invokevirtual #120                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.deleteAllDatabaseStationIds:(I)V
+      14: goto          27
+      17: astore_1
+      18: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      21: aload_1
+      22: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      27: return
+    Exception table:
+       from    to  target type
+           0    14    17   Class java/lang/Exception
+
+  public static de.vw.mib.asl.internal.radio.amfm.common.AmFmStation deletePresetLogo(int, int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     16
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: iload_1
+      12: invokevirtual #121                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.deletePresetLogo:(II)Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;
+      15: areturn
+      16: aconst_null
+      17: areturn
+      18: astore_2
+      19: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      22: aload_2
+      23: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      28: aconst_null
+      29: areturn
+    Exception table:
+       from    to  target type
+           0    15    18   Class java/lang/Exception
+          16    17    18   Class java/lang/Exception
+
+  public static boolean isImageUserAssignedForCurrentPreset();
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     14
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: invokevirtual #122                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.isImageUserAssignedForCurrentPreset:()Z
+      13: ireturn
+      14: iconst_0
+      15: ireturn
+      16: astore_0
+      17: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      20: aload_0
+      21: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      26: iconst_0
+      27: ireturn
+    Exception table:
+       from    to  target type
+           0    13    16   Class java/lang/Exception
+          14    15    16   Class java/lang/Exception
+
+  public static boolean isImageUserAssignedForPreset(de.vw.mib.asl.internal.radio.amfm.common.AmFmStation);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     15
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: aload_0
+      11: invokevirtual #123                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.isImageUserAssignedForPreset:(Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)Z
+      14: ireturn
+      15: iconst_0
+      16: ireturn
+      17: astore_1
+      18: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      21: aload_1
+      22: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      27: iconst_0
+      28: ireturn
+    Exception table:
+       from    to  target type
+           0    14    17   Class java/lang/Exception
+          15    16    17   Class java/lang/Exception
+
+  public static de.vw.mib.asl.internal.radio.amfm.presets.AmFmPresetList getList(int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     15
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: invokevirtual #124                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getList:(I)Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetList;
+      14: areturn
+      15: aconst_null
+      16: areturn
+      17: astore_1
+      18: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      21: aload_1
+      22: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      27: aconst_null
+      28: areturn
+    Exception table:
+       from    to  target type
+           0    14    17   Class java/lang/Exception
+          15    16    17   Class java/lang/Exception
+
+  public static void enablePresetHighlighting(boolean);
+    Code:
+       0: iload_0
+       1: putstatic     #141                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.isPresetHighlightingEnabled:Z
+       4: goto          17
+       7: astore_1
+       8: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      11: aload_1
+      12: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      17: return
+    Exception table:
+       from    to  target type
+           0     4     7   Class java/lang/Exception
+
+  public static void updateDSI();
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     13
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: invokevirtual #125                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.updateDsi:()V
+      13: goto          26
+      16: astore_0
+      17: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      20: aload_0
+      21: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      26: return
+    Exception table:
+       from    to  target type
+           0    13    16   Class java/lang/Exception
+
+  public static void createNewNoOfPresets(int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     14
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: invokevirtual #126                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.createNewNoOfPresets:(I)V
+      14: goto          27
+      17: astore_1
+      18: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      21: aload_1
+      22: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      27: return
+    Exception table:
+       from    to  target type
+           0    14    17   Class java/lang/Exception
+
+  public static void fromPersistence();
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     13
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: invokevirtual #127                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.fromPersistence:()V
+      13: goto          26
+      16: astore_0
+      17: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      20: aload_0
+      21: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      26: return
+    Exception table:
+       from    to  target type
+           0    13    16   Class java/lang/Exception
+
+  public static void toPersistence(int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     14
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: invokevirtual #128                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.toPersistence:(I)V
+      14: goto          27
+      17: astore_1
+      18: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      21: aload_1
+      22: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      27: return
+    Exception table:
+       from    to  target type
+           0    14    17   Class java/lang/Exception
+
+  public static boolean isPersistenceWriteAccessBlocked();
+    Code:
+       0: getstatic     #52                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.isPresetPersistenceBlocked:Z
+       3: ireturn
+
+  public static void setPersistenceWriteAccessBlocked(boolean);
+    Code:
+       0: iload_0
+       1: putstatic     #150                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.isPresetPersistenceBlocked:Z
+       4: return
+
+  public static void setAmfmPresetCountFromModel(de.vw.mib.genericevents.EventGeneric);
+    Code:
+       0: aconst_null
+       1: aload_0
+       2: if_acmpne     6
+       5: return
+       6: invokestatic  #15                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.isAmfmPresetCountTriggeredFromModel:()Z
+       9: ifne          92
+      12: iconst_1
+      13: invokestatic  #53                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.setAmFmPresetCountTriggeredFromModel:(Z)V
+      16: aload_0
+      17: iconst_2
+      18: invokevirtual #129                // Method de/vw/mib/genericevents/EventGeneric.getInt:(I)I
+      21: istore_1
+      22: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      25: sipush        128
+      28: invokeinterface #155,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+      33: ifeq          73
+      36: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      39: sipush        128
+      42: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+      47: getstatic     #54                 // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_MAIN:Ljava/lang/String;
+      50: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      55: ldc           #55                 // String AmFmPresetApi- setAmfmPresetCountFromModel(eventGeneric) - newPresetCount =
+      57: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      62: iload_1
+      63: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(I)Lde/vw/mib/log4mib/LogMessage;
+      68: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      73: iload_1
+      74: bipush        15
+      76: if_icmplt     92
+      79: iload_1
+      80: bipush        18
+      82: if_icmpgt     92
+      85: iload_1
+      86: invokestatic  #56                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.setAmfmPresetCountFromModel:(I)V
+      89: invokestatic  #57                 // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.createNewAmFmPresets:()V
+      92: goto          105
+      95: astore_1
+      96: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      99: aload_1
+     100: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+     105: return
+    Exception table:
+       from    to  target type
+           0     5    95   Class java/lang/Exception
+           6    92    95   Class java/lang/Exception
+
+  public static boolean isVisible(int);
+    Code:
+       0: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+       3: sipush        128
+       6: invokeinterface #155,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.isTraceEnabled:(I)Z
+      11: ifeq          58
+      14: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+      17: sipush        128
+      20: invokeinterface #156,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.trace:(I)Lde/vw/mib/log4mib/LogMessage;
+      25: getstatic     #11                 // Field de/vw/mib/asl/internal/radio/RadioUtil.LOG_PREFIX_AMFM_PRESETS:Ljava/lang/String;
+      28: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      33: ldc           #58                 // String AmFmPresetApi - isVisible(
+      35: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      40: iload_0
+      41: invokeinterface #157,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(I)Lde/vw/mib/log4mib/LogMessage;
+      46: ldc           #59                 // String  )
+      48: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      53: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      58: aconst_null
+      59: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      62: if_acmpeq     73
+      65: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      68: iload_0
+      69: invokevirtual #130                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.isVisible:(I)Z
+      72: ireturn
+      73: iconst_0
+      74: ireturn
+      75: astore_1
+      76: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      79: aload_1
+      80: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      85: iconst_0
+      86: ireturn
+    Exception table:
+       from    to  target type
+           0    72    75   Class java/lang/Exception
+          73    74    75   Class java/lang/Exception
+
+  public static void setPresetIndexForParticleBackgroundService(int, int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     15
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: iload_1
+      12: invokevirtual #131                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.setPresetIndexForParticleBackgroundService:(II)V
+      15: goto          28
+      18: astore_2
+      19: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      22: aload_2
+      23: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      28: return
+    Exception table:
+       from    to  target type
+           0    15    18   Class java/lang/Exception
+
+  public static void updateStationLogoFromDatabase(org.dsi.ifc.radiodata.RadioStationData, org.dsi.ifc.global.ResourceLocator, int);
+    Code:
+       0: aconst_null
+       1: aload_0
+       2: if_acmpne     29
+       5: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+       8: sipush        128
+      11: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      16: ldc           #60                 // String AmFmPresetApi - updateStationLogoFromDatabase() - null == radioStationData
+      18: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      23: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      28: return
+      29: aconst_null
+      30: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      33: if_acmpeq     45
+      36: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      39: aload_0
+      40: aload_1
+      41: iload_2
+      42: invokevirtual #132                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.updateStationLogoFromDatabase:(Lorg/dsi/ifc/radiodata/RadioStationData;Lorg/dsi/ifc/global/ResourceLocator;I)V
+      45: goto          58
+      48: astore_3
+      49: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      52: aload_3
+      53: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      58: return
+    Exception table:
+       from    to  target type
+           0    28    48   Class java/lang/Exception
+          29    45    48   Class java/lang/Exception
+
+  public static boolean updateStationLogoFromStationList(de.vw.mib.asl.internal.radio.amfm.common.AmFmStation, int);
+    Code:
+       0: aconst_null
+       1: aload_0
+       2: if_acmpne     30
+       5: getstatic     #4                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.logger:Lde/vw/mib/log4mib/Logger;
+       8: sipush        128
+      11: invokeinterface #159,  2          // InterfaceMethod de/vw/mib/log4mib/Logger.error:(I)Lde/vw/mib/log4mib/LogMessage;
+      16: ldc           #61                 // String AmFmPresetApi - updateStationLogoFromStationList() - null == amFmStation
+      18: invokeinterface #152,  2          // InterfaceMethod de/vw/mib/log4mib/LogMessage.append:(Ljava/lang/String;)Lde/vw/mib/log4mib/LogMessage;
+      23: invokeinterface #153,  1          // InterfaceMethod de/vw/mib/log4mib/LogMessage.log:()V
+      28: iconst_0
+      29: ireturn
+      30: aconst_null
+      31: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      34: if_acmpeq     46
+      37: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      40: aload_0
+      41: iload_1
+      42: invokevirtual #133                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.updateStationLogoFromStationList:(Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;I)Z
+      45: ireturn
+      46: goto          59
+      49: astore_2
+      50: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      53: aload_2
+      54: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      59: iconst_0
+      60: ireturn
+    Exception table:
+       from    to  target type
+           0    29    49   Class java/lang/Exception
+          30    45    49   Class java/lang/Exception
+
+  public static int getLastSelectedPresetIndex(int);
+    Code:
+       0: aconst_null
+       1: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: if_acmpeq     15
+       7: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      10: iload_0
+      11: invokevirtual #134                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.getLastSelectedPresetIndex:(I)I
+      14: ireturn
+      15: goto          28
+      18: astore_1
+      19: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      22: aload_1
+      23: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      28: iconst_m1
+      29: ireturn
+    Exception table:
+       from    to  target type
+           0    14    18   Class java/lang/Exception
+
+  public static void clearAmFmPresetModel();
+    Code:
+       0: aconst_null
+       1: putstatic     #142                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+       4: return
+
+  public static boolean isResourceLocatorUsed(org.dsi.ifc.global.ResourceLocator, de.vw.mib.asl.internal.radio.amfm.common.AmFmStation);
+    Code:
+       0: aconst_null
+       1: aload_0
+       2: if_acmpeq     10
+       5: aconst_null
+       6: aload_1
+       7: if_acmpne     12
+      10: iconst_0
+      11: ireturn
+      12: getstatic     #21                 // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mModel:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel;
+      15: aload_0
+      16: aload_1
+      17: invokevirtual #135                // Method de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetModel.isResourceLocatorUsed:(Lorg/dsi/ifc/global/ResourceLocator;Lde/vw/mib/asl/internal/radio/amfm/common/AmFmStation;)Z
+      20: ireturn
+      21: astore_2
+      22: getstatic     #7                  // Field de/vw/mib/asl/framework/internal/framework/ServiceManager.errorHandler:Lde/vw/mib/error/ErrorHandler;
+      25: aload_2
+      26: invokeinterface #154,  2          // InterfaceMethod de/vw/mib/error/ErrorHandler.handleError:(Ljava/lang/Throwable;)V
+      31: iconst_0
+      32: ireturn
+    Exception table:
+       from    to  target type
+           0    11    21   Class java/lang/Exception
+          12    20    21   Class java/lang/Exception
+
+  static {};
+    Code:
+       0: aconst_null
+       1: putstatic     #144                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.mTarget:Lde/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetTarget;
+       4: iconst_1
+       5: putstatic     #149                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.userCanSelectPresetImage:Z
+       8: iconst_1
+       9: putstatic     #141                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.isPresetHighlightingEnabled:Z
+      12: iconst_0
+      13: putstatic     #137                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.amPresetsLoadedAndInitialized:Z
+      16: iconst_0
+      17: putstatic     #138                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.fmPresetsLoadedAndInitialized:Z
+      20: bipush        15
+      22: putstatic     #139                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.amfmPresetCountFromModel:I
+      25: iconst_0
+      26: putstatic     #140                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.amfmPresetCountTriggeredFromModel:Z
+      29: iconst_0
+      30: putstatic     #150                // Field de/vw/mib/asl/internal/radio/amfm/presets/AmFmPresetApi.isPresetPersistenceBlocked:Z
+      33: return
+}
