@@ -22,6 +22,8 @@ Nicht enthalten: Logs, Geraetedumps (fs0*, mmc0t177 u. a.).
 - [docs/android-auto/VIP_CAN_FILTER_20191212_PHASE5.md](docs/android-auto/VIP_CAN_FILTER_20191212_PHASE5.md)
 - [docs/android-auto/VIP_QNX_DCAN_FEASIBILITY.md](docs/android-auto/VIP_QNX_DCAN_FEASIBILITY.md)
 - [docs/android-auto/aa-kompaktanzeige-wetterkachel.md](docs/android-auto/aa-kompaktanzeige-wetterkachel.md)
+- [docs/android-auto/aa-wetterkachel-flags.md](docs/android-auto/aa-wetterkachel-flags.md) (AA 18.3 Earth-/Phenotype-Flags, Wetterkachel ersetzen, AppConnect+ AA-Flags per Root)
+- [docs/android-auto/update-kanal-stabil-dev.md](docs/android-auto/update-kanal-stabil-dev.md) (Update-Kanal Stabil/Dev + Changelog in AppConnect+, Entscheidungen)
 - [docs/android-auto/aa-link-app-radio.md](docs/android-auto/aa-link-app-radio.md)
 - [docs/android-auto/aa-link-bidirectional.md](docs/android-auto/aa-link-bidirectional.md)
 - [docs/android-auto/aa-media-display-path.md](docs/android-auto/aa-media-display-path.md)
