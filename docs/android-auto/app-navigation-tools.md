@@ -3,7 +3,7 @@
 Stand 10.12.2026, 00:30 MEZ. Auftrag Daniel 09.12. 23:06: „Werkzeug(-Tab) neu sortieren, effizient aufbauen“.
 Code: ACP `app/android/app/src/main/java/de/mib2mods/aafahrzeug/ui/` (`MainActivity.kt`, `ToolsTab.kt`,
 `Components.kt`), Doku im ACP `app/android/README.md` Abschnitt „Navigation und Tools-Tab“.
-Status: auf main, nicht gebaut (Dev-Bau macht der App-Thread), am Handy ungetestet.
+Status (10.12. 00:45): auf main inkl. SdTab/LiveLogPage eingehängt (ACP e65630d, Prüfbau grün), nicht gebaut (Dev-Bau macht der App-Thread), am Handy ungetestet.
 
 ## 1. Bestandsaufnahme vor dem Umbau (App 1.0.50)
 
@@ -74,3 +74,10 @@ eigenem SD-Tab oder alles einzeln (8). Umgesetzt ist die Empfehlung; der eigene 
 4. Tools mit AA: Backup-Seite öffnen → Zustand wird erst dann gelesen; Zurück-Geste führt zur Übersicht.
 5. Pakete > GitHub-Zugang: Token speichern lädt Releases neu.
 6. Cockpit: Schalter Navi-Vorschlagskarte unter der Kompaktansicht.
+
+## 6. Nachtrag 10.12. 00:45: SD-Einstellungen und Livelog eingehängt
+
+`SdTab()` und `LiveLogPage()` (SD-Thread, ACP 4a6dc23) laufen als Vollseiten über `ToolPage.full` (eigene
+LazyColumn, keine Verschachtelung). Die alten Roh-Editoren `CfgSection`, `CfgRow`, `SwitchSection` sind
+gelöscht (Rohansicht je cfg jetzt in SdTab > Experten). Seite „Logs & Protokoll“ hat einen Knopf zum Livelog
+(`LocalToolNav`). Prüfbau app-apk auf `app/tools-neu` (e65630d) grün.
