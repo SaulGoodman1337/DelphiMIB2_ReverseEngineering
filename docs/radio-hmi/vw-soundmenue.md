@@ -92,3 +92,31 @@ Die App liest die Datei mit den übrigen Werten alle 2 s.
 Gebaut als Quelle auf ACP-Branch `app/sound-menue` (HMI-Host-Test 34/34, App-Prüfbau app-dev 1.0.43).
 Nicht am Radio getestet. Offene Punkte für den Test: kommen die Datapool-Werte (Reflexion auf `ASLDatapoolManager`)?
 nimmt `triggerObserver` aus einem eigenen Thread die Events an (aaradio sendet bereits so)? Laufen die Werte im VW-Menü mit?
+
+## 7. Version 2 (09.12.2026): SOUND-Taste, neue AA-Seiten, Handy-Tab
+
+Wunsch Daniel 09.12.: Sound auch in der Handy-App, AA-Seiten moderner, SOUND-Taste am Radio öffnet bei
+AA-Verbindung die Sound-Seite.
+
+**SOUND-Taste.** Taste 13:86 (`KEY_TONE = 86`, `org.dsi.ifc.keypanel.Constants`). aakeys v4.2 bekommt die Aktion
+`sound` (Regel `x:86 = sound`): AA nach vorne (`performVideoFocusRequestNotification(1)`), dann Anfrage
+`/ramdisk/sdmods/aaapp/open.txt` = `<ms> sound`. Die App liest die Datei jede Sekunde über den Link, löscht sie und
+ruft `CarContext.startCarApp(Intent)` mit der eigenen CarAppService-Komponente auf. androidx-Quelle
+(`car/app/app/src/main/java/androidx/car/app/CarContext.java`, Javadoc von `startCarApp`): erlaubt sind Navigation,
+Anruf und „An Intent to start this app in the car“ mit der Komponente des eigenen CarAppService, sonst
+`SecurityException`; Aufruf erst ab Session-Lifecycle CREATED. Ohne Sitzung: Benachrichtigung mit `CarAppExtender`
+und `CarPendingIntent.getCarApp`. Grund für den Umweg: AA nimmt vom Radio nur feste Tastencodes
+(`keycodes_supported`), keinen zum Öffnen einer bestimmten Fremd-App. Langer Druck bleibt VW (aakeys `long=1`).
+Details: ACP `features/aa-hmi-ext/README-aakeys-DE.md` (Abschnitt v4.2).
+
+**AA-Seiten v2.** Vorlagen der Car App Library haben keine Schieberegler. Statt Text: gezeichnete Bitmaps
+(`car/SoundArt.kt`): Klangkurve (4 Säulen + Kurve), Draufsicht Innenraum mit Hörposition, Wert als 270°-Bogen
+(Pane-Bild, braucht Car-API 4, darunter Textanzeige). Klangcharakter/-fokus als `GridTemplate`. Die Kurven der
+Presets Authentic/Soft/Dynamic/Speech sind symbolisch; der echte Frequenzgang liegt im Dynaudio-Verstärker und ist
+aus dem HMI nicht lesbar.
+
+**Handy-Tab „Sound“.** Compose-Tab mit Schiebereglern, Presets als Chips, Hörposition als Fläche (Ziehen/Tippen
+-> `balfad`). Gleicher Weg wie AA (`data/SoundCtl.kt`, pro Schlüssel nur der neueste Wert in der Warteschlange),
+also nur mit Verbindung zum Radio.
+
+Stand: App 1.0.45 + SD-70 (Kanal dev), nicht am Radio getestet.
