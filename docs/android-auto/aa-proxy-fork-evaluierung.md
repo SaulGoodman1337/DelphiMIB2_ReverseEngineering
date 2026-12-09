@@ -406,6 +406,8 @@ Bewusst **nicht** eingebaut:
 - `SO_PRIORITY 6` (AC_VO): Gewinn im µs-Bereich (Abschnitt 3.4).
 - Echtzeit-Scheduling für aa-proxy: Risiko für dhd-/SDIO-Threads, Nutzen bei ≤ 15 % Last nicht messbar.
 
+Gebaut 09.12.: Lauf 48393565439 grün, `.swu` sha256 `91b80648…0defbc52` (35 379 712 B statt 43 385 856 B). Im rootfs geprüft: `/usr/bin/aa-proxy-rs` 20,7 MB statt 32,3 MB (kein wasmtime mehr, `wifi_channel_width` und `plain_link` enthalten), `aa-proxy-wican`/`-obd` weg, S92/S93 vorhanden, `config.txt` US/0. Nicht geflasht.
+
 Prüfen nach dem Einspielen: `logread | grep -E "cs317-tune|hostapd-start|S99cpufreq"`, in der Web-UI
 `usb_gadget_write_transfer_bytes = 16384`, Größe von `/usr/bin/aa-proxy-rs` (vorher 32,3 MB), Fahrt mit `jitter=1`.
 Startet AA nicht mehr (Verdacht auf die USB-Transfergröße am DWC3), den Wert in der Web-UI auf 0 setzen.
