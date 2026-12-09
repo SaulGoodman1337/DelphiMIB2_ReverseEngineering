@@ -272,3 +272,47 @@ Auf Daniels Anweisung gebaut, am Radio noch ungetestet.
 Prüfpunkte beim Test: (1) mcp.log zeigt „an: mcpfast geladen“ und ConnectMCP-Ausgabe ohne CRC FAIL; (2) AA-Bild kommt
 (EasyLink übersteht IPU2-Neustart); (3) profile.log dec mit MCP_FAST an vs. aus; (4) mcplog.log „[Decoder] Avg“.
 Bleibt das Bild schwarz: im GEM MCP_FAST aus und neu starten.
+
+## 11. Erstes Bild 75–146 ms mit mcpfast v1 (Befund 09.12., Fix v2)
+
+**Messung** (profile.log 09.12., Logs `test-20261209-0809`, Auswertung `docs/fahrten-auswertung/test-20261209-0809-auswertung.md`):
+erste Sekunde jeder Sitzung, n=2 Bilder (IDR + P):
+
+| Sitzung | Firmware | dec Summe/Max erste Sekunde | Folgebilder |
+|---|---|---|---|
+| 1–6 | OEM | 13–21 ms / **7–8 ms** | 6–8 ms |
+| 7 (b9) | mcpfast v1 | 150 ms / **146 ms** | 4 ms |
+| 8 | mcpfast v1 | 80 ms / **76 ms** | 4 ms |
+| 9 | mcpfast v1 | 79 ms / **75 ms** | 4 ms |
+
+Mit OEM ist das erste Bild nicht langsamer als die übrigen. Ein IVA-HD-Kaltstart scheidet damit als Ursache aus,
+denn er träte mit beiden Firmwares auf.
+
+**Herleitung (Schätzung aus den Zahlen, nicht direkt gemessen):** v1 fragt IPR bis zu 0x40000 = 262.144 Mal ab und fällt
+erst dann auf `Task_sleep(2)` zurück. Ein Durchlauf (bl 0x85e221dc, Literal, RAM-Zugriff, Peripherie-Lesezugriff auf den
+EDMA-TPCC über L3, Vergleich, Zähler) kostet auf dem M4 (IPU2, ca. 213 MHz) etwa 60 Takte ≈ 0,28–0,29 µs.
+262.144 × 0,286 µs = **75 ms**, also genau der gemessene Wert. 146 ms ≈ 2 × 73 ms entspricht beiden Ebenen (Luma
+und Chroma) im Timeout. Das erste Bild läuft also in den Timeout-Pfad, die Folgebilder nicht.
+
+Warum das Fertig-Bit beim ersten Bild ausbleibt, ist statisch nicht eindeutig. Ausgeschlossen ist eine Altlast in
+IPR/EMR, denn die DMA-Initialisierung 0x85e2224e löscht beim MCP-Start ECR/EECR/IECR/ICR (Region 4, je 0xFFFFFFFF) und
+EMCR (0xF0000) und setzt DRAE4 |= 0xF0000 (Kanäle 16–19). Zwei Kandidaten bleiben:
+1. **Verhungern:** v1 belegt die CPU bis zu 75 ms ohne Abgabe. Die OEM gibt nach jedem Trigger per `Task_sleep(2)` ab.
+   Hängt das erste Bild einer Sitzung an Arbeit einer niedriger priorisierten MCP-Task (Erstzugriff, Logger-Task mit
+   MCP_LOG, IVA-/Codec-Nacharbeit), kann die DMA erst nach dem Timeout fertig werden.
+2. **MCP-Logger:** In allen drei mcpfast-Sitzungen lief zusätzlich `MCPUtility -log -get` (MCP_LOG), in den OEM-Sitzungen
+   nicht. Beim Öffnen des Decoders loggt MCP viele INF-Zeilen; ein blockierender Logkanal würde das erste Bild bremsen.
+   Gegen diese Erklärung spricht, dass 75/76 ms fast exakt dem Timeout entsprechen.
+
+**Fix mcpfast v2** (ACP main 5386e35, `features/mcpfast/patch_mcp.py`, nicht gebaut): Abfrage in Runden zu 0x2000
+Durchläufen (≈ 2,3 ms), danach `Task_sleep(1)` (CPU abgeben), höchstens 8 Runden (≈ 26 ms schlimmster Fall). 42 Byte
+an 0x85e1d03c, zurück disassembliert, CRC Record 2 → f34f1e27, Ausgabe-SHA256
+`f40e93ad3b55ffcdc037fb437214aa2acf39921923a1d284171eee0487df71d5`.
+
+Die erste Sekunde im nächsten profile.log entscheidet:
+- erstes Bild ≈ 4–7 ms: Verhungern war die Ursache, v2 behebt sie;
+- ≈ 3–26 ms, abhängig von der Rundenzahl: das Fertig-Bit kommt beim ersten Bild spät oder gar nicht, v2 begrenzt den
+  Schaden auf höchstens 26 ms (OEM-ähnliches Verhalten);
+- weiter ≈ 75 ms: die Ursache liegt nicht in der Schleife (Logger), dann ein Lauf mit MCP_LOG aus.
+
+Normale Bilder bleiben unverändert (Fertig-Bit nach 0,4–0,7 ms, weit unter 2,3 ms).
