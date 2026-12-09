@@ -1,6 +1,6 @@
 # Decoder-Latenz im Radio: IVA-HD, MCP-Firmware und Low-Latency-Hebel
 
-Stand 08.12.2026. **Update 23:55: mcpfast gebaut** (Daniels Auftrag), siehe §10. Anlass: Daniels Frage, ob sich
+Stand 08.12.2026. **Update 23:55: mcpfast gebaut** (Daniels Auftrag), siehe §10. **Update 09.12. abends: Ursache des langsamen ersten Bildes und Fix v3**, siehe §12. Anlass: Daniels Frage, ob sich
 der Videodecoder im Radio austauschen lässt, und der Auftrag, die Softwareseite (Decoder-Parameter,
 Low-Latency-Modus, Codec-Firmware) mit Belegen aus dem Disassembly zu prüfen.
 
@@ -316,3 +316,59 @@ Die erste Sekunde im nächsten profile.log entscheidet:
 - weiter ≈ 75 ms: die Ursache liegt nicht in der Schleife (Logger), dann ein Lauf mit MCP_LOG aus.
 
 Normale Bilder bleiben unverändert (Fertig-Bit nach 0,4–0,7 ms, weit unter 2,3 ms).
+
+## 12. Ursache des langsamen ersten Bildes: OEM-ISR quittiert das Fertig-Bit (09.12. abends, Fix v3)
+
+**Befund aus dem Disassembly** (Record 2 als Thumb, `llvm-objdump --triple=thumbv7em-none-eabi`):
+
+1. **Kanal-Einrichtung 0x85e1cf94** (pro Decoder-Öffnung, also pro Sitzung; Aufrufer H.264 0x85e0f366/0x85e0f372,
+   außerdem 0x85e14c0c/18 und 0x85e17a3a/46): `EECR` (0x2828) → `ECR`+`SECR` (0x85e2237e) → `EMCR` (0x85e2235c) →
+   PaRAM-Satz = Kanal (0x85e2239c) → OPT 0x0010000C|ch<<12, CCNT=1, LINK=0xFFFF → Callback eintragen (0x85e221b8, nur
+   wenn r2≠0) → `DCHMAP` (0x85e221c6) → `DMAQNUM` Queue 1 (0x85e22128) → `EESR` (0x85e22324) → **`IESR` (0x85e221fa)**.
+   Der Abschluss-Interrupt der Kanäle 0x10/0x11 ist also in jeder Sitzung eingeschaltet. IPR wird beim Öffnen nicht
+   gelöscht (nur beim Freigeben 0x85e1cf48: DCHMAP=0, ICR, IECR, PaRAM frei).
+2. **Callbacks** (Literale 0x85e0f560/0x85e0f564): Kanal 0x10 → 0x85e0f151, Kanal 0x11 → 0x85e0f171. Beide loggen nur
+   „Decoder dmaLumaCompleteIsr not implemented“ bzw. „Decoder dmaChromaCompleteIsr not implemented“ (0x85e1e81a).
+   Nicht belegte Kanäle zeigen auf 0x85e220f9 („irq_not_handled“), Tabelle 0x85e3ff24 (64 Einträge, Init 0x85e2227c).
+3. **EDMA-ISR 0x85e2c7a0** (als Handler registriert in der DMA-Init 0x85e2224e, Literal 0x85e223fc): liest Shadow-IPR/IPRH
+   (Region 4, 0x2868/0x286c), ruft für jedes gesetzte Bit `table[ch]()` und **schreibt das Bit nach ICR (0x2870)**,
+   Schleife bis IPR und IPRH 0 sind.
+
+**Folge:** Die mcpfast-Abfrage und die ISR konkurrieren um dasselbe Bit. Gewinnt die ISR, ist IPR schon wieder 0,
+bevor die Abfrage es liest, und die Abfrage läuft bis zum Timeout. Das erklärt die Messwerte exakt: v1 (0x40000
+Durchläufe) = 75 ms je verpasster Ebene, 146 ms wenn beide Ebenen verpasst werden. Mit der OEM-Firmware war das ohne
+Wirkung, weil sie ohnehin nicht abfragt, sondern fest schläft.
+
+Belegt ist der Mechanismus (Code). **Nicht belegt** ist, warum die ISR fast nur beim ersten Bild einer Sitzung gewinnt
+(13 von 13 Sitzungen mit mcpfast: nur Sekunde 1 betroffen, Folgebilder 3–4 ms). Kandidaten: Der Abschluss-Interrupt der
+EDMA3-CC ist ein Puls beim Übergang IPR&IER 0→≠0; quittiert die Abfrage zuerst, findet die ISR IPR=0 vor. Beim ersten
+Bild ist der Interrupt nach dem frischen `IESR` scharf und der Pfad zur IPU2 schneller als die Abfrage, danach
+offenbar nicht mehr. Für den Fix ist das unerheblich.
+
+**Fix mcpfast v3** (ACP `features/mcpfast/patch_mcp.py`, Quelle `poll_v3.s`, 46 Byte an 0x85e1d03c):
+
+```
+push {r4,r5,r6,lr}; mov r5,r0
+bl   0x85e22216        ; IECR(ev) – Abschluss-Interrupt dieses Kanals aus (neu)
+movs r6,#8
+1: mov.w r4,#0x2000
+2: mov r0,r5; bl 0x85e221dc (IPR&bit); cbnz r0,3f; subs r4,#1; bne 2b
+   movs r0,#1; bl 0x85e2ddf4 (Task_sleep(1)); subs r6,#1; bne 1b; pop {r4,r5,r6,pc}
+3: mov r0,r5; bl 0x85e22232 (ICR); pop {r4,r5,r6,pc}
+```
+
+- `IECR` wirkt ab dem ersten Aufruf pro Sitzung. Beim ersten Bild kommt es ca. 1 µs nach dem Auslösen, die Kopie dauert
+  ≥ 0,4 ms, die ISR kann das Bit also nicht mehr vorher wegnehmen. Der nächste Sitzungsstart schaltet per `IESR` wieder
+  ein, die Abfrage schaltet wieder aus.
+- Nebenwirkungen: keine Funktion geht verloren, die Callbacks sind Log-Stubs. Es entfallen die zwei Logzeilen
+  „…CompleteIsr not implemented“ je Bild (falls die ISR bei jedem Bild lief). Die ISR selbst bleibt für Kanäle 18/19
+  aktiv; sie liest IPR ohne IER-Maske und würde ein gesetztes Bit 16/17 mitquittieren, wenn genau dann ein Interrupt
+  der Kanäle 18/19 käme. Während AA sind 18/19 nach bisherigem Stand unbenutzt (Encoder), die Runden-Grenze von
+  ca. 26 ms bleibt als Absicherung.
+- Ausgabe: CRC32 Record 2 → `1b1884c7`, SHA256 `589d72a2d79d2c01fd17897c40de06026f2609c4ce3ccce5d46051827ef068ea`.
+  Zurück disassembliert und die vier Aufrufstellen (0x85e10280/0x85e102a4/0x85e18128/0x85e18144 → `bl 0x85e1d03c`)
+  geprüft. Nicht am Radio getestet.
+
+**Erwartung im nächsten profile.log:** Sekunde 1 jeder Sitzung `dec` Max ≈ 4–7 ms (IDR braucht etwas länger als ein
+P-Bild) statt 75/146 ms. Liegt sie bei ≈ 26 ms, kommt das Fertig-Bit wirklich nicht (dann Diagnose-Variante mit
+Registerabzug ER/SER/EMR/CCSTAT beim Timeout). SD-73 enthält noch v1 und zeigt deshalb weiter 75 ms.
