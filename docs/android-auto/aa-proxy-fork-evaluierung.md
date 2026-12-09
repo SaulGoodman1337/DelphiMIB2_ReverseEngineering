@@ -381,6 +381,8 @@ Umsetzung buildroot (Branch `wifi-country-us`):
 - Mit dabei ist v2 von `hostapd-start` (49e006e): hostapd-Fehlerzeilen und `iw phy`-Kanalflags im Syslog,
   dazwischen eine 40-MHz-Stufe.
 
+Gebaut 09.12.: Lauf 48258670642 grün, buildroot main 953007b, `.swu` sha256 `31a31f0f…7a5425e` (43 385 856 B), im rootfs geprüft (`config.txt`, `hostapd-start` mit Länderzeile und 40-MHz-Stufe, Template-Platzhalter). Nicht geflasht.
+
 Prüfen nach dem Einspielen: `logread | grep hostapd-start` zeigt `Country code: US (US/0)` und „AP up with: … vht_oper_chwidth=1“.
 Kommt trotzdem nur 40 oder 20 MHz, stehen die Fehlerzeilen und die Flags für 36–48 im selben Log.
 
