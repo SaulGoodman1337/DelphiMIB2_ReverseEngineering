@@ -51,6 +51,15 @@ Update-Dialog den Sammel-Changelog aller Stände zwischen installiert/Karte und 
   der Einstieg; ab 1.0.44 gilt der gewählte Kanal.
 - Standard in der App: beide Kanäle dev (der alte Schalter „Test“ war standardmäßig an).
 
+## Drittes Produkt: Dongle-Image (Daniel, 09.12.2026 22:26)
+Das aa-proxy-Image für den AAWireless CS317 (Buildroot-Board `aaw1-cs317`) ist neben App und SD-Paket das dritte Produkt.
+- Quelle: Fork `SaulGoodman1337/buildroot`, Branch main, im ACP-Repo als Submodul `dongle/buildroot` eingebunden (ACP main bd0b070). Der Submodul-Zeiger legt fest, welcher Stand gebaut wird; vor jedem Bau wird er gebumpt und `dongle/CHANGELOG.txt` ergänzt.
+- Bau: `.github/workflows/build-dongle.yml` (nur workflow_dispatch, Eingaben `nummer`, `quelle`, `kanal`). Er baut im Docker-Container von aa-proxy/buildroot (`docker-dev.sh aaw1-cs317`), Dauer ca. 1–2 h, und legt das Release `dongle-<n>-<yyyyMMdd>` mit Asset `aaw1-cs317-dongle-<n>.swu` an. Kein Download mehr über Artifacts (nur das Bau-Log bleibt Artifact).
+- Release-Text: Kopfzeilen `Kanal: dev|stabil`, `Paket: Dongle-<n>`, `SWU-SHA-256: <hex>`, danach der Changelog aus `dongle/CHANGELOG.txt` (über `release_notes.py`). Die App prüft die SHA-256 vor dem Flashen.
+- Kanäle wie bei SD: jeder neue Bau ist dev (prerelease). Stabil nur auf Daniels Wort über `release-kanal.yml` mit `dongle-<n>-<datum>:stabil`; das löst einen eigenen Stabil-Bau aus derselben Quelle aus, ohne Testwerkzeug (`BR2_PACKAGE_IPERF3=n`).
+- Flashen aus der App (nächste App-Version nach 1.0.48, App-Thread): installierte Version über GET `/version` (Rückwärtsbrücke 9999 → Dongle :80), Upload über Brücke 9997 → swupdate-Webserver :8080 oder direkt `http://10.0.0.1:8080` im Dongle-WLAN. swupdate schreibt die inaktive Partition; U-Boot fällt über `altbootcmd` zurück, falls der neue Stand nicht bootet.
+- Sammelbau: Der Paket-Thread führt das Dongle als dritten Posten; erster Lauf Dongle-1 (dev, buildroot 80636a4) ist Run 48409858983.
+
 ## Offene Punkte
 - Gerätetest durch Daniel (Prüfplan im Backlog).
 - Ausführliche Release-Texte entstehen erst ab den nächsten Bauten.
