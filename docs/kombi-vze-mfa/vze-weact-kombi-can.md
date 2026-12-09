@@ -1,5 +1,8 @@
 # VZE-Kamera auf dem WeAct CAN485 direkt am Kombi-CAN
 
+> **Überholt (09.12.2026):** Der hier beschriebene Quelltext wurde nie committet und ist verloren. Neu geschrieben als
+> VZE-Responder mit OTA, siehe [`vze-weact-responder.md`](vze-weact-responder.md).
+
 Stand 05.12.2026, Thread „VZE-Kamera auf WiCAN Pro umsetzen“. Daniel hat ein WeAct CAN485 bestellt (etwa 10 €)
 und um eine fertige Firmware gebeten.
 
