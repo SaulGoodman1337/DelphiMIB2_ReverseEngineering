@@ -388,3 +388,24 @@ Kommt trotzdem nur 40 oder 20 MHz, stehen die Fehlerzeilen und die Flags für 36
 
 Upstream: zusammen mit Patch 0002 (aa-proxy-rs) als PR an `aa-proxy/buildroot` vorgemerkt (CS317-Template,
 `hostapd-start`, `config.txt`). Noch nicht geöffnet.
+
+## 7. Optimierungspaket für den Dongle (Daniel 09.12. 21:03 „dann bau mal“)
+
+buildroot-Branch `dongle-tune` auf main 953007b (enthält schon US/0, 80 MHz, DTIM 1, hostapd-start v2):
+
+| Hebel | Umsetzung | Begründung | Zurück |
+|---|---|---|---|
+| U1 USB-Transfergröße | `/etc/init.d/S92aa-proxy-tune` setzt **einmalig** `usb_gadget_write_transfer_bytes = 16384` (Marker `/data/.cs317-tune-v1`, Syslog-Tag `cs317-tune`) | Ein AIO-Transfer je 16-KiB-Fragment statt 32 × 512 B (Abschnitt 3.2). Die Konfig liegt im `/etc`-Overlay auf `/data`, darum erreicht ein neuer Image-Standard eine vorhandene `config.toml` nie. Daher die einmalige Migration, danach gilt der Wert aus der Web-UI | Web-UI `usb_gadget_write_transfer_bytes = 0`, AA neu verbinden |
+| Prozesspriorität | Board-Kopie von `S93aa-proxy-rs` startet mit `start-stop-daemon -N -10` | Der Proxy wartet bei Last auf beiden Kernen nicht hinter Web-UI/BT; kein Echtzeitrisiko (dhd-Threads bleiben unberührt) | – |
+| A1 Abspecken | `aa-proxy-rs.mk`: nur für aaw1-cs317 `--no-default-features` (ohne wasmtime/cranelift, ohne OpenSSL; MITM ginge weiter mit rustls) | kleineres Binary, weniger RSS, schnellerer Start | – |
+| A2 Abspecken | `aaw1-cs317_defconfig`: `BR2_PACKAGE_AA_PROXY_WICAN=n`, `BR2_PACKAGE_AA_PROXY_OBD=n` | 10 MB ungenutzte EV-Daemons | – |
+
+Bewusst **nicht** eingebaut:
+- TCP-Quickack (K1): Er verdoppelt die ACK-Rate. Jeder ACK belegt auf der Luft eine eigene AC_VI-Übertragung und
+  konkurriert mit dem Video-Uplink des Handys. Der Nutzen ist ungewiss, deshalb erst nach einer Messung mit US/80 MHz und U1.
+- `SO_PRIORITY 6` (AC_VO): Gewinn im µs-Bereich (Abschnitt 3.4).
+- Echtzeit-Scheduling für aa-proxy: Risiko für dhd-/SDIO-Threads, Nutzen bei ≤ 15 % Last nicht messbar.
+
+Prüfen nach dem Einspielen: `logread | grep -E "cs317-tune|hostapd-start|S99cpufreq"`, in der Web-UI
+`usb_gadget_write_transfer_bytes = 16384`, Größe von `/usr/bin/aa-proxy-rs` (vorher 32,3 MB), Fahrt mit `jitter=1`.
+Startet AA nicht mehr (Verdacht auf die USB-Transfergröße am DWC3), den Wert in der Web-UI auf 0 setzen.
