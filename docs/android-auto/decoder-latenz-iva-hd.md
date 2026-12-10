@@ -372,3 +372,9 @@ movs r6,#8
 **Erwartung im nächsten profile.log:** Sekunde 1 jeder Sitzung `dec` Max ≈ 4–7 ms (IDR braucht etwas länger als ein
 P-Bild) statt 75/146 ms. Liegt sie bei ≈ 26 ms, kommt das Fertig-Bit wirklich nicht (dann Diagnose-Variante mit
 Registerabzug ER/SER/EMR/CCSTAT beim Timeout). SD-73 enthält noch v1 und zeigt deshalb weiter 75 ms.
+
+## 13. Gerätebestätigung v3 (10.12.2026)
+
+Logs 10.12. 09:06, Paket SD-76 (`docs/fahrten-auswertung/test-20261210-0906-auswertung.md` §3.2/3.3): mcpfast v3 aktiv
+seit SD-74. dec im Mittel ≈ 3,44 ms je Bild (OEM 6,72 ms), Maxima je Sitzung 7/9/30 ms statt 75/148 ms mit v1/v2.
+Thema abgeschlossen.
