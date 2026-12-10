@@ -289,7 +289,7 @@ Das holen wir uns nach dem a/b Switch und debuggen“, buildroot main 8e034cd, A
   dyndbg `func __brcmf_dbg` (`__brcmf_dbg` gibt nur per `pr_debug` aus, ohne dyndbg bliebe es stumm), btbcm/hci_bcm.c
   per dyndbg.
 - Tests: `tests/ml-debuglog-test.sh` 22/22 (busybox sh, dash), uboot-script 8/8, ab-rollback-sim 26/26.
-- Release-Bau: `build-dongle-mainline.yml` release=ja nummer=2, Run 48635531543.
+- Release **dongle-ml-2-20261211** (Kanal dev, Run 48668745777 aus ACP 1847dd5 / buildroot 8e034cd, SWU-SHA-256 521258e4…, 34.180.608 B). Inhalt geprüft: S00ml-debuglog, S03ml-import, ml-snapshot, /etc/default/ml-debug, boot.scr mit `loglevel=8 initcall_debug log_buf_len=1M`, brcmfmac.ko mit Parameter `debug` und `__dyndbg`. Erster Lauf 48635531543 um 20:30 UTC manuell abgebrochen (Ursache offen), zweiter scheiterte an einer falschen Commit-ID.
 
 ### 10.6 Offen
 
