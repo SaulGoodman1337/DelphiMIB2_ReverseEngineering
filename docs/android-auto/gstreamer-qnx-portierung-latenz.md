@@ -141,6 +141,17 @@ und kodiert → Transport → Radio decodiert → Panel. Der Radio-Decode ist da
 3. Profiler-Erweiterung für den Abschnitt vor `t_in` (USB, TLS, Demux) und Touch-Zeitstempel.
 4. Kabel-Referenzfahrt mit jitter.log und profile.log.
 
+## 7. Ergebnis am Radio und Entscheidung (10.12.2026)
+
+- `gst.log` aus den Logs 10.12. 09:06 (SD-76, Probe seit SD-70): gstprobe läuft (GStreamer 1.16.3, 38 statisch
+  eingebaute Elemente), Framework-Latenz `appsrc ! queue ! appsink` im Mittel 143–160 µs. Es gibt **kein Element für
+  den Hardware-Decoder** (MCP/IVA-HD); ein eigenes Element wäre ein Nachbau des AA-Decoderpfads ohne Zeitgewinn
+  (Radio-Anteil nach mcpfast v3 ≈ 3,4 ms). Auswertung: `docs/fahrten-auswertung/test-20261210-0906-auswertung.md` §3.3.
+- **Daniel 10.12. (Karte): Probe aus dem SD-Paket entfernen.** Ab SD-77 kein `mods/bin/gst`, kein Schalter
+  `GST_PROBE`, kein GEM-Eintrag (ACP main 5e71a33). Quelle `features/gstreamer-qnx` und Workflow
+  `gst-qnx` bleiben, falls GStreamer später für etwas anderes gebraucht wird. Die Schritte in §6 sind damit
+  zurückgestellt.
+
 ## Quellen
 
 - TI E2E, TDA4VM GStreamer QNX: https://e2e.ti.com/support/processors-group/processors/f/processors-forum/1359691/tda4vm-gstreamer-qnx
