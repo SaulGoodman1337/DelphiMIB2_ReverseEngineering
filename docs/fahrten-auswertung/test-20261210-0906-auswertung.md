@@ -118,6 +118,9 @@ Einordnung: **F** = Fehler, **V** = Verbesserung, **B** = Bestätigung (funktion
 
 - `aatouch.log:5634` „no ABT answer for 102/105: H1 not applied“ nach 3 Wiederholungen, in jeder Sitzung. Der
   Re-Read-Fix vom 09.12. reicht nicht; ABT beantwortet 102 und 105 nicht. Zuständig: Touch-/Latenz-Thread.
+- **Erledigt/verworfen (10.12.):** SysServices beantwortet für Tastatur 13 nur 109 und 113/114/115/24 und sendet 101–108 nie
+  per HiSIP an den ABT (Disassemblat, touch-latenz-aa.md §H1). H1 ist damit nicht umsetzbar; aatouch.cfg `abt=0` als
+  Standard (ACP 84b2f35, SD-77).
 
 ### F7 Fahrzeug-Tab „aasetup nötig“ obwohl aasetup läuft (gemeldet)
 
@@ -220,7 +223,7 @@ machen. Die Probe hat damit ihr Ergebnis geliefert (Entscheidung zu GST_PROBE im
 | F3 cmd-Rennen | F | App-Verbindung und Wertesync (aaapp) | vorgeschlagen |
 | F4 Tempolimit-Flackern | F | dieser Thread | **behoben** ACP fd59e0f |
 | F5 boot.sh | F | dieser Thread | **behoben** ACP fd59e0f |
-| F6 aatouch H1 | F | Gesamte AA-Kette auf Latenz | gemeldet |
+| F6 aatouch H1 | F | Gesamte AA-Kette auf Latenz | verworfen, abt=0 (ACP 84b2f35) |
 | F7 Fahrzeug-Tab | F | App-Verbindung (1.0.52) | behoben, gesammelt |
 | F8 Dongle-Schalter trennt AA | V | Dongle-Image ausreizen | gemeldet |
 | F9 LOHS | F | Hotspot per App | fester Hotspot gesammelt |
