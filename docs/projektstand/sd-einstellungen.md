@@ -47,7 +47,7 @@ HMI-Komponenten (je `Config.java`, lesen ihre cfg alle 10 s neu), `rvcdyn` (beim
 | `sd-karte/mods/config/aacar.cfg`, `aakeys.cfg`, `aanav.cfg` | Identische Kopien; `features/aa-hmi-ext/build.sh` kopiert dieselben Dateien beim SD-Bau darüber. Einzige Quelle ist jetzt `features/aa-hmi-ext/*.cfg`. |
 
 Behalten nach Daniels Entscheidungen vom 09.12. (siehe `sd-aufraeumen`): gstprobe, chipid, CarPlay,
-dropbear, btpers, diaglog, backup. Offen als Entscheidungskarten: `sdu=1`, `huui=2`, `cmedia=1` (Abschnitt 6).
+dropbear, btpers, diaglog, backup. Entscheidungen zu `sdu`, `huui`, `cmedia` siehe Abschnitt 6.
 
 ## 3. Stabil-Bau
 
@@ -103,13 +103,13 @@ nur ab dem gemerkten Offset (höchstens 8 READs à 4000 B je Runde).
 - Gelesen wird nur, solange die Seite offen ist; der Puffer (4000 Zeilen) bleibt beim Verlassen erhalten.
 - Stabil-Pakete haben kaum Logs; die Seite sagt das, statt leer zu bleiben.
 
-## 6. Offene Entscheidungen (Karten an Daniel, 10.12.)
+## 6. Entscheidungen (Karten an Daniel, beantwortet 10.12.)
 
 | Schlüssel | Frage | Empfehlung |
 |---|---|---|
 | `sdu=1` | Sensor-Dienst per ServiceDiscoveryUpdate nachmelden (seit RC39) behalten? | **entschieden 10.12. 07:16: behalten** (Daniel), bleibt unverändert in aa.cfg |
 | `huui=2` | Antwort auf die Design-Anfrage 0x8011 des Handys behalten? | **entschieden 10.12. 07:16: behalten** (Daniel), bleibt unverändert in aa.cfg |
-| `cmedia=1` | Dienst „Medien vom Auto“ (nur Anmeldung + Log, antwortet nie) entfernen? | entfernen |
+| `cmedia=1` | Dienst „Medien vom Auto“ (nur Anmeldung + Log, antwortet nie) entfernen? | **entschieden 10.12. 07:16: entfernt** (Daniel): Zeile aus aa.cfg (RC64 meldet den Dienst ohne Zeile nicht an, `c->num[K_CMEDIA]==0`), GEM-Auswahl und Log-Eintrag weg, build-sd und App-Katalog bereinigt (ACP 7994ac0) |
 
 ## 7. Tests
 
