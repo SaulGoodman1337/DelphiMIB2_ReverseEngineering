@@ -120,6 +120,22 @@ Zurück: `dongle_mode = false` in der Einstellungsseite oder der App.
 
 ## 5. Upstream-PR (vorgemerkt, nicht geöffnet)
 
-- 0012–0014 als eine PR: Feature-Schalter.
-- 0015 als eigene PR: Fehlerkorrektur für ce57609 plus BLE, Schleife und Rückfall.
-- Beide müssen erst am Gerät bewährt sein. Öffnen nur auf Daniels Wort.
+Drei getrennte PRs an aa-proxy/aa-proxy-rs, jede für sich anwendbar:
+
+1. **Namensprüfung im dongle_mode (Daniel 10.12. 11:18: „PR merken“).** Minimal, nur die Fehlerkorrektur für ce57609,
+   ohne BLE, Schleife oder Rückfall. Patch direkt auf upstream 35a266d:
+   `docs/android-auto/upstream-pr/aa-proxy-rs-dongle_mode-own-alias.patch` (lokaler Branch `upstream-dongle-alias`).
+   - Inhalt: In beiden dongle_mode-Zweigen (Session-Start und Phone-Trigger in `src/bluetooth.rs`) wird nicht mehr
+     `device.name().starts_with("AndroidAuto-")` des gekoppelten Handys geprüft, sondern einmal der eigene
+     Adapter-Alias (`adapter.alias()`). Fehlt dort das Präfix, gibt es eine Warnung. `device.connect()` geht danach an
+     alle gekoppelten Geräte, egal wie sie heißen. Neu: Konstante `DONGLE_MODE_ALIAS_PREFIX`, Funktion
+     `dongle_mode_alias_ok()`, Unit-Test `dongle_mode_checks_own_alias_prefix`.
+   - Geprüft: `cargo fmt --check` sauber, `cargo check` ohne neue Warnungen (5 vorher, 5 nachher), Test grün.
+   - Begründung für upstream: Handys heißen „Pixel 8 Pro“ usw. Das Präfix gehört dem Dongle, daran erkennt Android
+     ihn. Mit der alten Prüfung wurde der Anstoß bei normalen Handys nie gesendet.
+2. **0012–0014: Feature-Schalter** als eine PR.
+3. **0015-Rest: BLE-Anzeige, 100-ms-Schleife, HSP-Rückfall, Standard-Alias.** Baut auf PR 1 auf (unser 0015 enthält
+   die Namenskorrektur bereits, für upstream wird er nach PR 1 auf den Rest reduziert).
+
+Alle erst nach Gerätetest öffnen und nur auf Daniels Wort. Für unser Image ändert sich nichts: die Serie 0012–0015
+bleibt wie sie ist.

@@ -1,0 +1,175 @@
+From 9c186db250efa042e1b0033502dae7f6f920cb8a Mon Sep 17 00:00:00 2001
+From: SaulGoodman1337 <4953452+SaulGoodman1337@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 10:21:39 +0000
+Subject: [PATCH] bluetooth: dongle_mode checks the dongle's own alias, not the
+ phone name
+
+dongle_mode only forced device.connect() to paired devices whose NAME
+starts with "AndroidAuto-". That prefix belongs to the dongle (the phone
+recognises an AA dongle by it), phones are called e.g. "Pixel 8 Pro".
+So with ordinary phones the connect nudge was never sent.
+
+Check our own adapter alias instead (warn if it lacks the prefix) and
+nudge every paired device. Adds a unit test for the prefix check.
+---
+ src/bluetooth.rs | 119 ++++++++++++++++++++++++-----------------------
+ 1 file changed, 61 insertions(+), 58 deletions(-)
+
+diff --git a/src/bluetooth.rs b/src/bluetooth.rs
+index 97e607d..b580d19 100644
+--- a/src/bluetooth.rs
++++ b/src/bluetooth.rs
+@@ -396,6 +396,14 @@ async fn discover_rfcomm_channel_via_internal_sdp(hu_addr: Address) -> Result<u8
+     .into())
+ }
+ 
++/// In dongle_mode the dongle's own Bluetooth alias must start with this prefix,
++/// Android recognises an AA dongle by its name.
++const DONGLE_MODE_ALIAS_PREFIX: &str = "AndroidAuto-";
++
++fn dongle_mode_alias_ok(alias: &str) -> bool {
++    alias.starts_with(DONGLE_MODE_ALIAS_PREFIX)
++}
++
+ pub const AAWG_PROFILE_UUID: Uuid = Uuid::from_u128(0x4de17a0052cb11e6bdf40800200c9a66);
+ const HSP_HS_UUID: Uuid = Uuid::from_u128(0x0000110800001000800000805f9b34fb);
+ const HSP_AG_UUID: Uuid = Uuid::from_u128(0x0000111200001000800000805f9b34fb);
+@@ -5908,37 +5916,31 @@ impl Bluetooth {
+                             )
+                             .await?;
+                     } else {
++                        // dongle_mode: the phone recognises the dongle by the dongle's OWN
++                        // alias ("AndroidAuto-..."), so check our adapter alias, not the
++                        // phone's name (phones are called "Pixel 8 Pro" etc.).
++                        let own_alias = adapter_cloned.alias().await.unwrap_or_default();
++                        if !dongle_mode_alias_ok(&own_alias) {
++                            warn!(
++                                "{} 🧲 (dongle_mode) own alias {:?} doesn't start with {}; phones may not offer Android Auto",
++                                NAME, own_alias, DONGLE_MODE_ALIAS_PREFIX
++                            );
++                        }
+                         for addr in addresses {
+                             if let Ok(device) = adapter_cloned.device(addr) {
+-                                match device.name().await {
+-                                    Ok(Some(name)) => {
+-                                        if name.starts_with("AndroidAuto-") {
+-                                            let dev_name = format!(" (<b><blue>{}</>)", name);
+-                                            info!(
+-                                                "{} 🧲 (dongle_mode) Forcing BR/EDR device.connect() to {} {}",
+-                                                NAME, addr, dev_name
+-                                            );
+-                                            if let Err(e) = device.connect().await {
+-                                                debug!(
+-                                                    "{} (dongle_mode) connect() returned {:?} (ignored)",
+-                                                    NAME, e
+-                                                );
+-                                            }
+-                                        } else {
+-                                            debug!(
+-                                                "{} 🧲 (dongle_mode) skipping {} - name doesn't start with AndroidAuto-",
+-                                                NAME,
+-                                                addr
+-                                            );
+-                                        }
+-                                    }
+-                                    _ => {
+-                                        debug!(
+-                                            "{} 🧲 (dongle_mode) skipping {} - no device name available",
+-                                            NAME,
+-                                            addr
+-                                        );
+-                                    }
++                                let dev_name = match device.name().await {
++                                    Ok(Some(name)) => format!(" (<b><blue>{}</>)", name),
++                                    _ => String::new(),
++                                };
++                                info!(
++                                    "{} 🧲 (dongle_mode) Forcing BR/EDR device.connect() to {} {}",
++                                    NAME, addr, dev_name
++                                );
++                                if let Err(e) = device.connect().await {
++                                    debug!(
++                                        "{} (dongle_mode) connect() returned {:?} (ignored)",
++                                        NAME, e
++                                    );
+                                 }
+                             }
+                         }
+@@ -6095,37 +6097,31 @@ impl Bluetooth {
+                             )
+                             .await?;
+                     } else {
++                        // dongle_mode: the phone recognises the dongle by the dongle's OWN
++                        // alias ("AndroidAuto-..."), so check our adapter alias, not the
++                        // phone's name (phones are called "Pixel 8 Pro" etc.).
++                        let own_alias = adapter_cloned.alias().await.unwrap_or_default();
++                        if !dongle_mode_alias_ok(&own_alias) {
++                            warn!(
++                                "{} 🧲 (dongle_mode) own alias {:?} doesn't start with {}; phones may not offer Android Auto",
++                                NAME, own_alias, DONGLE_MODE_ALIAS_PREFIX
++                            );
++                        }
+                         for addr in addresses {
+                             if let Ok(device) = adapter_cloned.device(addr) {
+-                                match device.name().await {
+-                                    Ok(Some(name)) => {
+-                                        if name.starts_with("AndroidAuto-") {
+-                                            let dev_name = format!(" (<b><blue>{}</>)", name);
+-                                            info!(
+-                                                "{} 🧲 (dongle_mode) Forcing BR/EDR device.connect() to {} {}",
+-                                                NAME, addr, dev_name
+-                                            );
+-                                            if let Err(e) = device.connect().await {
+-                                                debug!(
+-                                                    "{} (dongle_mode) connect() returned {:?} (ignored)",
+-                                                    NAME, e
+-                                                );
+-                                            }
+-                                        } else {
+-                                            debug!(
+-                                                "{} 🧲 (dongle_mode) skipping {} - name doesn't start with AndroidAuto-",
+-                                                NAME,
+-                                                addr
+-                                            );
+-                                        }
+-                                    }
+-                                    _ => {
+-                                        debug!(
+-                                            "{} 🧲 (dongle_mode) skipping {} - no device name available",
+-                                            NAME,
+-                                            addr
+-                                        );
+-                                    }
++                                let dev_name = match device.name().await {
++                                    Ok(Some(name)) => format!(" (<b><blue>{}</>)", name),
++                                    _ => String::new(),
++                                };
++                                info!(
++                                    "{} 🧲 (dongle_mode) Forcing BR/EDR device.connect() to {} {}",
++                                    NAME, addr, dev_name
++                                );
++                                if let Err(e) = device.connect().await {
++                                    debug!(
++                                        "{} (dongle_mode) connect() returned {:?} (ignored)",
++                                        NAME, e
++                                    );
+                                 }
+                             }
+                         }
+@@ -8220,6 +8216,13 @@ impl Bluetooth {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn dongle_mode_checks_own_alias_prefix() {
++        assert!(dongle_mode_alias_ok("AndroidAuto-Dongle-1234"));
++        assert!(!dongle_mode_alias_ok("aa-proxy"));
++        assert!(!dongle_mode_alias_ok("Pixel 8 Pro"));
++    }
++
+     #[test]
+     fn connect_attempt_timeout_defaults_to_connect_profile_timeout() {
+         assert_eq!(connect_attempt_timeout(0), Duration::from_secs(20));
+-- 
+2.43.0
+
