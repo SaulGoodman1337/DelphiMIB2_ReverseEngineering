@@ -322,3 +322,11 @@ M2 mit Keepalive aus geplant; die Wärme zeigt sich am 30-fps-Anteil zwischen M2
   USB-Schreiben p90 0,06 ms, USB-Stau max. 1, TCP-RTT p90 20–27 ms (enthält das verzögerte ACK des Handys).
   App: erstes „Lesen“ endete mit ECONNABORTED (tote Brückenverbindung aus der Warteschlange), App 1.0.52
   wiederholt bis zu dreimal.
+- **Dongle-3** (10.12., auf Daniels Karte „Jetzt bauen“): ACP b49efd9, buildroot 528c0fa (+ 0009), Lauf 48497899072
+  → `dongle-3-20261210` (dev), `aaw1-cs317-dongle-3.swu`, 35 400 704 B,
+  SHA-256 `0d111fa1287f844e2ed3bb784380bf994daeb068d7bc490236f9d6952245d955`; `/etc/image-version` geprüft.
+- **Doze widerlegt (10.12., Log-Thread, `fahrten-auswertung/test-20261210-0906-auswertung.md`):** RC64 plat
+  Radio↔Handy median 6 ms, ruhiges Bild 8 ms, gemessen mit Dongle-2, also ohne Keepawake-Ping. Die 75 ms
+  Touch→Antwortbild entstehen im Handy (Rendern/Encoder). Folge: S92 Tune v3 setzt `phone_keepawake_ms = 0`
+  (buildroot main 6a4ad76), App-Profil „Maximal“ ebenfalls 0; Dongle-3 behält 25 ms für eine Gegenprobe
+  (phone_rtt am Dongle). Gesammelt für Dongle-4: 0010 plain_link `rd=`/pr-Reset, Tune v3.
