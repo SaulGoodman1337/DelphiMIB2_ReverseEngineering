@@ -187,3 +187,50 @@ Einstellungsseite/App wieder eingeschaltet wird (Tune-v5-Marker ist schon gesetz
 **Lehre:** Beim Abschalten eines Moduls per Feature prüfen, welche Nebenwirkungen es für andere Pfade hatte
 (hier: einziger Registrierer des BlueZ-Agenten). Für die Upstream-PR 2 (Feature-Schalter) gehört 0030 dazu.
 
+
+## 7. Config auf upstream-Defaults zurückgesetzt, Daniels Werte als Standard, MITM/Legacy raus (10.12. abends)
+
+**Befund (Daniel 21:01–21:08, Dongle-3 nach Dongle-4/ML-1):** Radio „Unable to connect. Please check whether the mobile
+device supports Android Auto.“, App ohne Tunnel. Die `config.toml` auf /data stand auf den upstream-Defaults:
+`legacy = true`, `plain_link = false`, `dongle_mode = false`. Daniel hat in der Weboberfläche `legacy` aus- und
+`usb_gadget_require_accessory_start` sowie `plain_link` eingeschaltet, danach lief AA und der Tunnel.
+
+**Warum nichts zurückkam:** S44aa-proxy-tune setzt jede Version (v1–v5) genau einmal, Marker in /data. Die Marker waren
+gesetzt, die Config aber neu angelegt. Die Image-eigene `config.toml` (Lower-Dir des /etc-Overlays) war immer die
+upstream-Vorlage aus `generate_config` mit `legacy = true` (upstream-Commit 0964803 „enable legacy by default“).
+Wann und wodurch die Datei auf /data neu entstand (Dongle-4, ML-1 oder Dongle-3), ist nicht belegt; dafür fehlt ein
+Log-Download nach dem Vorfall. Ein config.toml-Export von Daniel existiert nicht (Export 02.12. waren nur Logs).
+
+**Technik legacy:** `legacy = true` schaltet vor das Accessory-Gadget eine MTP-Vorstufe (`run_mtp_stage`,
+VID 18d1/PID 4ee1). Der MIB2 kommt damit nicht klar. `usb_gadget_require_accessory_start` wird im Code nur
+innerhalb dieser Vorstufe ausgewertet; mit `legacy = false` ist der Schalter wirkungslos, bleibt aber wie von Daniel
+gesetzt.
+
+**Regel (Daniel 10.12.):** Seine Config-Werte sind der Standard, nie die upstream-Defaults.
+
+**Umsetzung (buildroot a9ef36f, Dongle-5):**
+- `board/aaw1-cs317/rootfs_overlay/usr/share/aa-proxy-rs/cs317-defaults.toml` = eine Quelle: `legacy = false`,
+  `usb_gadget_require_accessory_start = true`, `mitm = false`, `plain_link = true`, `dongle_mode = true`,
+  Latenzwerte (16384, Pipelining, Quick-ACK, Keepawake 0, BT 6/2 s).
+- `aa-proxy-rs.mk` (nur cs317, Post-Install-Hook) schreibt sie in die `config.toml` des Images.
+- S44 Tune v6 schreibt sie einmal in die bestehende Config **und bei jedem Start erneut**, wenn die Config wieder nach
+  upstream aussieht (`legacy` nicht false und `plain_link` nicht true). Eigene Änderungen bleiben sonst erhalten.
+  Hosttest (busybox sh): Reset erkannt, Nutzer-Einstellung `legacy = true` + `plain_link = true` bleibt, zweiter
+  Start ohne Schreibzugriff.
+
+**MITM und Legacy-USB komplett ausgebaut (Daniel 21:09, Patch 0031, buildroot cb98f26, für Dongle-6):**
+- Cargo-Features `mitm` (rustls, `src/ssl*.rs`, MITM-Hälfte von `proxy()`, TLS-Methoden von `Packet`) und
+  `legacy-usb` (`src/mtp/`, `run_mtp_stage`), beide upstream-Standard an; `openssl-backend` und `wasm-scripting`
+  ziehen `mitm` nach. cs317 baut mit `--no-default-features`, also ohne beides. Andere Boards nennen sie in
+  `AA_PROXY_RS_FULL_FEATURES`.
+- Ohne die Features: `proxy()` immer Passthrough (plain_link unverändert, Test `passthrough_plain_link_end_to_end` grün),
+  der Abschnitt „MITM“ (mitm, tls_backend und Unterabschnitte) und der Schlüssel `legacy` fehlen im Schema
+  (`/config-data`, Einstellungsseite, generierte Vorlage). `AppConfig::load` setzt `mitm`/`legacy` auf false.
+- `save()` schreibt `mitm = false` / `legacy = false` weiter in die Datei: Ein Rückfall auf ein älteres Image im
+  anderen A/B-Slot hat den Code noch und muss den funktionierenden Wert lesen. Deshalb bleiben die beiden Schlüssel
+  auch in `cs317-defaults.toml`.
+- Geprüft: Serie 0001–0031 auf 35a266d anwendbar; `cargo check` ohne Features, mit `mitm`, mit `legacy-usb`, mit
+  `openssl-backend` und mit allen Standard-Features grün; Lib-Tests ohne Features 49/49 (neu:
+  `schema_and_config_drop_unbuilt_modes`). Nicht auf dem Gerät getestet.
+- Hinweis zum Diff: Die MITM-Hälfte von `proxy()` steht jetzt in einem `#[cfg(feature = "mitm")]`-Block, rustfmt
+  hat sie dadurch neu eingerückt (große, aber rein formale Änderung in `src/mitm.rs`).
