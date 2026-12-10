@@ -300,7 +300,17 @@ M2 mit Keepalive aus geplant; die Wärme zeigt sich am 30-fps-Anteil zwischen M2
 
 ## 10. Bau
 
-buildroot-Branch `dongle-latenz` (auf main 80636a4): Commit 5d8382e (Patches 0003–0006, Board), Lauf 48413375153
-als Kompilierprobe; Commit 4723956 (+ 0007, Quickack, S95wlanstats), Lauf 48414917325 = maßgeblicher Bau
-(workflow_dispatch, Board aaw1-cs317). Ergebnis, sha256 und Größen werden nach dem Bau hier eingetragen. Danach Merge nach buildroot
-`main` und Übergabe an den Release-Thread (Submodul `dongle/buildroot` in ACP, Release `dongle-<n>` Kanal dev).
+- buildroot-Branch `dongle-latenz` (auf main 80636a4): 5d8382e (Patches 0003–0006, Board), Kompilierprobe Lauf
+  48413375153 grün; 4723956 (+ 0007 Quickack/TCP-Info/Spitzen, S95wlanstats), Lauf 48414917325 grün; 74b1b32
+  (+ 0008: `GET /version` liefert `image` = erste Zeile von `/etc/image-version`). buildroot `main` per
+  Fast-Forward auf 74b1b32 (10.12.).
+- Prüfung des Prüfbau-Images (Lauf 48414917325, rootfs per debugfs): S92aa-proxy-tune v2, S94cpuidle, S95wlanstats,
+  `/etc/cs317-kanal` = dev, `/etc/default/cs317-tune`, boot.scr enthält `bcmdhd.dhd_idletime=0`, aa-proxy-rs
+  20,75 MB mit den Schlüsseln `usb_gadget_write_pipelined`, `phone_keepawake_ms`, `phone_tcp_quickack`, `latency_stats`.
+- Release: ACP main 38134a4 (Submodul `dongle/buildroot` → 74b1b32; build-dongle.yml schreibt `/etc/image-version`
+  „<Tag> <Kanal> <ACP-Commit>“ und im Stabil-Bau `stabil` nach `/etc/cs317-kanal`), Lauf 48424701737 →
+  **dongle-2-20261209** (Kanal dev), `aaw1-cs317-dongle-2.swu`, 35 406 336 B,
+  SHA-256 `32c5894ae4ccec4d931f43f2dba8dcbe1b79b84c5e597b701d2a565e8fc814aa`. Im Image geprüft:
+  `/etc/image-version` = `dongle-2-20261209 dev 38134a4`, 0008 im Binary.
+- Ausgeliefert 10.12. 01:05 zusammen mit App 1.0.49 (dev, Dongle-Seite + Dongle-Update) und SD-75 (dev).
+  Ungetestet am Gerät; Auswertung nach Messplan §9.
