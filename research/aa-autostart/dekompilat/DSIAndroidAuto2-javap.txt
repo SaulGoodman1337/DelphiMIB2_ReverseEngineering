@@ -1,0 +1,53 @@
+public interface org.dsi.ifc.androidauto2.DSIAndroidAuto2 extends org.dsi.ifc.base.DSIBase {
+  public static final java.lang.String VERSION;
+  public static final int ATTR_CALLSTATE;
+  public static final int ATTR_TELEPHONYSTATE;
+  public static final int ATTR_NOWPLAYINGDATA;
+  public static final int ATTR_PLAYBACKSTATE;
+  public static final int ATTR_PLAYPOSITION;
+  public static final int ATTR_COVERARTURL;
+  public static final int ATTR_NAVIGATIONNEXTTURNEVENT;
+  public static final int ATTR_NAVIGATIONNEXTTURNDISTANCE;
+  public static final int RT_VIDEOFOCUSNOTIFICATION;
+  public static final int RT_AUDIOFOCUSNOTIFICATION;
+  public static final int RT_MICROPHONENOTIFICATION;
+  public static final int RT_NAVFOCUSNOTIFICATION;
+  public static final int RT_STARTSERVICE;
+  public static final int RT_POSTBUTTONEVENT;
+  public static final int RT_POSTTOUCHEVENT;
+  public static final int RT_POSTROTARYEVENT;
+  public static final int RT_SETNIGHTMODE;
+  public static final int RT_BLUETOOTHPAIRINGRESPONSE;
+  public static final int RT_BLUETOOTHAUTHENTICATIONDATA;
+  public static final int IN_VIDEOFOCUSREQUESTNOTIFICATION;
+  public static final int IN_VIDEOAVAILABLE;
+  public static final int IN_AUDIOFOCUSREQUESTNOTIFICATION;
+  public static final int IN_AUDIOAVAILABLE;
+  public static final int IN_VOICESESSIONNOTIFICATION;
+  public static final int IN_MICROPHONEREQUESTNOTIFICATION;
+  public static final int IN_NAVFOCUSREQUESTNOTIFICATION;
+  public static final int IN_SETEXTERNALDESTINATION;
+  public static final int IN_BLUETOOTHPAIRINGREQUEST;
+  public abstract void videoFocusNotification(int, boolean);
+  public abstract void audioFocusNotification(int, boolean);
+  public abstract void microphoneNotification(int, boolean);
+  public abstract void navFocusNotification(int, boolean);
+  public abstract void startService(org.dsi.ifc.androidauto2.ServiceConfiguration);
+  public abstract void postButtonEvent(int, int);
+  public abstract void postTouchEvent(int, org.dsi.ifc.androidauto2.TouchEvent[], int, int);
+  public abstract void postRotaryEvent(int);
+  public abstract void setNightMode(boolean);
+  public abstract void bluetoothPairingResponse(boolean);
+  public abstract void bluetoothAuthenticationData(java.lang.String);
+}
+public class org.dsi.ifc.androidauto2.TouchEvent {
+  public int x;
+  public int y;
+  public int pointerID;
+  public org.dsi.ifc.androidauto2.TouchEvent();
+  public org.dsi.ifc.androidauto2.TouchEvent(int, int, int);
+  public int getX();
+  public int getY();
+  public int getPointerID();
+  public java.lang.String toString();
+}
