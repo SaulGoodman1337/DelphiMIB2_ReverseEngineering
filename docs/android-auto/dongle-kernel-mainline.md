@@ -250,7 +250,9 @@ die normale Dongle-Liste schließt `dongle-ml-*` aus. Hosttest UpdateLogicTest 5
   `brcm/brcmfmac43455-sdio.{bin,clm_blob}` → `../cypress/`, `.txt` → `nvram_ap6255.txt`,
   `BCM4345C0.hcd` → `ap6255.hcd`, `S02pstore`, `S10brcm_patchram` (Mainline), `ab-boot-check/-fail`,
   `/etc/cs317-kernel` = `mainline 7.3.8-cs317`.
-- Lauf 48531117451 (PREEMPT_RT): siehe BACKLOG.
+- Lauf 48531117451 (PREEMPT_RT, `rt=ja`): **grün**. `aaw1-cs317-dongle-ml-pruefbau-2-rt.swu` 34 007 552 B,
+  sha256 `3d6400be…`; Versionsstring im entpackten zImage: `7.3.8-cs317 #1 SMP PREEMPT_RT`. Ein RT-Release
+  (`dongle-ml-<n>-<datum>-rt`) nur auf Daniels Wort, sinnvoll erst nach dem PREEMPT-Gerätetest als A/B-Vergleich.
 - buildroot main cdb0423 = Merge von kernel-mainline (inkl. Watchdog in boot.scr und Rückfall-Tests),
   ACP 037979b Submodul. Das Release `dongle-ml-<n>` baut der Gesamtbau (Daniel 10.12. 11:07: „bau mir dazu
   bitte ein seperates paket was ich über die app auch flashen kann“).
