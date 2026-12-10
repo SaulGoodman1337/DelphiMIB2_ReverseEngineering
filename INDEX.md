@@ -34,6 +34,7 @@ Nicht enthalten: Logs, Geraetedumps (fs0*, mmc0t177 u. a.).
 - [docs/android-auto/aa-proxy-export-befund.md](docs/android-auto/aa-proxy-export-befund.md)
 - [docs/android-auto/dongle-latenz-ausreizen.md](docs/android-auto/dongle-latenz-ausreizen.md) (CS317-Dongle auf maximale Latenz: Handy wach halten, SDIO/CPU-Schlaf aus, USB-Pipelining, latency_stats, App-Konzept)
 - [docs/android-auto/dongle-abspecken-dongle-modus.md](docs/android-auto/dongle-abspecken-dongle-modus.md) (Feature-Schalter media/overlay/companion-bt/web-ui/bt-audio, schlanke Seiten, Dongle-Modus repariert, 100-ms-Bewertung)
+- [docs/android-auto/dongle-ab-update-rueckfall.md](docs/android-auto/dongle-ab-update-rueckfall.md) (Update aus der App gegen echtes swupdate getestet, A/B-Rückfall: ab-boot, panic=5, bootlimit 3, /ab.json, Mainline-Kernel-Anforderungen)
 - [docs/android-auto/aa-tastatur-skalierung.md](docs/android-auto/aa-tastatur-skalierung.md)
 - [docs/android-auto/aa6-protokoll-funktionen.md](docs/android-auto/aa6-protokoll-funktionen.md)
 - [docs/android-auto/aa6-roadmap-vollausbau.md](docs/android-auto/aa6-roadmap-vollausbau.md)
