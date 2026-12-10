@@ -109,7 +109,7 @@ nur ab dem gemerkten Offset (höchstens 8 READs à 4000 B je Runde).
 |---|---|---|
 | `sdu=1` | Sensor-Dienst per ServiceDiscoveryUpdate nachmelden (seit RC39) behalten? | **entschieden 10.12. 07:16: behalten** (Daniel), bleibt unverändert in aa.cfg |
 | `huui=2` | Antwort auf die Design-Anfrage 0x8011 des Handys behalten? | **entschieden 10.12. 07:16: behalten** (Daniel), bleibt unverändert in aa.cfg |
-| `cmedia=1` | Dienst „Medien vom Auto“ (nur Anmeldung + Log, antwortet nie) entfernen? | **entschieden 10.12. 07:16: entfernt** (Daniel): Zeile aus aa.cfg (RC64 meldet den Dienst ohne Zeile nicht an, `c->num[K_CMEDIA]==0`), GEM-Auswahl und Log-Eintrag weg, build-sd und App-Katalog bereinigt (ACP 7994ac0) |
+| `cmedia=1` | Dienst „Medien vom Auto“ (nur Anmeldung + Log, antwortet nie) entfernen? | **entschieden 10.12.: bleibt, nur Dev** (Daniel tippte 07:16 „Raus“, schrieb 07:18 „Behalten“; das spätere Wort gilt). Dev: `cmedia=1`; der Stabil-Bau setzt `cmedia=0` (ACP 70e5db8, Revert von 7994ac0) |
 
 ## 7. Tests
 
