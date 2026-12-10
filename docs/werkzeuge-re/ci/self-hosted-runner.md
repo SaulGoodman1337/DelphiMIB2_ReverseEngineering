@@ -144,6 +144,7 @@ Gesamtdauer des Laufs (Start bis Ende), in Klammern reiner Buildroot-Schritt:
 | eigener Runner, nur ccache warm, parallel | 49 min (46) | 49 min (42) |
 | eigener Runner, output/ wird erstmals gefüllt, allein | 37 min (34) | – |
 | **eigener Runner, inkrementell, keine Änderung** | **3,9 min (< 1)** | – |
+| **eigener Runner, inkrementell, nur aa-proxy-rs geändert** (dirclean aa-proxy-rs) | **9,9 min (7)** | – |
 
 Warum ccache allein wenig bringt (Paketzeiten aus den `>>>`-Zeitstempeln, warmer Lauf): aa-proxy-rs
 (Rust, cargo) 9 min, linux 2–5 min, danach viele Host-Pakete mit je 1–2 min, deren Zeit größtenteils in
@@ -154,15 +155,17 @@ Container-Bau (1,2 min, Docker-Image ist in der JIT-LXC jedes Mal neu) und Check
 Image-Prüfung: Prüfbau-Artefakte (gezippte .swu) Vollbau 27 524 475 / 27 525 421 / 27 525 035 B,
 inkrementell 27 524 544 B (Unterschied nur Zeitstempel/Kennung).
 
-Offene Punkte (10.12. 19:20 MEZ):
-- Mainline-Lauf 48598795031 scheiterte im Vollbau an einem Install-Race in dbus
-  (`mkdir target/var/run: File exists`); br-container.sh wiederholt seitdem einen fehlgeschlagenen
-  Bau einmal mit `-j1`.
-- Folgelauf 48606367508 (ab 18:37 MEZ) blieb **über 40 min in der Warteschlange**, kein Runner hat ihn
-  angenommen (Label `self-hosted`) → Runner-Dienst bzw. JIT-Erzeugung bei Daniel prüfen.
-- Test „nur aa-proxy-rs geändert → gezieltes dirclean“ steht noch aus.
-- Merge nach main erst, wenn die Runner wieder Jobs annehmen und der Test grün ist (sonst hingen
-  Daniels Dongle-Bauaufträge in der Warteschlange; Rückfall nur per Variable `CI_RUNNER_DONGLE`).
+Stand 10.12. 23:10 MEZ:
+- Live-Prüfung 22:54 (Lauf 48656399861): alle 4 Runner nehmen Jobs wieder an; `/cache` ist jetzt
+  `rpool/ci-cache[/SaulGoodman1337__DelphiMIB2_AppConnectPlus]`, **Quota 100 GB**, 15 GB belegt (Caches
+  übernommen); weiter 6 Kerne, 6 GiB, kein Swap. Der Lauf 48606367508 von 18:37 wurde abgebrochen.
+- Dirclean-Test (Lauf 48656732849, Submodul temporär auf buildroot `ci-inkrement-test` = nur Kommentar in
+  `aa-proxy-rs.mk`): „dirclean: aa-proxy-rs“, nur dieses Paket neu, 9,9 min gesamt, Image 27 524 079 B.
+- Install-Race in dbus (Lauf 48598795031) → zweiter Versuch mit `-j1` in br-container.sh.
+- **Gemergt: ACP main 1847dd5** (`[skip ci]`). Ab jetzt laufen build-dongle und build-dongle-mainline auf
+  den eigenen Runnern; Rückfall per Repo-Variable `CI_RUNNER_DONGLE` = `"ubuntu-latest"`.
+- buildroot-Branch `ci-inkrement-test` ließ sich aus der Sitzung nicht löschen (Push abgewiesen); kann weg.
+- Anforderungen an die Infrastruktur: [anforderungen-infrastruktur-20261210.md](anforderungen-infrastruktur-20261210.md).
 
 Kleine Workflows (App 3,2 min, SD 1,4 min, Blobs 1,1 min, gst 3 min, fw-vze 3 min) bleiben auf
 `ubuntu-latest`: dort ist Android-SDK/Java/Toolchain vorinstalliert, auf den JIT-LXC müsste jeder Lauf
