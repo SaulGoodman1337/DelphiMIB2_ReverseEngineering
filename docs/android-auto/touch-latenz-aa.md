@@ -128,6 +128,33 @@ den gelesenen Originalwert zurückschreiben. Die Werte liegen nach heutigem Wiss
 Risiko: Bedeutung der Bits in 109 unbekannt; falsche Werte können Gesten im VW-Menü stören.
 Darum schaltbar und mit Rücksetzen.
 
+**Verworfen 10.12.2026 (belegt aus dem Disassemblat von `SysServices`, EXTBIN_APPS `apps/bin/SysServices`,
+sha256 c28c9e33…, .text ab 0x1029c8, nicht-PIC movw/movt):** H1 kann auf diesem Gerät nicht wirken, weil
+SysServices die Schlüssel 101–108 für Tastatur 13 (`KBD_TOUCHSCREEN_FRONT`) gar nicht an den ABT weiterreicht.
+
+- `requestGenericSetting` (0x10e3ec, r1 = Tastatur, r2 = Schlüssel): Schlüssel 109 wird sofort aus dem
+  gemerkten Wert `[this+0x90]` beantwortet (Text 0x14dd98). Nur 115, 24, 114, 113 werden in einer
+  `std::map` (`[this+0x10c]`, DSI-Ereignis → gemerkter Property-Wert, Text „Event %x Property value“
+  0x14dde4) nachgeschlagen. Jeder andere Schlüssel landet bei 0x10e608 „Unexpected GenericSetting Request:
+  ID = KBD_TOUCHSCREEN_FRONT, Key = %d“ (0x14de34) **ohne Antwort**. Das erklärt, warum aatouch in allen
+  Logs nur `A 109=255` sieht und nie eine Zeile für 101–108 (zuletzt 8× „no ABT answer for 102/105“ im
+  Log vom 10.12. 09:06).
+- `setGenericSetting` (0x10bf64, r1 = Tastatur, r2 = Schlüssel, r3 = Wert): 109 baut eine feste
+  14-Byte-HiSIP-Meldung (`02 01 10 14 e2 02 <wert> 00…`, Kanal 7, Meldung 0x175, Text „Init
+  TS-GestureControlBits“ 0x14d130). 115, 24, 114, 113 und 34 werden über die Map `[this+0x118]`
+  (DSI-Schlüssel → HID-Property-Schlüssel) per `HiSIP_Send_Property_msg` (0x10bc30) geschickt, 113/114 vorher
+  durch 10 geteilt. Jeder andere Schlüssel: Warnung „Unexpected … Key = %d“ (0x14d21c) und danach nur das
+  Echo `updateGenericSetting(13, schlüssel, wert)` an den Aufrufer (`[this+0x1c]`, vtable +0x18), **keine
+  Meldung an den ABT**. Auch blindes Schreiben ohne vorheriges Lesen erreicht den Touchcontroller also nicht.
+- Die durchgereichten Schlüssel sind Handschrifterkennung (113 STROKE_TIMER, 114 START_TIMER,
+  115 CHARACTER_MAXIMUM_NUMBER, 24 CONFIDENCE_THRESHOLD, 34 ACCUMULATION_TIME), kein Hebel für Tipp- oder
+  Wisch-Latenz. Die Konstanten 101–108 stehen zwar in der DSI-Schnittstelle (MIBHMI.jar), sind in der
+  Delphi-SysServices aber nicht umgesetzt; es gibt weder eine andere Funktions-ID noch ein Get-All dafür.
+- Folge: aatouch-Standard `abt=0` (ACP), Messung G/P/S bleibt. Ein Weg am SysServices vorbei (eigene
+  HiSIP-Meldung an den VIP) wäre nötig und lohnt nicht: der Radio-Anteil liegt gemessen bei 2–4 ms, und die
+  Abtastung 20 ms beim Wischen ist die Meldungsrate des ABT, die keiner der DSI-Schlüssel steuert (unbelegt,
+  ob ein HID-Property sie steuert).
+
 ### H2 Java-Schnellweg in der HMI-Erweiterung (mittel)
 
 Der Listener-Interceptor sieht die Geste schon auf dem Pool-Thread (Schritt 4). Von dort aus:

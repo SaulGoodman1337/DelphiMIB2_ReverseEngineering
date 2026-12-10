@@ -192,3 +192,21 @@ https://source.android.com/docs/core/connect/wifi-low-latency; aus dem Gedächtn
 python3 docs/werkzeuge-re/latenz/kette_eval.py <Ordner mit jitter.log(.gz), tlat.log, plat.log>
 llvm-objdump -d --start-address=0x134dc4 --stop-address=0x135120 build-deps/oem/AndroidAuto.OEM   # Readahead-Thread
 ```
+
+## 11. Ergebnis M1 (10.12.2026, Logs 09:06, SD-76/RC64-AA7I, Dongle-2, Pixel unverändert)
+
+Quelle: [test-20261210-0906-auswertung.md](../fahrten-auswertung/test-20261210-0906-auswertung.md) §3.1.
+
+| Größe | Wert | Folgerung |
+|---|---|---|
+| Ping k=2 (Rundlauf Radio → Handy → Radio, im Sekundentakt) | Median 6 ms, p99 16 ms, n=1632 | Transport hin und zurück inklusive Dongle und USB ≈ 6 ms |
+| Ping k=1 (direkt hinter einem Tipp bei ruhigem Bild) | Median 8 ms | **kein Aufwachen des Handy-WLAN**: wäre Stromsparen im Spiel, läge k=1 um eine Beacon-Periode (bis ~100 ms) über k=2. Die Annahme aus dem Dongle-Thread ist widerlegt |
+| Verspätung der Bilder | Median 12 / p90 21 / p99 38 ms | unverändert gegen 09.12. (13/23/39), Dongle-2 bringt hier nichts Messbares |
+| Takt | 60 fps 21 %, 30 fps 57 % | Quelle Handy, nicht Transport |
+| Tipp-Ende → erstes Bewegungsbild | Median 189 ms | liegt im Handy (App-Reaktion, Rendern, Encoder), nicht in der Strecke |
+
+Folgen für die Hebel in §5: D3 (`phone_keepawake_ms`) hat keinen Nutzen, Standard 0 (kostet sonst nur
+Handy-Akku und Wärme). M3 entfällt. Auf Radio- und Dongle-Seite bleiben nur noch Millisekunden: der gesamte
+Transport kostet 6 ms von rund 190 ms Antwortzeit. H1 (ABT-Einstellungen) ist nicht machbar, siehe
+[touch-latenz-aa.md](touch-latenz-aa.md) Abschnitt H1. Offen bleiben M4 (Zeitlupen-Kamera Ende zu Ende,
+Kabel-Gegenprobe) und M5 (Handy-Einstellungen, andere App als Maps); beides braucht keinen Bau.
