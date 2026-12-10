@@ -117,3 +117,28 @@ Keine Datei der AP-Schutzliste (`/etc/rc`, `procman_core.cfg`, `InstallationMana
 4. Radio-Karte: `mods/log/wlanap.log` (alle DSIWLAN-Meldungen roh, Ergebnis von requestConnectNetwork),
    `mods/log/wlan.log` („aawlan: neues WLAN verbunden“, Adresse), `aalink.log` (Zeile `wlanap=`).
 5. Beobachten: bricht AA beim Hotspot-Start ab? Welches Band? Dauer bis „WLAN direkt aktiv“. Danach Flash über WLAN.
+
+## 6. Fester Handy-Hotspot (10.12.2026, gesammelt, nicht gebaut)
+
+Anlass Daniel 10.12.: Pixel 8 Pro läuft jetzt mit Stock-Android, dort bleibt der normale Hotspot dauerhaft an.
+Dann ist der Local-Only-Hotspot unnötig (und kollidiert sogar: ist der Tethering-Hotspot an, scheitert LOHS mit
+ERROR_INCOMPATIBLE_MODE).
+
+- **Grenze Android:** Normale Apps können die Zugangsdaten des Tethering-Hotspots nicht lesen
+  (`WifiManager.getSoftApConfiguration()` braucht die Systemrechte NETWORK_SETTINGS/OVERRIDE_WIFI_CONFIG) und ihn
+  nicht einschalten. Darum trägt Daniel Name und Passwort **einmal** in der App ein (Tools > Verbindung,
+  Schalter „Fester Handy-Hotspot statt App-Hotspot“, `Prefs.hotspotFixed/hotspotSsid/hotspotPsk`).
+- **App (`WlanAuto.fixed`, 1.0.52):** kein LOHS; solange WLAN direkt fehlt und der Tunnel läuft, alle 20 s
+  `wlanap=f<crc32 base36><sitzung> 7 <ssid hex> <pw hex> p` (höchstens 30× je AA-Sitzung, neue id je Sitzung, damit
+  das Radio es nach einem Fehlschlag in der nächsten Sitzung erneut versucht). debug.log „WLAN fest: …“ inkl. der
+  Hotspot-Schnittstellen am Handy (ap*/swlan*/wlan*/rndis*).
+- **Radio (`aawlan` v2):** optionales fünftes Feld `p`. Gleicher DSI-Aufruf `requestConnectNetwork`, aber das Netz
+  wird nicht in `wlanap.last` gemerkt, also nie als altes App-Hotspot-Netz gelöscht; ein vorher gemerktes App-Netz
+  wird beim ersten Mal gelöscht. PhoneServer nimmt das Netz in `WlanTrustedNws` auf und verbindet es per Autoconnect
+  („Auto connect mode. Check in trusted NW“) bei jedem weiteren Start selbst, auch **ohne Tunnel und ohne MITM**.
+  Hosttest 10 Prüfungen (Format mit/ohne `p`).
+- **Pixel-Einstellungen:** „Kompatibilität erweitern“ an (2,4 GHz), Sicherheit WPA2 oder WPA2/WPA3 (reines WPA3
+  kann das Radio nicht), „Hotspot automatisch deaktivieren“ aus.
+- **Prüfplan:** App 1.0.52 + nächstes SD-Paket (HMI-Jar mit aawlan v2). Schalter setzen, Daten eintragen, AA mit Tunnel:
+  wlanap.log „= fester Handy-Hotspot“, „VERBUNDEN“, „bleibt in den bekannten Netzen“; danach Radio neu starten
+  **ohne** Tunnel: wlan.log muss eine 192.168.x-/10.x-Adresse im Hotspot-Netz zeigen, App „WLAN direkt aktiv … über Beacon“.
