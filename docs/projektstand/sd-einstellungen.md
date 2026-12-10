@@ -107,7 +107,7 @@ nur ab dem gemerkten Offset (höchstens 8 READs à 4000 B je Runde).
 
 | Schlüssel | Frage | Empfehlung |
 |---|---|---|
-| `sdu=1` | Sensor-Dienst per ServiceDiscoveryUpdate nachmelden (seit RC39) behalten? | behalten (läuft seit RC39 ohne bekannten Fehler) |
+| `sdu=1` | Sensor-Dienst per ServiceDiscoveryUpdate nachmelden (seit RC39) behalten? | **entschieden 10.12. 07:16: behalten** (Daniel), bleibt unverändert in aa.cfg |
 | `huui=2` | Antwort auf die Design-Anfrage 0x8011 des Handys behalten? | behalten |
 | `cmedia=1` | Dienst „Medien vom Auto“ (nur Anmeldung + Log, antwortet nie) entfernen? | entfernen |
 
