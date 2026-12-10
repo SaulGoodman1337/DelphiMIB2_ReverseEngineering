@@ -106,6 +106,13 @@ vorübergehend nicht verfügbare (`.a=0`, z. B. Zündung aus) bleiben sichtbar u
   Änderung bzw. alle 5 min (`link/PhoneBattery.kt`), liest die Datei nicht mehr.
 - F3 aaapp v8: cmd.txt nur mit vollständiger Zeile (endet mit `\n`), sonst nach 5 s verwerfen.
 - Anzeige „Radio: RC43-AA6M“ → „Link-Protokoll“.
+- Dauerabfrage open.txt/play.txt (Nachtrag, Daniel 10.12. 11:27 „weniger unnötige Dateizugriffe“): vorher je ein
+  `readText` pro Sekunde auf beide Dateien, meist ENOENT (mit altem readTo je 6 READs = bis 43 200 Anfragen/h).
+  Jetzt ein `RadioFiles.list("ram/aaapp")` pro Sekunde (OP_LIST, link.c `case 7` setzt `quiet = 1`, also auch keine
+  aalink.log-Zeile), `checkOpen(names)` und `MfaBridge.play(..., names)` lesen nur, wenn der Name in der Liste steht.
+  LIST-Fehler (ausser ENOENT) → `null` → direktes Lesen wie bisher. Rund 3600 Anfragen/h.
+- Vorschlag „open.txt beim AA-Start radio-seitig löschen (aakeys)“ nicht umgesetzt: der Zeitstempelvergleich (F1)
+  löst dasselbe ohne Änderung an aakeys und auch dann, wenn die App erst nach dem AA-Start verbindet.
 
 ## 5. Tests
 
