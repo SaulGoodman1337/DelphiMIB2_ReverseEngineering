@@ -152,6 +152,26 @@ und kodiert → Transport → Radio decodiert → Panel. Der Radio-Decode ist da
   `gst-qnx` bleiben, falls GStreamer später für etwas anderes gebraucht wird. Die Schritte in §6 sind damit
   zurückgestellt.
 
+## 8. Nachtrag 10.12.2026 (geplanter Arbeitsbeginn): Atomics und Stand der Latenzhebel
+
+- **Lock-freie GLib-Atomics gebaut** (ACP `features/gstreamer-qnx/stub/qnx_sync.S`, Lauf 48575216205 grün,
+  gstprobe sha256 `892baf95…5ed811d`): 15 Funktionen `__sync_*_4` (fetch_and_op, op_and_fetch, val/bool CAS,
+  lock_test_and_set, lock_release, synchronize) mit ldrex/strex und `dmb sy` davor und danach, als ARM-Code.
+  Damit besteht der Link-Test von GLib (`lock-free atomic intrinsics... yes`), `G_ATOMIC_LOCK_FREE` ist gesetzt,
+  und jedes `g_atomic_*` (Refcount jedes GstBuffer) läuft ohne die globale Mutex. Neuer Selbsttest
+  `gstprobe atomic [n]`: zwei Threads je n Inkremente plus CAS-Zähler, prüft das Endergebnis und misst ns/Operation.
+  **Am Radio nicht gelaufen**, weil die Probe seit SD-77 nicht mehr im Paket ist (Daniel 10.12.). Wirkung auf die
+  gemessenen 143–160 µs pro Puffer daher unbelegt. Nur relevant, falls GStreamer später gebraucht wird.
+- **Latenzhebel**: Die in §5/§6 genannten Punkte sind inzwischen von anderen Threads bearbeitet und gemessen:
+  Touch-Pfad und ABT-Einstellungen in [touch-latenz-aa.md](touch-latenz-aa.md) (H1 verworfen), Transport und
+  Abschnitt vor `t_in` in [latenz-gesamtkette.md](latenz-gesamtkette.md) (RC64 `plat=1`, M1: Rundlauf
+  Radio ↔ Handy Median 6 ms, Tipp-Ende → erstes Bewegungsbild Median 189 ms, also im Handy), Decoder in
+  [decoder-latenz-iva-hd.md](decoder-latenz-iva-hd.md) (mcpfast, ≈3,5 ms), Dongle in
+  [dongle-latenz-ausreizen.md](dongle-latenz-ausreizen.md). Zusätzlich geprüft: `decoder_additional_depth` im
+  VideoConfiguration ist schon 0 ([v0.2.2-flow-control-quality.md](v0.2.2-flow-control-quality.md)), also kein
+  Hebel. Offen sind nur noch Messungen ohne Bau: M4 (Zeitlupe Ende zu Ende, Kabel gegen Dongle) und M5
+  (Handy-Einstellungen, andere App als Maps).
+
 ## Quellen
 
 - TI E2E, TDA4VM GStreamer QNX: https://e2e.ti.com/support/processors-group/processors/f/processors-forum/1359691/tda4vm-gstreamer-qnx
