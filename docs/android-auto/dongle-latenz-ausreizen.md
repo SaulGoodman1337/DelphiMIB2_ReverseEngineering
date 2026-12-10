@@ -314,3 +314,11 @@ M2 mit Keepalive aus geplant; die Wärme zeigt sich am 30-fps-Anteil zwischen M2
   `/etc/image-version` = `dongle-2-20261209 dev 38134a4`, 0008 im Binary.
 - Ausgeliefert 10.12. 01:05 zusammen mit App 1.0.49 (dev, Dongle-Seite + Dongle-Update) und SD-75 (dev).
   Ungetestet am Gerät; Auswertung nach Messplan §9.
+- **Befund 10.12. 08:39 (Daniel, App-Screenshots mit Dongle-2):** Handy-Ping „-“ (n = 0). Ursache: `main.rs`
+  übernahm `phone_keepawake_ms` und `phone_tcp_quickack` nicht in `phone_keepawake::INTERVAL_MS` bzw.
+  `phone_tcp::QUICKACK` (nur `usb_gadget_write_pipelined` und `latency_stats` wurden gesetzt). In Dongle-2
+  sind daher Keepawake und Quickack wirkungslos. Fix = Patch 0009 (buildroot main 528c0fa, ACP b49efd9),
+  Reihe 0001–0009 per `git am` auf 35a266d geprüft. Gemessen mit Dongle-2: Funk je Nachricht p90 3–6 ms,
+  USB-Schreiben p90 0,06 ms, USB-Stau max. 1, TCP-RTT p90 20–27 ms (enthält das verzögerte ACK des Handys).
+  App: erstes „Lesen“ endete mit ECONNABORTED (tote Brückenverbindung aus der Warteschlange), App 1.0.52
+  wiederholt bis zu dreimal.
