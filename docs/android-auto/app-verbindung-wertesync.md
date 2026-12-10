@@ -96,6 +96,17 @@ Fahrzeug: vorhanden = `cs.<key>.a` gemeldet (aasetup `functionExistent`). Sound:
 Ersetzt Daniels Vorgabe vom 10.12. 00:03 („nicht vorhandene Punkte sichtbar, gesperrt“) für nicht vorhandene Punkte;
 vorübergehend nicht verfügbare (`.a=0`, z. B. Zündung aus) bleiben sichtbar und gesperrt.
 
+## 4a. Umsetzung der Log-Auswertung 10.12. 09:06 (fahrten-auswertung/test-20261210-0906-auswertung.md)
+
+- F1 erste Tasten-Anfrage: `LinkManager.checkOpen` vergleicht beim ersten Lesen nach dem Verbinden den Zeitstempel
+  in open.txt mit der Radio-Uhr (aaapp v8 schreibt `ms=` in values.txt, gleiche JVM-Uhr wie aakeys) und führt
+  Anfragen bis 15 s Alter aus (`SoundModel.openFresh`). Ohne `ms` (altes Jar) wie bisher verworfen.
+- F2 `RadioFiles.readTo`: Fenster startet mit 1 READ, erst nach voller erster Antwort (4000 B) READ_WINDOW=6.
+- aa_battery: Stock-AA schickt kein BatteryStatus; App schreibt `ram=aa_battery|<p> 0 <krit>` (link.c RC43+) bei
+  Änderung bzw. alle 5 min (`link/PhoneBattery.kt`), liest die Datei nicht mehr.
+- F3 aaapp v8: cmd.txt nur mit vollständiger Zeile (endet mit `\n`), sonst nach 5 s verwerfen.
+- Anzeige „Radio: RC43-AA6M“ → „Link-Protokoll“.
+
 ## 5. Tests
 
 - JVM `ConnSyncTest` (6): HookStatus-Parser, stille Sitzung bleibt offen, neue Sitzung, RetryPolicy, CacheFile,
