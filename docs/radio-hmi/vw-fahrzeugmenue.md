@@ -137,5 +137,10 @@ stimmen mit den am Auto gemessenen Codes überein, daher ist 13:6 sehr wahrschei
 Regel `x:6 = setup`; kurz = AA + open.txt „setup“ → App startet per `CarContext.startCarApp` den eigenen
 `SetupCarService`; lang = VW-Fahrzeugmenü (long=1). Muss beim Test im aakeys.log bestätigt werden.
 
+**SETUP-Taste (10.12.).** `KEY_SET = 7` (keypanel Constants). aakeys v4.4: Aktion `radiosetup`, Regel `x:7 = radiosetup`;
+kurz = AA + open.txt „setupradio“ → App startet `SetupCarService` mit Extra `acp_page=setupradio` → Seite
+„Radio-Einstellungen“ (Gruppen Anzeige, Uhrzeit und Datum, Einheiten); lang = VW-Systemeinstellungen. Code am Auto im
+aakeys.log bestätigen.
+
 **Kachel.** AppConnect+ hat jetzt die Kachel „Fahrzeug“ (ersetzt „Reifen“, damit das Gitter bei 6 Kacheln bleibt;
 Reifen ist eine Zeile in „Fahrzeug“).
