@@ -52,6 +52,23 @@ dürfen. Ohne sie läuft weiterhin kein Job. Benötigt für dieses Projekt: Repo
 `SaulGoodman1337/DelphiMIB2_AppConnectPlus` (Ereignisse `push`, `workflow_dispatch`, kein
 `pull_request` aus Forks), Branches `main` und eigene Arbeitsbranches; später ggf. `buildroot`.
 
+### Prüflauf 3 (10.12. 14:55 MEZ, Re-run, Lauf 48552951920 Versuch 4) – Runner laufen
+
+Daniel hat die Dienst-Vorlage korrigiert (`gh-runner-dispatch: Job erlaubt (…, push)`).
+
+| Feld | Wert |
+|---|---|
+| Maschine | Proxmox-LXC `ghjit-sg1337-96x` (JIT, je Job frisch), Debian 13 trixie, Kernel 7.0.14-pve |
+| Host-CPU | Intel Core i5-14400 (16 Threads); **pro Runner 6 Kerne** (`nproc`=6, `nproc --all`=16) |
+| RAM | **6 GiB, kein Swap**; `/tmp` tmpfs (zählt gegen das Speicherlimit) |
+| Platte | 50 GB ZFS (`rpool/data/subvol-96x-disk-0`) |
+| Cache | `/cache` dauerhaft, `CI_CACHE_DIR=/cache`, Quelle laut `mount` `rpool/ROOT/pve-1` (Root-Dateisystem des Proxmox-Hosts, 466 GB frei) |
+| Werkzeuge | git, make, python3, docker 26.1 (User in Gruppe docker), zstd, rsync, cpio, wget, curl, sudo ohne Passwort; **fehlen:** gcc/g++, cmake, java, cargo, ccache, bc, gh |
+| Labels | `self-hosted` (weitere nicht nötig) |
+
+Risiko: `/cache` liegt auf dem Root-Dateisystem des Hosts; volllaufender Cache füllt den Host.
+Empfehlung an Daniel: eigenes ZFS-Dataset mit Quota (z. B. 100 GB).
+
 ## 2. Ausgangswerte auf ubuntu-latest (vorher)
 
 Erfolgreiche Läufe im ACP-Repo bis 10.12. 12:00 UTC, Dauer = `updated_at − run_started_at`:
@@ -71,7 +88,32 @@ jedem Lauf Toolchain, Kernel, Rust/aa-proxy-rs und alle Pakete neu). Alle andere
 dauern 1–4 min, davon ist ein großer Teil Checkout/Setup; dort bringt ein eigener Runner
 höchstens Sekunden bis eine Minute.
 
-## 3. Plan Umstellung (sobald der Hook behoben ist)
+## 3. Umsetzung (ACP-Branch `ci/self-hosted`)
+
+- `build-dongle.yml`, `build-dongle-mainline.yml`: `runs-on: ${{ fromJSON(vars.CI_RUNNER_DONGLE || '["self-hosted"]') }}`.
+  Rückfall auf GitHub: Repo-Variable `CI_RUNNER_DONGLE` = `"ubuntu-latest"` (mit Anführungszeichen, JSON).
+  Automatischer Offline-Rückfall geht mit dem Workflow-Token nicht (Runner-Liste braucht Admin-PAT).
+- Schritt „Werkzeuge auf eigenem Runner“ installiert `gh` (Nummernvergabe, Release).
+- „Platz schaffen“ nur auf GitHub-Runnern.
+- `build-dongle.yml` neue Eingabe `release` (ja = Standard wie bisher, nein = Prüfbau mit .swu als Artefakt).
+- `.github/scripts/br-build.sh`: auf GitHub unverändert `docker-dev.sh <board> --rmwork`; auf eigenen Runnern:
+  - `BR2_DL_DIR` = `/cache/buildroot/dl` (7,2 GB nach dem ersten Lauf)
+  - `BR2_CCACHE=y`, `BR2_CCACHE_DIR` = `/cache/buildroot/ccache` (0,6 GB, max 20 GB), `BR2_CCACHE_USE_BASEDIR`
+  - `BR2_JLEVEL` und `make -j` = `nproc` (6) statt `nproc --all` (16 Host-Threads → OOM-Gefahr bei 6 GiB)
+  - **dauerhaftes `output/`** je Board und Kanal unter `/cache/buildroot/output/<board>-<tag>` (6,7 GB),
+    Sperre per `flock` (zwei Läufe derselben Variante warten aufeinander)
+  - `br-keys.py` bildet Inhalts-Hashes: globaler Schlüssel (Buildroot-Commit, br-patches, defconfigs,
+    Board-Skripte, Liste der Overlay-Dateien, …) → bei Änderung kompletter Neubau; Paket-Schlüssel
+    (`external/package/<p>`, `external/patches/<p>`, `external/board/*/patches/<p>`, Kernel-Config → `linux`)
+    → `make <p>-dirclean` für das Paket **und alle abhängigen** (`<p>-show-recursive-rdepends`).
+    Overlay-Inhalte werden ohnehin bei jedem Bau neu kopiert, nur gelöschte Overlay-Dateien erzwingen Neubau.
+  - alle Arbeitskopie-mtimes auf 2000-01-01 (sonst konfigurieren kconfig-Pakete wie linux/uboot bei jedem
+    frischen Checkout neu; Änderungen erkennt der Inhalts-Hash)
+  - Schlüsseldatei wird nur nach erfolgreichem Bau geschrieben; fehlgeschlagener Bau → nächster Lauf Vollbau
+  - Kanal `stabil` baut immer sauber (`BR_INKREMENT=nein`), eigener Ordner `<board>-stabil`
+
+## 3a. Ursprünglicher Plan
+
 
 1. Prüflauf wiederholen → Kerne, RAM, Platte, Werkzeuge, persistente Pfade dokumentieren.
 2. **JIT = flüchtig:** Jeder Job bekommt eine frische Maschine. Ein dauerhafter
@@ -91,6 +133,39 @@ höchstens Sekunden bis eine Minute.
    „Require approval for all outside collaborators“ aktivieren.
 6. Messung vorher/nachher (Kaltstart mit leerem Cache und Warmstart) in Abschnitt 4.
 
-## 4. Messung nachher
+## 4. Messung nachher (10.12., eigene Runner)
 
-offen (wartet auf Hook-Fix).
+Gesamtdauer des Laufs (Start bis Ende), in Klammern reiner Buildroot-Schritt:
+
+| Lauf | build-dongle | build-dongle-mainline |
+|---|---|---|
+| GitHub ubuntu-latest (Median vorher) | 64,7 min (56,6) | 53,6 min (56,5) |
+| eigener Runner, kalt, beide parallel | 56 min | 51 min (48) |
+| eigener Runner, nur ccache warm, parallel | 49 min (46) | 49 min (42) |
+| eigener Runner, output/ wird erstmals gefüllt, allein | 37 min (34) | – |
+| **eigener Runner, inkrementell, keine Änderung** | **3,9 min (< 1)** | – |
+
+Warum ccache allein wenig bringt (Paketzeiten aus den `>>>`-Zeitstempeln, warmer Lauf): aa-proxy-rs
+(Rust, cargo) 9 min, linux 2–5 min, danach viele Host-Pakete mit je 1–2 min, deren Zeit größtenteils in
+seriellen `configure`-Läufen steckt (ccache hilft dort nicht). 68 % ccache-Treffer sparen nur ~7 min.
+Der eigentliche Hebel ist das dauerhafte `output/`: unverändert nur Overlay, Rootfs, Image (< 1 min);
+Container-Bau (1,2 min, Docker-Image ist in der JIT-LXC jedes Mal neu) und Checkout machen den Rest.
+
+Image-Prüfung: Prüfbau-Artefakte (gezippte .swu) Vollbau 27 524 475 / 27 525 421 / 27 525 035 B,
+inkrementell 27 524 544 B (Unterschied nur Zeitstempel/Kennung).
+
+Offene Punkte (10.12. 19:20 MEZ):
+- Mainline-Lauf 48598795031 scheiterte im Vollbau an einem Install-Race in dbus
+  (`mkdir target/var/run: File exists`); br-container.sh wiederholt seitdem einen fehlgeschlagenen
+  Bau einmal mit `-j1`.
+- Folgelauf 48606367508 (ab 18:37 MEZ) blieb **über 40 min in der Warteschlange**, kein Runner hat ihn
+  angenommen (Label `self-hosted`) → Runner-Dienst bzw. JIT-Erzeugung bei Daniel prüfen.
+- Test „nur aa-proxy-rs geändert → gezieltes dirclean“ steht noch aus.
+- Merge nach main erst, wenn die Runner wieder Jobs annehmen und der Test grün ist (sonst hingen
+  Daniels Dongle-Bauaufträge in der Warteschlange; Rückfall nur per Variable `CI_RUNNER_DONGLE`).
+
+Kleine Workflows (App 3,2 min, SD 1,4 min, Blobs 1,1 min, gst 3 min, fw-vze 3 min) bleiben auf
+`ubuntu-latest`: dort ist Android-SDK/Java/Toolchain vorinstalliert, auf den JIT-LXC müsste jeder Lauf
+sie erst laden; Gewinn höchstens Sekunden, Risiko Mehrzeit. `fw-vze-weact.yml` hat zudem einen
+`pull_request`-Auslöser und darf ohnehin nicht auf eigene Runner.
+
