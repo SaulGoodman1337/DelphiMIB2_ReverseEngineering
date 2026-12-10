@@ -75,8 +75,11 @@ Kotlin-Teil nicht kompiliert (Prüfbau aus der Sitzung gesperrt).
 ## 5. Grenzen und Mainline-Kernel 7.3.8
 
 - U-Boot liegt außerhalb der A/B-Slots (eMMC 8 MiB, nicht in der sw-description) und wird per App nie geändert.
-  Damit sind Hänger **vor** S01 ohne Panik (z. B. `rootwait` ohne eMMC-Treiber) mit 4.19 nicht abgedeckt; ein
-  Watchdog ab U-Boot würde ein U-Boot-Update brauchen (Risiko Brick, abgelehnt).
+  Hänger **vor** S01 ohne Panik deckt seit buildroot `36442aa` das Startskript ab (liegt im Slot, übernommen vom
+  Mainline-Board cb1cef6): nur bei `upgrade_available=1` schaltet boot.scr den dw_wdt ein (`mw.l` TORR 0xff, CRR 0x76,
+  CR 1, ≈21 s bei 100 MHz pclk) und setzt `watchdog.handle_boot_enabled=0` (4.19 kennt `watchdog.open_timeout` nicht;
+  so füttert der Kernel den laufenden Watchdog nicht, bis ab-boot `/dev/watchdog` öffnet). Ungeprüft: pclk/Timeout am
+  Gerät. Fehlerfall: jeder Probestart setzt zurück und fällt auf den alten Slot (sicher, aber Update geht dann nie).
 - boot.cmd liegt **im Slot** (`/boot/boot.scr`), also kann ein Mainline-Slot eigene Parameter mitbringen. Für den
   Mainline-Kernel nötig: `panic=5`, `rootwait=15` (ab Linux 6.5 mit Zeitlimit, danach Panik → Reset; NICHT in die
   4.19-boot.cmd, 4.19 kennt `rootwait=<s>` nicht), DTS-Alias `mmc0 = &emmc`, damit die eMMC `/dev/mmcblk0` bleibt
