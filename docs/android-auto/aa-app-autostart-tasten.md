@@ -20,8 +20,36 @@ aaapp v9 (Befehl `sess`), App 1.0.52 (`car/CarOpen.kt`). Nicht gebaut, nicht am 
   würde Maps bzw. Spotify verdrängen und scheidet aus.
 - Bisher zählte nur eine Sitzung von `FahrzeugService` (AppConnect+); ein Start von „Fahrzeug-Einstellungen“ oder
   „Cockpit“ setzte `CarOpen.carContext` nicht. Behoben (alle drei Dienste zählen).
-- Gearhead-Code (base.apk) liegt noch nicht vor (Aufgabe für Daniel: `adb pull`); der Befund stützt sich auf die
-  öffentliche androidx-Quelle und das gemessene Verhalten.
+- Gearhead-Code: belegt mit Daniels base.apk (Android Auto 18.3.165004-release.daily, sha256
+  b74c3ca57ef47814d9d5f8206a4b5c2eba1603e39b4745e389c87b95cfb2b86e, jadx 1.5.1), siehe Abschnitt 1a.
+
+## 1a. Gearhead 18.3: was mit Tasten vom Radio passiert
+
+Auszüge in `research/aa-autostart/gearhead-18.3/` (Klassennamen obfuskiert). Vollständiges jadx-Ergebnis nur
+im Projektordner (`/mnt/project-files/gearhead/gearhead-18.3.165004-jadx.tar.gz`), nicht im öffentlichen Repo.
+
+1. `jwz.E()` (Log „Received keycode %s on display %s“) nimmt jedes KeyEvent vom Auto. „App-Tasten“ sind
+   84 SEARCH, 65538 NAVIGATION, 65540 TEL, 65539 RADIO, 65537 MEDIA, 209 MUSIC, 187 APP_SWITCH und 3 HOME.
+   Sie gehen als Broadcast `android.intent.action.projected.KEY_EVENT` an Gearhead selbst (`jwz.aH`).
+   Alle anderen Codes gehen an das fokussierte Fenster; 5 CALL, 6 ENDCALL, 91 MUTE an den InCallService.
+2. `yum` = `GH.HardwareKeyRcvr` (Empfänger des Broadcasts), beim Loslassen:
+   - HOME (3) und APP_SWITCH (187) → `GhAppLauncherService` = **AA-App-Launcher**;
+   - NAVIGATION (65538) → Standard-Navi-App (`lvf.b().c()`);
+   - RADIO (65539) → `RadioMediaBrowserService` (Gearheads Radio-Medienquelle);
+   - TEL (65540) → `TelecomService` (Telefon-Facet), außer in den ersten 3 s eines Anrufs;
+   - MEDIA (65537) / MUSIC (209) → zuletzt genutzte Medien-App, sonst Gearhead `MediaService`;
+   - alles andere: „No processor for keycode“.
+   **Es gibt keinen Code, der eine Fremd-App startet.** Deshalb geht PHONE und unsere App nicht.
+3. `jwz.aI`: „Using app key override %s“ – HOME kann auf eine beliebige Komponente umgelenkt werden
+   (`juy.L`). Gesetzt wird das nur über `com.google.android.gms.car.IConnectionController` (Transaktion 9,
+   `sqt`), eine interne Binder-Schnittstelle des Car-Dienstes, die Drittapps nicht erreichen. Dieselbe
+   Schnittstelle kann in Transaktion 7 eine Komponente direkt auf dem Autobildschirm starten. Ohne Root nicht nutzbar.
+4. Die Bedingung für den Launcher-Weg bei HOME: `this.B && primäres Display && kein Override`; sonst startet
+   `aI` die Startkomponente der Region (`ay(region).first`). Am Golf (ein Display, kein Override) erwartet:
+   Launcher. Muss am Auto bestätigt werden (aakeys.log „launch: HOME -> AA-Launcher“, danach Launcher im Bild).
+
+Folge für aakeys v4.5: Der Launcher wird mit **KEYCODE_HOME** geöffnet (`launch_home=1`, Standard), nicht
+mit einem Tipp auf den Leisten-Knopf. Gelernt und getippt werden muss nur noch das App-Symbol.
 
 ## 2. Weg: das Radio tippt selbst
 
@@ -38,7 +66,8 @@ Ablauf (aakeys v4.5, `Launch.request`), nur bei CAR/SETUP/SOUND (Aktionen setup,
    Bei `sess 1` nichts tun (startCarApp reicht). Bei 0 oder unbekannt (−1: neue AA-Verbindung, altes App) weiter.
 2. Kein Anruf, Positionen bekannt, höchstens alle 4 s.
 3. AA-Bild holen (wie bisher), warten `launch_wait` (900 ms, +1200 ms wenn AA nicht im Bild war).
-4. Tipp Launcher-Knopf (Down, 80 ms, Up), warten `launch_wait`, Tipp App-Symbol.
+4. HOME an das Handy (`postButtonEvent(3)`, öffnet den Launcher, Abschnitt 1a), warten `launch_wait`, Tipp
+   App-Symbol (Down, 80 ms, Up). Mit `launch_home=0` statt HOME Tipp auf den gelernten Launcher-Knopf.
 5. AA startet die Sitzung, die App (`CarOpen.started`) meldet `sess 1 launcher …` und öffnet die wartende Seite
    per `startCarApp` (Wartezeit bis 7 s, danach Benachrichtigung wie bisher).
 6. Kommt 4 s nach dem Tipp keine Sitzung, Logzeile „keine Sitzung 4 s nach dem Tipp“.
@@ -59,7 +88,8 @@ Fehlt das Symbol der gewünschten App, wird das der anderen getippt; die App lei
   öffnen lernt neu. Empfehlung: „Fahrzeug-Einstellungen“ und „AppConnect+“ im AA-Launcher fest nach vorne sortieren
   (AA-Einstellungen → Launcher anpassen).
 - Hat AA gerade ein Overlay (Heads-up, Sprachassistent), kann der erste Tipp darauf landen.
-- Der Launcher-Knopf muss in der AA-Leiste sichtbar sein (Coolwalk-Leiste immer sichtbar außer im Vollbild einer App).
+- Öffnet HOME am Auto nicht den Launcher (Bedingung `B`, Abschnitt 1a), `launch_home=0` setzen; dann wird der
+  gelernte Leisten-Knopf getippt.
 - Ob AA ein 80-ms-Down/Up als Klick nimmt, ist nicht gemessen (echte Taps 60–150 ms, `aatouch.log` P-Zeilen).
 
 ## 5. Test (Daniel)
