@@ -127,6 +127,143 @@ Alles aus dem BSP-DTS abgeleitet, Pins und GPIOs 1:1:
 3. Erster Boot nur mit UART-Adapter: Konsole, eMMC-Root, USB-Gadget zum Radio, dann WLAN-AP, dann BT.
 4. Erst wenn alles läuft: Vergleich mit Dongle-4 per bootdiag und latency_stats (SDIO-Takt, Frame-Zusammenbau p90, Boot bis „Starting to proxy data“), danach RT an/aus.
 
+## 10. Umsetzung (10.12.2026, Daniel: „parallel baust du den 7.3.8 kernel“)
+
+Daniel 10.12. 10:20 UTC: Fehlstart ohne UART und unklarer SDIO-Takt sind ihm egal, „solange man mit
+reflash wieder zurück kommt“. Produktion bleibt BSP 4.19, Mainline läuft als Testvariante parallel.
+
+**Wo:** buildroot-Fork Branch `kernel-mainline` (Basis main cd45668), Board `aaw1-cs317-mainline`
+(`external/board/aaw1-cs317-mainline/`, README dort). Workflow `build-dongle-mainline.yml` im Repo
+DelphiMIB2_AppConnectPlus (Prüfbau ohne Release; `release=ja` nur auf Daniels Wort, Tag
+`dongle-ml-<n>-<datum>`, passt absichtlich nicht zum `dongle-<n>`-Muster der App; `rt=ja` = PREEMPT_RT).
+
+**Aufbau:** `defconfig_merger.sh` legt bei `<board>-mainline` die komplette `aaw1-cs317_defconfig` davor.
+Pakete, Overlays, U-Boot, Partitionen, sw-description und ab-boot sind identisch, eine .swu der einen
+Variante installiert sich über die andere. Überschrieben werden nur Kernel (kernel.org-Tarball 7.3.8,
+sha256 `92e118f3…` gegen `sha256sums.asc` geprüft, LZ4), DTB, boot.cmd, WLAN/BT-Stapel.
+
+### 10.1 Patches (`patches/linux/`)
+
+| Nr. | Herkunft | Anmerkung beim Anwenden auf 7.3.8 |
+|---|---|---|
+| 0001–0007 | OpenWrt 170-01…07 (openwrt a16b5d8, patches-6.18) | 170-03: yaml-Hunk zu clock-names entfällt (7.3 erlaubt phyclk+pclk bereits) |
+| 0008–0011 | OpenWrt 171-01…04 TSADC | 171-03 mit Fuzz, Hunk nach `rk_tsadcv8_initialize` gesetzt, keine Doppelung |
+| 0012 | OpenWrt 174-01 cpufreq-Allowlist | Fuzz 2 |
+| 0013 | eigen: `CLK_32K_IOE` | MUXGRF in PMUGRF_SOC_CON0 Bit 0 (xin32k/clk_rtc32k), nur registriert, wenn die PMUGRF-Regmap gefunden wird (sonst würde der Mux im SYS-GRF am gleichen Offset landen) |
+| 0014 | eigen: brcmfmac `idletime` | Modulparameter, 0 = SDIO nie idle (entspricht `dhd_idletime=0`) |
+| 0015 | eigen: hci_bcm `bcm_bdaddr` | setzt `public_addr` + `HCI_QUIRK_USE_BDADDR_PROPERTY`; BD-Adresse aus U-Boot `ethaddr` wie bisher bei `brcm_patchram_plus --bd_addr`, damit bleiben Kopplungen gültig |
+| 0016 | eigen: `rv1109-cs317.dts` | GPIOs aus dem BSP-DTB (siehe 10.2) |
+
+Weggelassen: OpenWrt-RNG 179-08/09 (braucht Krypto-PD/Clock-Patches), OTP 188.
+
+### 10.2 Board-DTS
+
+OPP 408–1008 MHz @ 725 mV, 1200–1512 MHz @ 800 mV (uv800-Stand), **alle mit Maximum 950000 µV**;
+`vdd_arm` pwm-regulator pwm0 invertiert 650–950 mV, min/max unverändert. SDIO 4 Bit `max-frequency
+200000000` + `sd-uhs-sdr104`, wifi@1 `brcm,bcm4329-fmac` mit OOB-IRQ GPIO1_D1, `brcm,ccode-map`
+US/DE/00 → US/0 (ersetzt `config.txt`). BT an uart0 (RTS/CTS) als serdev `brcm,bcm4345c5`, LPO =
+`CLK_32K_IOE`, `shutdown-gpios` GPIO3_A5, absichtlich ohne host-wakeup (kein UART-Schlafmodus).
+sdio_pwrseq mit `CLK_32K_IOE` und Reset GPIO1_D0. eMMC HS200 8 Bit wie im BSP. ramoops bei 0x8000000
+(1 MiB) mit identischem Layout wie im BSP. LEDs: grün an, blau Heartbeat = Mainline läuft; rot = ab-boot-Fehler.
+`dtc W=1` ohne Warnungen.
+
+### 10.3 Kernel-Config
+
+`allnoconfig` + `kernel.fragment.src` → `savedefconfig` = `kernel.config` (Rundlauf geprüft). PREEMPT,
+HZ 1000, NO_HZ_IDLE, cpuidle aus, cpufreq performance, CFG80211 (ohne signierte regdb), MAC80211 aus,
+brcmfmac und hci_uart **als Module** (Abweichung von §6: Firmware liegt in der Rootfs, eingebaut würden
+die Treiber vor dem Mount proben), USB-Host aus, DWC3 nur Gadget + FunctionFS (aa-proxy-rs nutzt seit
+dem Pin 35a266d FunctionFS, `f_accessory` und `CONFIGFS_UEVENT` aus `aaw-common/kernel.config.part`
+gibt es in Mainline nicht und werden ignoriert), pstore RAM/console/pmsg, kein Thumb-2, keine Debug-Infos.
+`CMDLINE_EXTEND` gesetzt, damit `init=/etc/overlay_init` aus dem gemeinsamen Fragment wirkt (geprüft per
+merge_config). `kernel-rt.fragment` = `CONFIG_PREEMPT_RT=y` (ARM32 in 7.3 verfügbar).
+Lokaler Kompiliertest (nur Prüfung, kein Release): zImage 4,75 MB (LZ4), DTB 29 KB, PREEMPT und
+PREEMPT_RT bauen fehlerfrei.
+
+### 10.4 Userspace-Anpassungen
+
+- `S10brcm_patchram` (Overlay, ersetzt rkwifibt): `modprobe brcmfmac idletime=${BRCMF_IDLETIME:-0}`,
+  `modprobe hci_uart bcm_bdaddr=<ethaddr>`, wartet bis 15 s auf wlan0. `brcm_patchram_plus` entfernt.
+- `post-build.sh`: `brcm/brcmfmac43455-sdio.{bin,clm_blob}` → Cypress-Dateien aus linux-firmware
+  (rkwifibt hat keinen CLM-Blob; ohne CLM kein 5 GHz/80 MHz im AP), NVRAM bleibt `nvram_ap6255.txt`,
+  `brcm/BCM4345C0.hcd` → `ap6255.hcd`, Marker `/etc/cs317-kernel`.
+- boot.cmd: `rootwait=15` + `panic=5`, kein `bcmdhd.*`.
+- Unverändert und unter Mainline wirkungslos bzw. harmlos: `S11wlanprio` (findet keine dhd-Threads und
+  loggt das; brcmfmac-DPC läuft als Workqueue, siehe offener Punkt P7), `S12cpuidle` (cpuidle aus),
+  dhd-Länderzeile in `hostapd-start` (nur Log). Der Breiten-Cache von hostapd-start hängt an
+  `/etc/image-version`, ein Mainline-Image probiert 80 MHz also neu.
+
+### 10.5 Rückfall und Diagnose ohne UART
+
+1. Panic/Oops → `panic=5` → Reset; kein Root → `rootwait=15` → Panic → Reset. U-Boot zählt nur bei
+   `upgrade_available=1`, nach `bootlimit` 3 bootet `altbootcmd` den alten Slot.
+2. `ab-boot` (gemeinsam mit 4.19) bekommt eine optionale **Zusatzprüfung** (`AB_EXTRA`, Mainline:
+   `/usr/libexec/ab-boot-check` = AP oben laut `/run/ap-ready`, UDC vorhanden, `hci0` vorhanden).
+   Grund: Ohne sie würde ein Slot bestätigt, in dem aa-proxy-rs läuft, aber das WLAN tot ist; der Dongle
+   wäre dann nicht mehr per WLAN flashbar. Ohne Hook-Datei (4.19-Image) verhält sich ab-boot wie vorher.
+3. **Fehler-Hook** (`AB_FAILHOOK`, `/usr/libexec/ab-boot-fail`): rote LED, Grund, cmdline, Module, cpufreq,
+   `mmc1/ios`, `regulator_summary`, logread/dmesg-Auszug nach `/dev/pmsg0`.
+4. `S02pstore` (beide Varianten) holt beim nächsten Start pstore (Konsole/dmesg des abgestürzten Kernels
+   + pmsg) nach `/var/log/aa-proxy-pstore.log` (RAM) → App-Log-Download. Keine eMMC-Schreibzugriffe.
+5. Hosttests ab-boot: neue Fälle 9 (Zusatzprüfung schlägt fehl → Neustart, Grund im Hook) und 10
+   (Zusatzprüfung grün → bestätigt), alle grün mit busybox sh und dash.
+6. **Hänger ohne Panic vor dem Userspace** (falsche Spannung, Takt, hängender Probe): Im Probestart
+   (`upgrade_available=1`) schaltet `boot.scr` den dw_wdt schon in U-Boot ein (0xff680000: TORR 0xff,
+   CRR 0x76, CR 1, dieselbe Folge wie `designware_wdt_start()`, Timeout 2^31 pclk-Takte ≈ 21 s bei
+   100 MHz) und setzt `watchdog.open_timeout=120`. Der Kernel-Treiber erkennt den laufenden Watchdog beim
+   Probe (`WDOG_HW_RUNNING`), der Watchdog-Core füttert ihn höchstens 120 s, bis ab-boot (S01) ihn öffnet.
+   Hängt der Kernel vorher, kommt der Reset, U-Boot zählt. Bestätigte Starts schalten ihn nie ein.
+   Der A/B-Thread hat das für die 4.19-boot.cmd übernommen (buildroot main 36442aa, dort mit
+   `watchdog.handle_boot_enabled=0`, da 4.19 kein `open_timeout` kennt).
+7. Letzte Rettung, falls alles versagt: Maskrom (rkdeveloptool) mit dem Factory-Image.
+
+### 10.5a Belege für den Rückfall (Hosttests, 10.12.2026)
+
+- U-Boot-Logik gelesen in cpebit/u-boot c87f1c8: `common/autoboot.c` (bootcount+1 pro Start,
+  `bootcount > bootlimit` → `altbootcmd`), `drivers/bootcount/bootcount_env.c` (laden/speichern nur bei
+  `upgrade_available=1`), `include/configs/evb_rv1126.h` (altbootcmd, `CONFIG_RESET_TO_RETRY` +
+  `BOOT_RETRY_TIME 5`: scheitert `load`/`bootz`, resettet U-Boot nach 5 s, auch das zählt).
+- `tests/uboot-script-test.sh`: boot.scr der Mainline-Variante und `altbootcmd` (wörtlich) laufen in einer
+  echten U-Boot-Sandbox (v2025.01, alter hush-Parser wie im 2017er Rockchip-U-Boot; der Rockchip-Fork
+  selbst baut als Sandbox nicht). 8/8 grün: Watchdog nur im Probestart, bootargs, Slotwechsel 1↔2.
+- `tests/ab-rollback-sim.sh`: ganze Abläufe gegen ein U-Boot-Env-File mit dem echten ab-boot und
+  ab-boot-check, sw-description-Variablen wie swupdate. 23/23 grün:
+  4.19 → Mainline per App (bestätigt im 1. Start) → 4.19 per App (bestätigt) → normaler Start;
+  Kernel-Panic, Hänger vor dem Userspace, aa-proxy-rs tot, WLAN-AP fehlt, USB-Gadget fehlt, Bluetooth fehlt:
+  jeweils Rückfall auf 4.19 nach 4 Starts, ab.json meldet `fallback`, danach erneut flashbar;
+  Stromausfall mitten im Probestart: Zähler bleibt, Rückfall nach insgesamt 4 Starts.
+- Nicht abgedeckt (nur auf dem Gerät prüfbar): ob der dw_wdt-Reset auf dem RV1109 tatsächlich einen
+  Neustart auslöst (gleiche Annahme wie ab-boot unter 4.19), ob pclk_wdt in U-Boot läuft.
+
+### 10.5b App
+
+App 1.0.52 (ACP Branch app/dongle-ml): eigene Liste „Test-Kernel (Mainline 7.3.8)“ unter Pakete >
+Dongle-Firmware für `dongle-ml-*`, gleicher FlashService mit SHA-256-Pflicht, nie als Update angeboten;
+die normale Dongle-Liste schließt `dongle-ml-*` aus. Hosttest UpdateLogicTest 59/59.
+
+### 10.5c Prüfbau (GitHub Actions, 10.12.2026)
+
+- Lauf 48531075986 (PREEMPT, buildroot kernel-mainline 8625760): **grün** nach ~45 min. Artefakt
+  `aaw1-cs317-dongle-ml-pruefbau-1.swu` 33 975 808 B, sha256 `798a378c…`. Kernel-Tarball-Hash geprüft,
+  alle 16 Patches angewendet. Inhalt der Rootfs geprüft: `/boot/zImage` 5,17 MB, `rv1109-cs317.dtb`
+  29 189 B, `boot.scr`, Module `7.3.8-cs317` (brcmfmac + cyw/bca/wcc), Firmware-Links
+  `brcm/brcmfmac43455-sdio.{bin,clm_blob}` → `../cypress/`, `.txt` → `nvram_ap6255.txt`,
+  `BCM4345C0.hcd` → `ap6255.hcd`, `S02pstore`, `S10brcm_patchram` (Mainline), `ab-boot-check/-fail`,
+  `/etc/cs317-kernel` = `mainline 7.3.8-cs317`.
+- Lauf 48531117451 (PREEMPT_RT): siehe BACKLOG.
+- buildroot main cdb0423 = Merge von kernel-mainline (inkl. Watchdog in boot.scr und Rückfall-Tests),
+  ACP 037979b Submodul. Das Release `dongle-ml-<n>` baut der Gesamtbau (Daniel 10.12. 11:07: „bau mir dazu
+  bitte ein seperates paket was ich über die app auch flashen kann“).
+
+### 10.6 Offen
+
+- **Gerätetest** (Daniel): flashen, LEDs, AA-Verbindung, dann bootdiag/sysinfo: SDIO-Takt
+  (`/sys/kernel/debug/mmc1/ios`), AP-Breite (`iw dev wlan0 info`), cpufreq 1512 MHz, Temperatur.
+- **Spannung**: `regulator_summary` bei 1512 MHz gegen BSP (800 mV) vergleichen, bevor die Variante als gleichwertig gilt.
+- **P7**: brcmfmac-DPC als RT-kthread_worker (heute ordered Workqueue, per chrt nicht priorisierbar).
+- PREEMPT gegen PREEMPT_RT per latency_stats (A/B), erwarteter Nutzen gering.
+- Upstream: 0013–0015 sind Kandidaten für LKML, nur auf Daniels Wort.
+
 ## Quellen
 
 - kernel.org Versionsstand: https://www.kernel.org/finger_banner
