@@ -29,8 +29,8 @@ sind also ≈ 1,5 MB über den Tunnel zu erwarten statt 15,7 MB. Gemessen am Rad
 ## Radio-Seite: `mods/bin/logpack/logpack.sh` (ACP)
 
 - Start aus `boot.sh` als Wächter (`logpack.sh watch`), prüft alle 2 s `/ramdisk/sdmods/aaapp/logpack.req`.
-- Auftrag `pack <id>` bzw. `pack <id> cores`: `cd mods && nice -n 10 tar -cf - [--exclude=core --exclude=*.core] log
-  | nice -n 10 gzip -6 -c > mods/export/mib2-logs.tar.gz.part`, danach `mv`. `nice 10`, damit AA/HMI nicht ruckeln.
+- Auftrag `pack <id> [cores] [privat]`: `cd mods && on -p 2 tar -cf - [--exclude=core --exclude=*.core] log
+  | on -p 2 gzip -6 -c > <ziel>.part`, danach `mv` (Ziel siehe unten).
 - GNU tar rc 1 („Datei hat sich beim Lesen geändert“, laufende Logs) gilt als Erfolg, rc ≥ 2 oder gzip-Fehler als Fehler.
 - Kein `gzip -t` auf dem Radio (unbekannt, ob das alte gzip es kann); die App prüft CRC32 und Länge aus dem
   gzip-Trailer beim Entpacken (`GZIPInputStream`).
@@ -42,6 +42,27 @@ sind also ≈ 1,5 MB über den Tunnel zu erwarten statt 15,7 MB. Gemessen am Rad
   nicht im PATH des Boot-Skripts liegt. Fehlt eins: `status=fehler`, App fällt auf Einzeldateien zurück.
 - Schreibt nur auf die Karte (`mods/export/`, `mods/log/logpack.log`) und in die RAM-Disk. **AP-Schutz:** keiner der
   11 geprüften Pfade wird gelesen, geändert oder überlagert.
+
+## Priorität und Schreibziel (Daniel 10.12.: AA, Ton und Bild dürfen nicht leiden)
+
+- **Priorität absolut, nicht relativ.** QNX-`nice` verschiebt nur relativ zur Priorität des Aufrufers. boot.sh erbt
+  15 (`on -p 15 ksh /ffs/etc/rc`), `nice -n 10` ergäbe 5, knapp unter den HMI-Warteschlangen (6–8). Gemessene
+  Prioritäten aus pidin-Mitschnitten (Logs 02.12./09.12., privates Log-Repo): AndroidAuto-Threads 10r, 11r, 12r,
+  16r, 22r (Empfang/Decoder oben), rvcdyn 9 (`on -p 9`), HMI-Touch-Warteschlangen 6–8
+  ([`../android-auto/touch-latenz-aa.md`](../android-auto/touch-latenz-aa.md)). Audio-Treiberthreads sind in den
+  Mitschnitten nicht enthalten; sie liegen bei QNX üblicherweise deutlich über 10 (nicht gemessen).
+- `logpack.sh` startet tar und gzip mit **`on -p 2`** (das Werkzeug ist auf dem Radio vorhanden, rvcdyn.sh nutzt es
+  seit 01.12.), Rückfall `nice -n 19`. Bei zwei A15-Kernen bekommen sie nur Zeit, die alle anderen übrig lassen.
+  Die gewählte Variante steht in `logpack.log` (`prio=`).
+- **gzip -6 bleibt**: bei Prio 2 kostet die CPU-Zeit niemanden etwas; der Engpass ist der Tunnel zum Handy, und -6
+  macht Text-Logs etwa 25 % kleiner als -1.
+- **Archiv bevorzugt in die RAM-Disk** (`/ramdisk/sdmods/aaapp/mib2-logs.tar.gz`, App liest `ram/aaapp/…`).
+  /ramdisk = `devf-ram -s0,32m`, df am Gerät 09.12.: 32 256 KB, 28 238 KB frei. Bedingung: Rohgröße/3 + 8 MB Reserve
+  < frei (Text schrumpft 8–11×). Harte Grenze zusätzlich: `ulimit -f` für gzip auf (frei − 8 MB); reißt sie, bricht
+  gzip ab und es wird auf die Karte gepackt. Mit Core-Dumps immer Karte. Grund: die Karte braucht bis 875 ms je
+  Schreibvorgang (Messung alte Karte), und die Logger schreiben dort gleichzeitig. Lesen der Logs bleibt auf der Karte.
+- Gepackt wird nur auf Auftrag der App, nie selbständig.
+- App wartet jetzt bis 600 s auf das Packen (Prio 2 kann bei voller AA-Last länger brauchen).
 
 ## Log-Begrenzung: `boot.sh`
 
