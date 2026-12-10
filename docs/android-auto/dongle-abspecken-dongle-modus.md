@@ -1,0 +1,125 @@
+# Dongle-Image abspecken, schlanke Oberflächen und Dongle-Modus (10.12.2026)
+
+Auftrag Daniel 10.12. 10:32/10:34: Medien, Overlay, Companion-BT und Web-UI per Feature-Schalter
+abschaltbar machen (Upstream-PR vormerken) und für unser Image ausbauen, eigenes schlankes Web-Interface,
+schlankes Flash-Interface, sonstige ungenutzte Funktionen raus; Dongle-Modus prüfen. 11:02: Dongle-Modus
+einbauen, Standard machen, optimieren, 100-ms-Anstoßen bewerten.
+
+Stand: aa-proxy-rs-Patches 0012–0015 auf buildroot main (dd7bc48, 0022-Rebase 96e478b), ACP 1619b7e
+(Submodul + dongle/CHANGELOG, Dongle-4 gesammelt, NICHT gebaut, nicht am Gerät getestet).
+
+## 1. Feature-Schalter (Patches 0012–0014, Upstream-PR-Kandidat, nicht eingereicht)
+
+| Feature | Module | Crates |
+|---|---|---|
+| `media` | media_tap, mpegts, album_art_inject, map_album_art(_h264), display, inject_displays, sdr_ui_preview | rust_h264, png |
+| `overlay` | overlay, overlay_vars, overlay_data_api, v4l2_m2m, cvi_codec (`cvi` ⇒ `overlay`) | rusty_h264, rust_h264, fontdue |
+| `companion-bt` | companion_bt, companion_http | – |
+| `web-ui` | static/*.html/css/js/webp (≈450 KB, include_str!) | – |
+| `bt-audio` | bt_sco, bt_sco_echo, bt_sco_media_bridge, hfp_guard | – |
+
+Alle fünf stehen in `default`, ein normales `cargo build` ändert sich nicht.
+
+**Technik:** Ist ein Feature aus, ersetzt `#[path = "stub/<modul>.rs"]` das Modul durch einen Stub mit
+gleicher API ohne Funktion. Kein Kanal wird registriert, nichts injiziert, Web-Endpunkte antworten „not
+built in“, `bt_sco::spawn` scheitert sauber. Begründung: mitm.rs (5,4 k Zeilen) und web.rs bleiben fast
+unverändert. cfg-Gates quer durch diese Dateien würden jeden Upstream-Merge in Konflikte treiben;
+Stubs ändern nur lib.rs, Cargo.toml und src/stub/.
+
+Weitere Codeänderungen:
+- bluetooth.rs überspringt das Companion-Setup samt pairable/discoverable.
+- web.rs: Ohne `web-ui` liefert `/` die Datei `/usr/share/aa-proxy-rs/www/index.html`. Alle API-Routen bleiben.
+- Zwei Media-Tap-Tests sind an `media` gebunden.
+
+Tests:
+- cargo check: ohne Features, jedes Feature einzeln, media+overlay, Standard.
+- cargo test --lib: 138 (Standard) bzw. 47 (ohne Features) grün.
+
+**Buildroot:**
+- `aa-proxy-rs.mk`: Die anderen Boards nennen `AA_PROXY_RS_FULL_FEATURES = media,overlay,companion-bt,web-ui,bt-audio` explizit.
+- cs317 baut weiter mit `--no-default-features`, also ohne alle fünf.
+
+## 2. Was im cs317-Image bleibt / fliegt
+
+**Bleibt:**
+- Passthrough mit plain_link, Bluetooth-Handshake, hostapd.
+- Die komplette HTTP-API. Die App nutzt /config, /config-data, /config-entry, /version, /latency-stats, /sysinfo, /bootdiag, /download, /restart, /reboot und /ws über die Rückwärtsbrücke 9999.
+- swupdate mit POST /upload auf :8080 (App-Flash) und der A/B-Rückfall.
+- dropbear als Rettungsweg.
+- MTP-Vorlauf (`legacy`): ungeprüft, ob der MIB2 ihn braucht.
+
+**Fliegt:**
+- Upstream-Web-UI.
+- swupdate-Standardwebsite (`BR2_PACKAGE_SWUPDATE_INSTALL_WEBSITE=n`).
+- Medien, Overlay, Companion-BT, BT-Audio/HFP-Guard.
+- Vorher schon entfernt: WASM, OpenSSL, WiCAN, OBD.
+- Init-Dienste und Kernel entschlackt der Boot-Thread (`dongle-boot-kernel.md`).
+
+## 3. Schlanke Oberflächen (cs317-Overlay)
+
+- `/usr/share/aa-proxy-rs/www/index.html` (5,6 KB, ohne Abhängigkeiten):
+  - Version/Image und Zustand (/sysinfo, alle 5 s).
+  - Die wichtigsten Einstellungen oben (mitm, plain_link, WLAN, USB, Latenz, legacy, …).
+  - Alle Einstellungen mit Filter, erzeugt aus dem Schema /config-data; Speichern je Feld über POST /config-entry.
+  - Knöpfe für AA neu verbinden, Neustart, Log und Firmware-Update.
+- `/var/www/swupdate/index.html` (2,4 KB): Upload als multipart an POST /upload (Feld `file`, Dateiname
+  Pflicht, swupdate 2025.05 `mongoose_interface.c`). Fortschritt über WebSocket /ws mit den Nachrichten
+  status/step/message/info. Danach startet der Dongle über swupdate.cfg `postupdatecmd` neu.
+
+**Abwägung Flash:** Den mongoose-Webserver von swupdate ganz zu entfernen und den Upload in aa-proxy-rs
+nachzubauen, wurde verworfen. Dann hinge die Flashbarkeit an einem laufenden aa-proxy-rs; ein Image mit
+abstürzendem Proxy bootet sauber, der bootcount wird zurückgesetzt, und der Dongle wäre nur noch per SSH zu
+retten. Der swupdate-Server ist unabhängig vom Proxy und kostet nur ein paar hundert KB.
+
+## 4. Dongle-Modus (`dongle_mode`)
+
+**Original aawgd (WirelessAndroidAutoDongle, Commit c06df24/PR 72):**
+- Alias `AndroidAuto-Dongle-<suffix>`.
+- BLE-Advertisement mit AA-Wireless-UUID `4de17a00-52cb-11e6-bdf4-0800200c9a66`.
+- Kein HSP-Stub; laut Autor bessere Anrufaudio-Führung, weil Android Dongles nativ kennt.
+- `ConnectProfile("")` an alle Geräte alle 20 s, bis das Handy RFCOMM (Kanal 8) öffnet.
+- Bluetooth bleibt an.
+- v0.4.0 machte den Modus zum Standard, v0.4.1 nahm das „wegen Zuverlässigkeitsproblemen“ zurück.
+
+**aa-proxy-rs vor 0015:**
+- Der Alias musste per Hand gesetzt werden; es gab kein BLE.
+- Nur ein einziger `connect()`.
+- Commit ce57609 (04/2026) sollte laut Text den eigenen Alias prüfen, prüft aber den Namen des Handys. Folge: ein Handy wie „Pixel 8 Pro“ wird übersprungen, und es kommt nie ein Anstoß.
+
+**Android-Seite:**
+- Das Handy öffnet das AA-Wireless-RFCOMM zum Server-Profil des Dongles, sobald Bluetooth steht und es das Gerät als Auto/Dongle einstuft.
+- Laut open-android-auto `wireless-bluetooth-setup.md` braucht ein Head-Unit dafür HFP.
+- Dass Dongles über den Namen „AndroidAuto-“ erkannt werden, ist der Befund des aawgd-Autors. Im Gearhead-Code nicht verifiziert: APK-Quellen sind aus der Cloud gesperrt (403). Prüfung mit jadx auf Daniels Rechner möglich.
+
+**Patch 0015 (Standard upstream aus, cs317 über S44 Tune v5 an):**
+- Prüft den eigenen Alias. Mit leerem btalias ist der Standardname `AndroidAuto-Dongle-<Seriennummer>`.
+- BLE-Advertisement mit AA-UUID und Alias.
+- Anstoß-Schleife: `connect()` an die bekannten Handys, bereits verbundene werden übersprungen.
+- `dongle_mode_retry_ms` (Standard 100) ist die Pause zwischen den Pages.
+- `dongle_mode_fallback_secs` (Standard 10): Ohne RFCOMM wird für die Sitzung der HSP-Stub registriert und der normale Weg genommen.
+- Dazu cs317 `main.conf` mit `FastConnectable=true` (Boot-Thread, abf3329).
+
+**Bewertung „alle 100 ms“:**
+- Ein BR/EDR-`connect()` ist ein Page-Vorgang, und der Controller paged immer nur ein Gerät zur selben Zeit.
+- Ein Page endet von selbst: mit Verbindung, mit Ablehnung oder nach dem Page-Timeout (BlueZ-Standard 0x2000 Slots = 5,12 s).
+- 10 Versuche pro Sekunde sind deshalb nicht möglich. „100 ms“ heißt: nach jedem Page-Ende 100 ms Pause, dann der nächste.
+- Gegenüber 20 s (aawgd) bzw. 1–2 s (Normalmodus mit Tune v4) spart das die komplette Pause.
+- Ein Handy im Page-Scan (Android-Standardintervall 1,28 s) antwortet im Mittel nach ≈0,64 s.
+
+Grenze: Während der Dongle paged, kann er selbst nicht page-scannen. Der Verbindungsversuch des Handys
+trifft nur die Pausen. Daher keine 0-ms-Schleife, und FastConnectable verkürzt das Page-Scan-Intervall
+des Dongles auf 160 ms. Auf 5 GHz konkurriert das Paging nicht mit dem WLAN-AP.
+
+**Messplan:**
+1. Pixel neu koppeln: alten Eintrag „aa-proxy-…“ löschen, „AndroidAuto-Dongle-…“ koppeln.
+2. Zündung an bis AA-Bild, mehrmals messen, mit /bootdiag-Phasen und Log-Zeilen `(dongle_mode)`.
+3. Vergleich `dongle_mode=false`.
+4. Gegenprobe `dongle_mode_retry_ms` 100 gegen 500.
+
+Zurück: `dongle_mode = false` in der Einstellungsseite oder der App.
+
+## 5. Upstream-PR (vorgemerkt, nicht geöffnet)
+
+- 0012–0014 als eine PR: Feature-Schalter.
+- 0015 als eigene PR: Fehlerkorrektur für ce57609 plus BLE, Schleife und Rückfall.
+- Beide müssen erst am Gerät bewährt sein. Öffnen nur auf Daniels Wort.
