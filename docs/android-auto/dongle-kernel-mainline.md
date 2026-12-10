@@ -257,8 +257,44 @@ die normale Dongle-Liste schließt `dongle-ml-*` aus. Hosttest UpdateLogicTest 5
   ACP 037979b Submodul. Das Release `dongle-ml-<n>` baut der Gesamtbau (Daniel 10.12. 11:07: „bau mir dazu
   bitte ein seperates paket was ich über die app auch flashen kann“).
 
+### 10.5d Gerätetest ML-1 und Debug-Image ML-2 (10.12.2026 abends)
+
+**ML-1 (dongle-ml-1-20261210) auf dem Gerät:** Der Kernel startete. Die LED zeigte dauerhaft grün mit blauem
+Heartbeat, also die Vorgabe aus dem Mainline-DTS (`rgb-green` default-on, `rgb-blue` heartbeat). aa-proxy-rs hat
+die LEDs nie übernommen. Es setzt sie erst in der Hauptschleife, und die beginnt erst nach `bluetooth::init`. Diese
+Funktion wartet im 1-s-Takt endlos auf den Adapter. Nach dem Ab- und Anstecken lief der Dongle wieder auf Dongle-4
+(4.19.111, root=/dev/mmcblk0p2), der A/B-Rückfall hat also gegriffen. Daniels Log-Download (Uptime 105 s) enthält
+nur den 4.19-Start. pstore war leer, weil der Stromausfall den RAM gelöscht hat. Zeilen von ab-boot fehlen, weil
+S01ab-boot vor syslogd startet. **Ursache des ML-1-Fehlstarts: unbekannt.** Hauptverdacht ist der BT-Pfad unter 7.3.8
+(hci_uart/hci_bcm: Firmware-Download, Baudrate).
+
+**Lücke im Probestart:** aa-proxy-rs startet den Webserver vor `bluetooth::init`. `/version` antwortet also auch
+dann, wenn die BT-Einrichtung hängt, und `/sys/class/bluetooth/hci0` beweist nicht, dass die Controller-Einrichtung
+gelungen ist. Seit ML-2 verlangt `ab-boot-check` zusätzlich die Logzeile „Opened bluetooth adapter“. Für 4.19
+übernimmt der Thread „aa-proxy abspecken“ das nach Dongle-5.
+
+**ML-2 = Debug-Image** (Daniel 20:47: „Bau ein Kernel 7er Image was sein Log mit allen drum und dran im emmc schreibt.
+Das holen wir uns nach dem a/b Switch und debuggen“, buildroot main 8e034cd, ACP 4341a85):
+- `S00ml-debuglog` legt pro Start `/data/ml-debug/boot-<n>/` an. Darin liegen `info.txt` (cmdline, Image,
+  U-Boot-Env), `kmsg.log` (live aus `/dev/kmsg`, `log_buf_len=1M`), Kopien von `messages`, `aa-proxy-rs.log` und
+  `bootdiag.init` sowie `snap-<s>.txt` (10 s bis 600 s), `snap-last.txt` und `snap-fail.txt` (aus ab-boot-fail).
+  Nach jedem Durchlauf folgt ein `sync`, die letzten 6 Starts bleiben erhalten, nach 900 s ist Schluss.
+- Auslesen unter 4.19 ohne Änderung am 4.19-Image: `/etc` ist ein Overlay mit Upper-Dir `/data/etc` (overlay_init),
+  das beide Slots gemeinsam nutzen. ML-2 legt `/etc/init.d/S03ml-import` dorthin. Das Skript läuft nach dem Rückfall
+  auch unter Dongle-4/5 und kopiert die letzten 4 ML-Starts nach `/var/log/aa-proxy-ml-boot<n>.log` sowie
+  `/data/ab-history.log` nach `/var/log/aa-proxy-ab-history.log`. Der Log-Download von aa-proxy-rs
+  (`download_handler`, Glob `/var/log/aa-proxy-*log` und `/var/log/messages`, geprüft im Quelltext 35a266d) nimmt
+  sie mit. Abruf über die App oder `http://10.0.0.1/download`. Fehlt `/data/ml-debug`, entfernt sich das Skript.
+- Mehr Ausgaben: `loglevel=8 initcall_debug`, `CONFIG_DYNAMIC_DEBUG`, `CONFIG_BRCMDBG` mit brcmfmac `debug=0x4` und
+  dyndbg `func __brcmf_dbg` (`__brcmf_dbg` gibt nur per `pr_debug` aus, ohne dyndbg bliebe es stumm), btbcm/hci_bcm.c
+  per dyndbg.
+- Tests: `tests/ml-debuglog-test.sh` 22/22 (busybox sh, dash), uboot-script 8/8, ab-rollback-sim 26/26.
+- Release-Bau: `build-dongle-mainline.yml` release=ja nummer=2, Run 48635531543.
+
 ### 10.6 Offen
 
+- **ML-2-Gerätetest** (Daniel): flashen, Dongle am Strom lassen bis zum Rückfall, dann Log-Download unter 4.19
+  (aa-proxy-ml-boot<n>.log) auswerten und den BT/WLAN-Fehler unter 7.3.8 beheben.
 - **Gerätetest** (Daniel): flashen, LEDs, AA-Verbindung, dann bootdiag/sysinfo: SDIO-Takt
   (`/sys/kernel/debug/mmc1/ios`), AP-Breite (`iw dev wlan0 info`), cpufreq 1512 MHz, Temperatur.
 - **Spannung**: `regulator_summary` bei 1512 MHz gegen BSP (800 mV) vergleichen, bevor die Variante als gleichwertig gilt.
