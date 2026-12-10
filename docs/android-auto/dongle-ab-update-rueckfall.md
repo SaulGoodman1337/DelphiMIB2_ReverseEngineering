@@ -78,8 +78,11 @@ Kotlin-Teil nicht kompiliert (Prüfbau aus der Sitzung gesperrt).
   Hänger **vor** S01 ohne Panik deckt seit buildroot `36442aa` das Startskript ab (liegt im Slot, übernommen vom
   Mainline-Board cb1cef6): nur bei `upgrade_available=1` schaltet boot.scr den dw_wdt ein (`mw.l` TORR 0xff, CRR 0x76,
   CR 1, ≈21 s bei 100 MHz pclk) und setzt `watchdog.handle_boot_enabled=0` (4.19 kennt `watchdog.open_timeout` nicht;
-  so füttert der Kernel den laufenden Watchdog nicht, bis ab-boot `/dev/watchdog` öffnet). Ungeprüft: pclk/Timeout am
-  Gerät. Fehlerfall: jeder Probestart setzt zurück und fällt auf den alten Slot (sicher, aber Update geht dann nie).
+  so füttert der Kernel den laufenden Watchdog nicht, bis ab-boot `/dev/watchdog` öffnet). Rand: von `mw.l CR=1` bis ab-boot
+  `/dev/watchdog` öffnet (Kernel laden, Boot, overlay_init, S01) muss unter dem Timeout bleiben (≈21 s bei 100 MHz,
+  43 s bei 50 MHz); laut Boot-Thread liegt S01 bei wenigen Sekunden (bootdiag misst es). overlay_init hängt /data
+  mit busybox mount ein, ohne fsck. Ein ausnahmsweise langsamer guter Start kostet höchstens einen der 3 Versuche.
+  Ungeprüft: pclk/Timeout am Gerät. Fehlerfall: jeder Probestart setzt zurück und fällt auf den alten Slot (sicher, aber Update geht dann nie).
 - boot.cmd liegt **im Slot** (`/boot/boot.scr`), also kann ein Mainline-Slot eigene Parameter mitbringen. Für den
   Mainline-Kernel nötig: `panic=5`, `rootwait=15` (ab Linux 6.5 mit Zeitlimit, danach Panik → Reset; NICHT in die
   4.19-boot.cmd, 4.19 kennt `rootwait=<s>` nicht), DTS-Alias `mmc0 = &emmc`, damit die eMMC `/dev/mmcblk0` bleibt
