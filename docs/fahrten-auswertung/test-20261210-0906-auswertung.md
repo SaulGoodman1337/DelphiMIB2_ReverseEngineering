@@ -133,6 +133,9 @@ Einordnung: **F** = Fehler, **V** = Verbesserung, **B** = Bestätigung (funktion
   (44 s ohne AA). `wifi_channel_width=0` ist 80 MHz, das am 09.12. nicht hochkam (Rückfall 20 MHz). Ohne Dongle-Log
   ist offen, welche Breite jetzt läuft. **V:** Die Dongle-Seite sollte bei Schlüsseln, die einen Neustart von
   hostapd/aa-proxy brauchen, vorher „trennt Android Auto kurz“ anzeigen. Zuständig: Dongle-Thread.
+- **Nachtrag Dongle-Thread (10.12. 09:33):** `POST /config-entry` startet in aa-proxy-rs weder hostapd noch AA neu
+  (nur `config.toml` schreiben + `AppConfig::load`), und die drei Werte standen schon so. Der 44-s-Ausfall kommt
+  daher eher nicht vom Setzen; Ursache offen bis zum Dongle-`logread` (zeigt auch die Kanalbreite).
 
 ### F9 WLAN direkt: Local-Only-Hotspot scheitert durchgehend (gemeldet)
 
@@ -170,6 +173,9 @@ zusätzlich: `btdts/` und `pers-*` nur auf Wunsch exportieren (Größe, Datensch
   10–100 ms kosten. **Die Doze-Hypothese ist für Stock-Pixel + Dongle-2 widerlegt**; Keepawake (aa-proxy-rs 0006/0009,
   `phone_keepawake_ms`) bringt nach diesen Daten keinen messbaren Gewinn, kostet aber Handy-Akku (ICMP alle 25 ms).
   Empfehlung: in Dongle-3/4 schaltbar lassen, Standard 0; M3 nur bei Bedarf.
+  Nachtrag Dongle-Thread: In Dongle-2 pingte Keepawake gar nicht (Config-Wert nicht übergeben, Fix 0009 in
+  Dongle-3). Die 6/8 ms gelten also **ohne** jeden Ping. Dongle-3 behält 25 ms für eine Gegenprobe (phone_rtt am
+  Dongle), Dongle-4 setzt per S92 v3 `phone_keepawake_ms=0`, Quickack bleibt an.
 - Die ~190 ms „Tipp → Bewegung“ entstehen auf dem Handy (App-Reaktion + Rendern + Encoder), nicht im Transport
   (6 ms) und nicht im Radio (Decoder 3,4 ms, Touch-Radioanteil 2–4 ms).
 - Transport unverändert gegenüber 09.12. (13/39 ms), also kein Effekt von Stock- gegenüber GrapheneOS-Android.
