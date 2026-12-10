@@ -42,6 +42,16 @@ Alternativ die Variable entfernen, falls der Hook nicht gebraucht wird.
 Geprüft und ausgeschlossen: Der Desktop-Commander-Rechner `optolink-splitter`
 (Proxmox-LXC, Debian 13, 6 Kerne, 15 GiB) ist **nicht** der Runner-Host (kein `/usr/local/lib/gh-jit`).
 
+### Prüflauf 2 (10.12. 14:10 MEZ, Lauf 48552951920)
+
+Daniel hat den Hook umbenannt; `job-started.sh` wird jetzt ausgeführt. Er lehnt aber jeden
+Job ab: `gh-runner-dispatch: Job abgelehnt: keine Regeln (/etc/gh-jit/policy fehlt)`.
+Der Hook (Daniels eigener Dispatcher) erwartet eine Regeldatei `/etc/gh-jit/policy` auf den
+JIT-Maschinen bzw. in deren Vorlage, die festlegt, welche Repos/Workflows/Ereignisse laufen
+dürfen. Ohne sie läuft weiterhin kein Job. Benötigt für dieses Projekt: Repo
+`SaulGoodman1337/DelphiMIB2_AppConnectPlus` (Ereignisse `push`, `workflow_dispatch`, kein
+`pull_request` aus Forks), Branches `main` und eigene Arbeitsbranches; später ggf. `buildroot`.
+
 ## 2. Ausgangswerte auf ubuntu-latest (vorher)
 
 Erfolgreiche Läufe im ACP-Repo bis 10.12. 12:00 UTC, Dauer = `updated_at − run_started_at`:
