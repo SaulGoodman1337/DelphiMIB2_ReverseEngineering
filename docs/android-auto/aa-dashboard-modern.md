@@ -53,10 +53,13 @@ Fläche unter der AA-Aktionsleiste blieb leer.
    RC (`UpdateLogic.cardLabel`, laufende Variante aus `ram/AndroidAuto.variant`), Radio, Dongle-Latenz
    (Handy-Ping p90 mit „döst“ ab 60 ms, Funk-Nachricht, USB-Schreiben, TCP-RTT, USB-Stau/Retransmits),
    OBD, GPS, App-Version, Surface (Größe/dpi) und gemessene Bildrate.
-   Einzige eigene Abfrage: `GET /latency-stats` über `DongleApi` alle 5 s, nur solange die Seite gezeichnet
-   wird (`DashDebug.seen`, endet 4 s nach dem letzten Bild) und Android Auto verbunden ist; eigene
-   Coroutine, der Renderthread wartet nie aufs Netz. `DongleApi` serialisiert, die Dongle-Seite in den Tools
-   stört sich daran nicht.
+   Dazu Dongle-Systemwerte aus `GET /sysinfo` (ab Dongle-4): CPU-Takt, CPU-Last, Temperatur, WLAN
+   (Band/Kanal/Breite), Handy-Funk (Signal, Bitraten, Retries), Text aus `DongleApi.sysLines`.
+   Kein eigener Poller: `DongleApi.latency()`/`sysinfo()` legen jede Antwort in einen gemeinsamen Stand
+   (`DongleApi.lastLatency`/`lastSysinfo`, StateFlow mit Zeitstempel und letztem Fehler), den Dongle-Seite und
+   Diagnose-Seite lesen. Die Diagnose-Seite ruft nur `refreshIfStale(12 s)` (alle 5 s geprüft, nur solange sie
+   gezeichnet wird und AA verbunden ist); läuft die Dongle-Seite live (alle 10 s), entsteht keine zusätzliche
+   Anfrage (Abstimmung mit dem Dongle-Thread 10.12.).
 7. **Kompaktansicht und Widget** im selben Stil (Icon, mitzählende Zahl, Trendpfeil).
 
 ## Prüfung ohne Auto
