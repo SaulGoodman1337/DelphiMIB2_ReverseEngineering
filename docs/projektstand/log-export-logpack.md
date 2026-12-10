@@ -45,9 +45,18 @@ sind also ≈ 1,5 MB über den Tunnel zu erwarten statt 15,7 MB. Gemessen am Rad
 
 ## Log-Begrenzung: `boot.sh`
 
-Jede `mods/log/*.log` (außer `boot.log` und `*.old.log`) über **4 MiB** wird beim Start nach `<name>.old.log`
+Jede `mods/log/*.log` (außer `boot.log` und `*.old.log`) über **1 MiB** (zuerst 4 MiB; auf 1 MiB gesenkt, weil
+`aacar.log` mit 2 MB über mehrere Tage sonst nie rotiert wäre) wird beim Start nach `<name>.old.log`
 verschoben (nur `mv`). Damit liegen höchstens laufende und vorige Sitzung auf der Karte. Innerhalb einer langen
 Sitzung kann `jitter.log` weiter wachsen (Messfahrten brauchen die ganze Sitzung); Stabil-Bau setzt `jitter=0`.
+
+## Private und große Teile nur auf Wunsch
+
+Aufschlüsselung des Exports 10.12. 09:06 (21,9 MB, [`../fahrten-auswertung/test-20261210-0906-auswertung.md`](../fahrten-auswertung/test-20261210-0906-auswertung.md) F10):
+`btdts/` 8,7 MB (40 %, SCO-Traces alter Telefonate), `pers-*` 3,2 MB (15 %, Persistenz-DBs mit BT-Kopplungsdaten),
+`jitter.log` 2,5 MB, `aacar.log` 2,0 MB, `profile.log` 0,96 MB, `aatrace.log` 0,79 MB, `aalink.log` 0,55 MB.
+Deshalb: `btdts/` und `pers-*` nur mit Häkchen „BT-Traces und Persistenz-DBs mitnehmen“ (Standard aus), Auftrag
+`pack <id> privat`, tar `--exclude=btdts --exclude=pers-*`; Einzeldatei-Rückfall überspringt sie ebenso.
 
 ## App-Seite (1.0.52, gesammelt)
 
