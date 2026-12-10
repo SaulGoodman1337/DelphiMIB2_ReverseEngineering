@@ -64,7 +64,11 @@ antippt) oder aus `VzeAutoService` (nur mit MX+/VZE scharf). Die AA-Sitzung zu b
 Fix `link/LimitAuto.kt`: Start bei AA verbunden (CarConnection/Rückverbindung), Nachprüfung alle 5 s, Stopp mit der
 AA-Verbindung (außer VZE automatisch läuft). Start aus dem Hintergrund braucht Akku-Optimierung aus
 (Ausnahme der FGS-Startsperre ab Android 12), GPS im Hintergrund Standort „Immer erlauben“; die Startseite zeigt
-dafür zwei Knöpfe, „Jetzt starten“ entfällt.
+dafür Knöpfe, „Jetzt starten“ entfällt. Nachtrag 10.12. 09:22 (Daniel): `ui/LimitPrereq.kt` prüft Standort genau,
+„Immer erlauben“ (ACCESS_BACKGROUND_LOCATION), Akku-Optimierung, Benachrichtigungen (API 33+) und zeigt fehlende
+Punkte als Hinweis oben auf der Startseite; Knöpfe: Laufzeitdialog, Hintergrund-Standort über die Laufzeitanfrage
+(Android 11+ öffnet damit die Standort-Seite der App, Rückfall App-Details), ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+Benachrichtigungen per Dialog bzw. ACTION_APP_NOTIFICATION_SETTINGS. Neu geprüft bei ON_RESUME und alle 2 s.
 
 ### 2.4 Fahrzeug-Tab „Warte auf Werte … aasetup nötig“ trotz SD-76
 
