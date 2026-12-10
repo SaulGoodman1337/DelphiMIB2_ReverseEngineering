@@ -89,7 +89,7 @@ retten. Der swupdate-Server ist unabhängig vom Proxy und kostet nur ein paar hu
 **Android-Seite:**
 - Das Handy öffnet das AA-Wireless-RFCOMM zum Server-Profil des Dongles, sobald Bluetooth steht und es das Gerät als Auto/Dongle einstuft.
 - Laut open-android-auto `wireless-bluetooth-setup.md` braucht ein Head-Unit dafür HFP.
-- Dass Dongles über den Namen „AndroidAuto-“ erkannt werden, ist der Befund des aawgd-Autors. Im Gearhead-Code nicht verifiziert: APK-Quellen sind aus der Cloud gesperrt (403). Prüfung mit jadx auf Daniels Rechner möglich.
+- Die Erkennung über den Namen ist inzwischen im Gearhead-Code bestätigt (jadx auf `base.apk`, siehe §6): Phenotype-Flag `dongle_device_name_matches`, Standard „Intercooler,AndroidAuto-“, geprüft mit `name.contains(...)`.
 
 **Patch 0015 (Standard upstream aus, cs317 über S44 Tune v5 an):**
 - Prüft den eigenen Alias. Mit leerem btalias ist der Standardname `AndroidAuto-Dongle-<Seriennummer>`.
@@ -139,3 +139,51 @@ Drei getrennte PRs an aa-proxy/aa-proxy-rs, jede für sich anwendbar:
 
 Alle erst nach Gerätetest öffnen und nur auf Daniels Wort. Für unser Image ändert sich nichts: die Serie 0012–0015
 bleibt wie sie ist.
+
+## 6. Dongle-4 im Auto (10.12. abends): Kopplung hängt, Ursache Kopplungs-Agent (Patch 0030)
+
+**Befund Daniel 10.12. 19:31–19:37 (Dongle-4, App 1.0.52):**
+- dongle_mode funktioniert („hervorragend“), aber ein neu zu koppelndes Pixel bleibt bei „Wird gekoppelt…“ für
+  „AndroidAuto-Dongle-72f495“ stehen.
+- Die App meldete „aa=0“ (eigener Fehler, in App 1.0.53 behoben: `RadioFiles.push` entscheidet jetzt über `rd=1`).
+
+**Name geprüft – der Name war richtig.** Gearhead (Android Auto, `base.apk`, jadx):
+- `WirelessProjectionInGearhead__dongle_device_name_matches`, Standard `"Intercooler,AndroidAuto-"`, wird an `,`
+  getrennt, jeder Eintrag mit `name.contains(eintrag)` gegen den BT-Namen geprüft (ConnectivityEventHandlerImpl).
+  „AndroidAuto-Dongle-72f495“ enthält „AndroidAuto-“ und gilt damit als Dongle.
+- `third_party_dongle_name_regexps`, Standard Base64 `Cg1BQVdpcmVsZXNzLS4q` = Protobuf-String `AAWireless-.*`
+  (Klasse aejw). Nur Telemetrie-Einstufung `WIRELESS_THIRD_PARTY_DONGLE`, nicht nötig für die Verbindung.
+- Folge: Kein festes Namensschema über das Präfix hinaus; Groß-/Kleinschreibung von „AndroidAuto-“ muss stimmen.
+
+**Echte Ursache:**
+- In upstream aa-proxy-rs registriert nur `companion_bt::register_companion_pairing_agent` (aufgerufen aus
+  `start_companion_bt`) den Standard-Kopplungs-Agenten bei BlueZ (`RequestDefaultAgent`).
+- Patch 0012 schaltet für cs317 das Feature `companion-bt` ab, dadurch gab es **keinen Agenten** mehr.
+- BlueZ kann dann eine eingehende Kopplung mit Secure Simple Pairing (Numeric Comparison) nicht bestätigen; das
+  Handy wartet, bis es aufgibt. Schon gekoppelte Handys sind nicht betroffen, deshalb fiel das erst nach dem
+  Neukoppeln für den neuen Alias auf.
+
+**Patch 0030 (buildroot ba097f1, `external/package/aa-proxy-rs/0030-…`):**
+- Neue Datei `src/pairing_agent.rs`, `register_phone_pairing_agent(session)`: `request_default = true`;
+  RequestConfirmation und RequestAuthorization vertrauen dem Gerät (`set_trusted(true)`) und bestätigen; PIN `0000`,
+  Passkey 0 für Altgeräte; AuthorizeService erlaubt.
+- `start_companion_bt`: Ist `enable_companion_bt` aus oder das Feature nicht gebaut, wird statt des Companion-Agenten
+  dieser Agent registriert (Handle bleibt im Feld `companion_pairing_agent`, damit er nicht sofort abgemeldet wird).
+- Sicherheit: Der Agent nimmt jede Kopplung an, solange der Dongle koppelbar ist. Das entspricht dem
+  Companion-Agenten upstream (auch der bestätigt ohne Rückfrage); der Dongle hat keine Anzeige für einen Vergleichscode.
+- Geprüft: Serie 0001–0030 auf 35a266d anwendbar, `cargo check --no-default-features` ok, Lib-Tests 48 grün.
+  Nicht auf dem Gerät getestet.
+- Gebaut als **Dongle-5 (dev)** auf Daniels Auftrag 10.12. 19:44 (Lauf 48632162903).
+
+**Notbehelf ohne neues Image** (SSH `root@10.0.0.1`):
+`bluetoothctl` → `agent on`, `default-agent`, dann am Handy koppeln.
+
+**Rückweg Dongle-3 mit Dongle-4-Einstellungen:** Tune v5 hat `dongle_mode = true` in `/etc/aa-proxy-rs/config.toml`
+geschrieben (liegt auf /data, gilt für beide Slots). Dongle-3 hat noch die fehlerhafte Namensprüfung (ce57609) und
+stößt das Handy nie an → Radio meldet „Unable to connect“. Abhilfe: `dongle_mode = false` setzen, alte Kopplung auf
+Dongle und Handy löschen, neu koppeln. Nach dem Wechsel auf Dongle-5 bleibt `dongle_mode` dann aus, bis es in der
+Einstellungsseite/App wieder eingeschaltet wird (Tune-v5-Marker ist schon gesetzt).
+
+**Lehre:** Beim Abschalten eines Moduls per Feature prüfen, welche Nebenwirkungen es für andere Pfade hatte
+(hier: einziger Registrierer des BlueZ-Agenten). Für die Upstream-PR 2 (Feature-Schalter) gehört 0030 dazu.
+
