@@ -33,8 +33,10 @@ Fix `link/HookStatus.kt`: Tunnel offen, wenn `aa=1` **oder** das Radio in dersel
 letzten 20 s geantwortet hat (`brx` oder `hu` gestiegen). Ist es länger als 8 s still und hat das Radio den
 Klartextkanal in dieser Sitzung bestätigt (`pr=1`, beim WASM-Hook ohne `pl` immer), fragt die Statusfrage aktiv
 `RadioFiles.info(2500)` (höchstens alle 10 s). Neue Sitzung (`ss` geändert) verwirft alte Antworten.
-Hinweis für den Dongle-Thread: Ein eigenes Feld für `session && ready` in der Statuszeile würde die aktive Prüfung
-ersparen (`pr` wird bei `session_end` nicht zurückgesetzt).
+Nachtrag 10.12.: Der Dongle-Thread hat Patch 0010 für Dongle-4 vorgemerkt (buildroot f86f7cd): letztes Feld
+`rd=1`, solange eine Sitzung läuft und bereit ist, und `pr` wird bei `session_end` auf 0 gesetzt. Die App wertet
+`rd` aus, wenn es da ist (entscheidet dann allein, keine aktive Prüfung); fehlt es (Dongle-2/3), gilt die
+brx/hu-Logik. Test `ConnSyncTest.dongleReadyField`.
 
 ### 2.2 Verbindungsschleife
 
