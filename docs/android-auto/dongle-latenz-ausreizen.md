@@ -330,3 +330,9 @@ M2 mit Keepalive aus geplant; die Wärme zeigt sich am 30-fps-Anteil zwischen M2
   Touch→Antwortbild entstehen im Handy (Rendern/Encoder). Folge: S92 Tune v3 setzt `phone_keepawake_ms = 0`
   (buildroot main 6a4ad76), App-Profil „Maximal“ ebenfalls 0; Dongle-3 behält 25 ms für eine Gegenprobe
   (phone_rtt am Dongle). Gesammelt für Dongle-4: 0010 plain_link `rd=`/pr-Reset, Tune v3.
+- **GET /sysinfo (0011, 10.12., Daniels Wunsch „in Dev immer sehen“):** CPU-Takt cur/max/HW-max, Governor,
+  Regler-Spannungen (`/sys/class/regulator/*/microvolts`), CPU-Last gesamt (`/proc/stat`-Delta) und von
+  aa-proxy-rs (`/proc/self/stat`), Thermalzonen, RAM, Laufzeit, cpuidle-Zustände, `dhd_idletime`, WLAN per
+  `iw dev <iface> info` / `station dump` (Band, Kanal, tatsächliche Breite, Signal, Bitraten, Retries).
+  App 1.0.52 zeigt das; im Dev-Kanal automatisch beim AA-Start und live alle 10 s. Patchnummern 0012–0015
+  reserviert der Thread für Cargo-Feature-Schalter (media/overlay/companion-bt/web-ui).
