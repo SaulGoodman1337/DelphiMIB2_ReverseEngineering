@@ -117,6 +117,9 @@ Kurz: **messbar kaum.** Begründung mit den Messwerten von Dongle-2/-3 (siehe
   SCHED_FIFO (`S11wlanprio`, §3). Ob das sichtbar wird, zeigen `latency_stats` im Vergleich `WLAN_RTPRIO=0`
   gegen 50.
 
+Nachtrag 10.12. (Daniel: „erstmal auf 4.19 BSP bleiben“, Mainline separat prüfen): Prüfung von Linux 7.3.8
+samt Patch-Liste in [dongle-kernel-mainline.md](dongle-kernel-mainline.md).
+
 ### Empfehlung
 
 🟢 Bei A bleiben und ausreizen (§3 umgesetzt, §4 nach Messung). 🟡 C nur als getrennter Versuchszweig,
