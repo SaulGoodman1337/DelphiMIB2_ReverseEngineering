@@ -291,6 +291,26 @@ Das holen wir uns nach dem a/b Switch und debuggen“, buildroot main 8e034cd, A
 - Tests: `tests/ml-debuglog-test.sh` 22/22 (busybox sh, dash), uboot-script 8/8, ab-rollback-sim 26/26.
 - Release **dongle-ml-2-20261211** (Kanal dev, Run 48668745777 aus ACP 1847dd5 / buildroot 8e034cd, SWU-SHA-256 521258e4…, 34.180.608 B). Inhalt geprüft: S00ml-debuglog, S03ml-import, ml-snapshot, /etc/default/ml-debug, boot.scr mit `loglevel=8 initcall_debug log_buf_len=1M`, brcmfmac.ko mit Parameter `debug` und `__dyndbg`. Erster Lauf 48635531543 um 20:30 UTC manuell abgebrochen (Ursache offen), zweiter scheiterte an einer falschen Commit-ID.
 
+### 10.5e /data nach Mainline-Lauf unter 4.19 nicht mehr einhängbar (11.12.2026)
+
+Der Befund stammt aus dem Thread „Bild- und Tonaussetzer 11.12.“. Unter 4.19 hängt `/data` (mmcblk0p3) nicht mehr ein,
+weil im Superblock das ro_compat-Merkmal 0x10000 (`ORPHAN_PRESENT`) steht. Ursache: buildroot erzeugt `userdata.ext4`
+(genimage, `use-mke2fs`) und das rootfs mit host-e2fsprogs 1.47.x, und dessen mke2fs schaltet `orphan_file` standardmäßig
+ein (`dumpe2fs` am ML-2-rootfs: `orphan_file metadata_csum_seed …`). Kernel ab 5.15 setzt `ORPHAN_PRESENT`, solange
+gelöschte, aber noch offene Dateien existieren, und löscht es nur beim sauberen Aushängen. Nach Stromverlust, Watchdog-Reset
+oder `reboot -f` durch ab-boot bleibt es stehen. 4.19 kennt 0x10000 nicht und verweigert den rw-Mount („unsupported optional
+features“). Read-only geht, weil ein unbekanntes ro_compat-Merkmal nur den Schreibzugriff sperrt. overlay_init legt die
+`/etc`- und `/var`-Overlays dann auf das rootfs, und die Einstellungen in `/data` liegen brach.
+
+- Logs holen ohne Reparatur: per SSH `mount -o ro /dev/mmcblk0p3 /tmp/d` (notfalls `ro,noload`), die boot-*-Ordner nach
+  `/var/log/aa-proxy-ml-boot<n>.log` kopieren, danach Log-Download.
+- Fix (buildroot main b7ec058, für Dongle-6 und ML-3): `/usr/sbin/userdata-fsfix` aus overlay_init vor dem Mount. Hat
+  userdata `orphan_file`/`orphan_present`, läuft `e2fsck -fy` (verarbeitet die Orphan-Datei, löscht ORPHAN_PRESENT) und
+  danach `tune2fs -O ^orphan_file`. Sonst kostet es nur ein `tune2fs -l`. `/proc` wird dafür kurz eingehängt, weil overlay_init
+  als init läuft. Dazu `BR2_PACKAGE_E2FSPROGS=y`, rootfs `-O ^64bit,^orphan_file`, genimage userdata `-O ^orphan_file`.
+  Hosttest `external/board/aaw1-cs317/tests/userdata-fsfix-test.sh` 8/8. Ohne das Merkmal nutzt auch Kernel 7 die klassische
+  Orphan-Liste im Superblock, die 4.19 versteht.
+
 ### 10.6 Offen
 
 - **ML-2-Gerätetest** (Daniel): flashen, Dongle am Strom lassen bis zum Rückfall, dann Log-Download unter 4.19
