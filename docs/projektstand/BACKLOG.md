@@ -155,3 +155,14 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 | Patchnummern: 0012–0015 Feature-Schalter (Abspeck-Thread), 0016+ Dongle-Latenz, 0020–0022 Boot-Thread | Dongle-Image pflegen | Absprache steht |
 | Latenz-Gesamtkette (Fable-Befund: Doze widerlegt, 75 ms im Handy) | Dongle-Image pflegen | Messung ausstehend |
 | Offene Fragen an Daniel zu App ↔ Radio ohne MITM: nächsten APK-Bau anordnen; Pixel-Hotspot einrichten (festes Netz, „Kompatibilität erweitern“, Auto-Abschaltung aus) | offen, Freigabe Daniel | `docs/android-auto/app-radio-ohne-mitm.md` | Owner: SD-Paket, Radio und App pflegen |
+
+## Offene Punkte: SD-Paket, Radio und App (Owner „SD-Paket, Radio und App pflegen“, Stand 11.12.)
+
+Übergabe aus dem Thread „Paketversion eindeutig anzeigen“ (07.12.), der damit geschlossen wird.
+
+| Punkt | Owner | Status / Frage an Daniel |
+|---|---|---|
+| SD-64 (`sd-64-20261207`, RC58-AA7C + RC57) am Radio testen: Anzeige „Paketstand SD-64 · AA-Variante“ in boot.log, GEM und App; flash.log mit Einspielen, „Probelauf Start N“, Bestätigung | SD-Paket, Radio und App pflegen | Daniel: Test ausstehend |
+| app-v1.0.40 (Kartenanzeige Paketstand/AA-Variante, flash.log-Zeilen bei Upload/Bestätigen/Rückfall) testen | SD-Paket, Radio und App pflegen | Daniel: Test ausstehend |
+| Release-Dateiname `mib2-sd-sd-64-20261207.zip` (doppeltes sd-) bei SD-64 belassen; ab dem nächsten Bau `mib2-sd-<tag>.zip` (d27d801) | SD-Paket, Radio und App pflegen | erledigt im Code, kein Test nötig |
+| Nächster SD-Bau (SD-65) nur auf Daniels Anweisung | SD-Paket, Radio und App pflegen | Daniel entscheidet über den Zeitpunkt |
