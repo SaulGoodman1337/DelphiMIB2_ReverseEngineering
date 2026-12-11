@@ -253,3 +253,24 @@ oder Handy aus der Geräteliste), ein anderes Verfahren gewählt wird. Belegt is
 Numeric Comparison: Handy zeigt Code und „Koppeln“, der Dongle bestätigt in `RequestConfirmation` selbst und setzt
 das Gerät auf vertraut. Alte Geräte mit Legacy-PIN (vor BT 2.1) koppeln damit nicht mehr; ohne Belang für Android.
 Serie 0001–0032 auf 35a266d gebaut, Lib-Tests 49/49. Nicht auf dem Gerät getestet. Für Dongle-6 gesammelt.
+
+## 9. 2,4 GHz komplett aus, nur 5 GHz (Daniel 11.12. 10:31, Patch 0033)
+
+**Anlass:** Die Laggs auf der Fahrt kamen von der Bluetooth/WLAN-Koexistenz auf 2,4 GHz (Dongle-5 lief wegen nicht
+eingehängtem /data auf Kanal 6). `bluetoothctl power off` am Dongle ließ sie sofort verschwinden (Daniel 10:31).
+Daniel: 2,4 GHz im Dongle-WLAN komplett abschalten, immer 5 GHz erzwingen, Option auch aus Web-UI/App entfernen.
+
+**Umsetzung (buildroot 71de24e, Dongle-6, nicht gebaut):**
+- Cargo-Feature `five-ghz-only` (upstream aus, cs317 an; Patch 0033). `AppConfig::normalize_wifi()` wird beim Laden
+  und bei jedem Config-Update über die Web-API angewandt: `band = "5"`, `channel` nur 36..=165 (sonst 36),
+  `wifi_version` 1 und 3 (nur 2,4 GHz) werden 5. Keine Erkennung, kein Rückfall. Das Schema (`/config-data`,
+  Einstellungsseite) bietet `band` nicht mehr an; `channel` bleibt (nur 5-GHz-Kanäle wirken). Die App hat das
+  Band nie als Schalter (`DongleApi.EDITABLE` ohne band).
+- `hostapd-start` v4: Scheitern 80/40/20 MHz, wird die Folge bis zu 10 Mal im Abstand von 3 s wiederholt
+  (`HOSTAPD_RETRIES`/`HOSTAPD_RETRY_SLEEP`), erst danach `/run/ap-failed`. Es wird nie auf 2,4 GHz gewechselt;
+  aa-proxy-rs hält die WifiStartRequest wie bisher bis zu 15 s zurück und schickt sie dann trotzdem.
+- Geprüft: Serie 0001–0033 auf 35a266d baut mit `five-ghz-only`; Lib-Tests mit und ohne Feature 50/50;
+  `tests/hostapd-retry-test.sh` 6/6 (sofort, nach 3 und 5 Fehlstarts, nie, immer `hw_mode=a`);
+  tune-v7-, ab-boot- und userdata-fsfix-Test grün. Nicht auf dem Gerät getestet.
+- Bekannte Grenze: Kommt 5 GHz dauerhaft nicht hoch (z. B. WLAN-Firmware), gibt es nach 10 Versuchen (≈ 40 s) kein
+  Dongle-WLAN. Gewollt, damit der Dongle nicht still auf 2,4 GHz mit Bluetooth-Störungen läuft.
