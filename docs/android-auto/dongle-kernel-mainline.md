@@ -311,6 +311,29 @@ features“). Read-only geht, weil ein unbekanntes ro_compat-Merkmal nur den Sch
   Hosttest `external/board/aaw1-cs317/tests/userdata-fsfix-test.sh` 8/8. Ohne das Merkmal nutzt auch Kernel 7 die klassische
   Orphan-Liste im Superblock, die 4.19 versteht.
 
+### 10.5f Auswertung ML-2-Fehlstart (11.12.2026, Logs im privaten Repo `logs/ml2-20261211-0831/`)
+
+Daniels Archiv (SSH-Sammlung auf dem laufenden Dongle-5) enthält `ab-history.log` (von der ro-gemounteten
+Partition p3) und die 4.19-Logs (`dmesg`, `messages`, `aa-proxy-rs.log`, `bootdiag`). **Das Verzeichnis
+`/data/ml-debug/` fehlt im Archiv**, und es gibt auch keine `aa-proxy-ml-boot<n>.log`. Der Bootfehler selbst ist damit
+noch nicht sichtbar. Aus `ab-history.log` (Uhr 1970, ab-boot ohne RTC) folgt:
+
+1. Slot 2 (Dongle-4/5, 4.19) war bestätigt (Probestart, „bestätigt nach 9 s“).
+2. ML-2 auf Slot 1, Start 1, `bootcount=1/3`: ab-boot läuft (Userspace erreicht S01), aber nach der Frist von 90 s
+   steht dort **„aa-proxy-rs läuft nicht“**, dann `reboot -f`. Es ist also nicht die BT-Sperre in aa-proxy-rs: der Prozess ist gar nicht
+   vorhanden (nie gestartet, nach dem Start abgestürzt, oder ein Init-Skript vor S45aa-proxy-rs hängt). Das ändert den
+   Hauptverdacht aus ML-1 („hängt in `bluetooth::init`“). Der Kandidat ist jetzt ein blockierendes Init-Skript vor S45, vor allem
+   `S10brcm_patchram` (`modprobe btbcm/hci_uart` im Vordergrund; die Serdev-Probe von hci_bcm kann dort hängen) oder
+   `S39cfg-prepare` (`aa-proxy-rs --generate-system-config`, synchron), oder ein sofortiger Absturz von aa-proxy-rs unter 7.3.8.
+3. Start 2 und 3 (`bootcount=2/3`, `3/3`, `up=1s`): kein Fehlereintrag. Sie endeten vor Ablauf der 90 s (Watchdog-Reset oder Stecker).
+4. Danach U-Boot-Rückfall auf Slot 2. Der Rückfalleintrag („Rückfall: Slot 1 startete nicht“) fehlt, weil 4.19 `/data`
+   nicht schreibbar einhängen kann (Merkmal 0x10000, §10.5e), `dmesg` Zeile 370/372 „couldn't mount RDWR because of unsupported optional features (10000)“.
+5. Beim ro-Mount von Daniel (Uptime 1036 s) hat 4.19 das Journal von p3 abgespielt (`recovery complete`). Das ist normal und schadet nicht.
+
+Offen: Inhalt von `/data/ml-debug/` (erwartet: `n`, `boot-1..3` mit `kmsg.log`, `snap-*.txt`, `snap-fail.txt`). Fehlt das Verzeichnis
+auf p3, lief `S00ml-debuglog` nicht, dann ist `/data` im ML-Start nicht gemountet gewesen (`/data` Mount in overlay_init)
+oder es war nicht ML-2 (dongle-ml-1) aufgespielt. `userdata-fsfix` (c844ff0) mountet `/proc` und `/sys` bei Bedarf selbst.
+
 ### 10.6 Offen
 
 - **ML-2-Gerätetest** (Daniel): flashen, Dongle am Strom lassen bis zum Rückfall, dann Log-Download unter 4.19
