@@ -662,3 +662,33 @@ Quelle: Übergabe-Datei 11.12.2026 (Tunnel, Hotspot, Sound, Radio-Tab, Dashboard
 - AA+ Dashboard modern: Branch app/dashboard-modern, in 1.0.52 gesammelt, kein APK gebaut. Offen: Build nur auf Daniels Auftrag, Gerätetest.
 - Navi-Ansagen / Spotify-Pause: RC56-AA7A guidduck=1 nicht gerätegetestet. Prüfung nach Fahrt: G-Zeile mit sent=4 = behoben. Plan B guidmix.
 - Paketversion anzeigen / Update-Prüfung (App): gesammelt auf main 6a9478a, nie gebaut oder kompiliert. Offen: Kotlin-Check-Build, dann Gerätetest.
+
+## Nachträglich ergänzt auf main (11.12., aus Einzel-Backlogs übernommen)
+
+
+## Geparkt: Thread „Fahrt-Logs 05.12.“ (11.12.2026, ohne Owner bis Daniel das Thema aufgreift)
+| Thema | Stand | Offen / Frage an Daniel |
+|---|---|---|
+| Telefon-Ton (RC58 guidduck nur unsol=1, btaudio v2 ohne Hook) | im Image (SD-64), 2 Mailbox-Anrufe OK | Bestätigung mit echtem Gespräch (Mailbox ist keine gute Referenz); `mods/log/btdts/` bei Fehler mitschicken |
+| S6 Uhrabgleich (Systemuhr nach langer Standzeit 2015) | nie beantwortet, nicht gebaut | Daniel: gewünscht? (aacar schreibt Kombi-Zeit nach /ramdisk, watch.sh stellt `date` wenn Jahr < 2020) |
+| A3/A4 der App-Planung (1.0.32+) | nicht begonnen, nicht freigegeben | Daniel: Umfang und Freigabe |
+| Podcast pausiert bei Navi-Ansagen | handyseitig bewiesen (media.log ohne `A vw=`) | nur Handy: Maps „nur Warnungen“ oder Podcast-App mit Ducking; im Radio nichts machbar |
+| HMI_LAT, Rückfahrlinien-Feinschliff, Kamera-/rvcdyn-Kalibrierfoto | HMI_LAT ohne Ergebnis, Linien Richtung bestätigt | „Feinheiten später“ (Daniel 05.12.) |
+| Test aalink/RC57 Controller-Wrapper | rewraps in aalink.log sichtbar, Sitzung 2+ ungeprüft | nächste Fahrt mit zwei AA-Sitzungen: `R ctl rewrap`, `S session`, kein „unexpected message on channel 0“ |
+| Quellen/Bau | RC57/58 + btaudio v2 in ACP main (`features/aa-rc/build.sh`, bitgleich), LLVM 18 nötig | CI-Lauf mit Tag liegt beim Paket-Thread |
+| Lüftersteuerung des Radios (HKP) | **geparkt, kein Owner** (11.12.) | docs/hardware/luefter-thermik.md, tools/hkp/hkp_tables.py | Daniel will das Feature weiterhin. Lüfter wird vom HKP (78K0R) geregelt, Kurve und Override-Handler (Msg-ID 0x9E, Funktion 20) dekodiert. Offen: (1) Daniel prüft per VCDS, ob Steuergerät 5F unter Stellglieddiagnose einen Lüfter-Eintrag hat; (2) Freigabe für Lese-Diagnose mit OBDLink MX+ fehlt, bis dahin nichts an Steuergeräten; (3) Sender der Override-Nachricht und HiSIP-Zuordnung unbekannt, Funktion 6 nicht dekodiert; (4) Schwellwerte nur per Geräte-Lesezugriff (Konfigblock 6); (5) HKP-Flash nur mit ausdrücklichem OK. Therm-Logger läuft im gesamttest (Schalter THERM_LOG). Alter Branch claude/project-thread-t2qasq in Mib2DelphiAppconnect60fpsmod kann in GitHub gelöscht werden |
+## Geparkt aus Thread "Alles nach main und bauen" (11.12.2026, ohne Owner)
+
+| Thema | Stand | Offen / Frage an Daniel |
+|---|---|---|
+| Research-Übernahme aus dem Projektordner ins RE-Repo | Kandidatenliste erstellt, nichts kopiert (Daniel 06.12.: vollständig durchsuchen, Doku statt Binaries, Firmware-Binaries ausgenommen) | Neuer Owner nötig; Bericht übernommen/nicht übernommen steht aus |
+| Workflow fw-vze-weact | rot, `firmware/vze-weact` fehlt im Repo | Quellen nachziehen oder Workflow deaktivieren |
+| Gepatchte OEM-Libs ohne Quell-Kette | CarPlay CP60/libAirPlay.RX/libScreenStream.CP1 und libautoreceiver .v7/.v62 liegen als Build-Deps in `build-deps/radio-patched/` | Patch-Ketten dokumentieren/automatisieren (optional) |
+| RC-Linien-PRs #91 #90 #81 #76 #74 #69 #68, #87, #92 (alt) und mib2patch #3–#7 | warten auf Daniels OK | Schließen/mergen entscheiden |
+| Alte Branches löschen (Altrepo, ACP: build-sd-umbau, cu8e5t, hqefem, n7xiz0, w0nksa, sd-paket) | Proxy blockiert Löschen | Daniel löscht per GitHub-Oberfläche |
+| `claude/`-Branch-Umbenennung | offen | Entscheidung Daniel |
+| Branch 3xeqnv (Widget) | übersprungen, ersetzt durch myoaqe (AC+ Kompakt) | nur ablegen |
+| PC-Reste | `mib2-firmware-split\` (inkl. fs0-Dumps) und `re-push\` auf Daniels PC | von Daniel löschbar |
+| Screenshots App/AA | Platzhalter in `wiki/bilder/` im ACP-Repo | Daniel liefert Bilder |
+| Radio-Flash über Tunnel | gelöst (06.12.) | nichts |
+
