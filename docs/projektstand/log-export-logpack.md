@@ -98,3 +98,24 @@ Deshalb: `btdts/` und `pers-*` nur mit Häkchen „BT-Traces und Persistenz-DBs 
    Optionen `--exclude` kann (falls nicht: `status=fehler`, Rückfall greift, dann ohne Ausschluss packen).
 2. Dauer messen: Packen auf der Karte vs. Übertragung; falls die Karte bremst, Archiv in `/ramdisk` erwägen
    (Größe der RAM-Disk vorher prüfen).
+
+## Befund 11.12.2026: tar rc=2 „log/...: Cannot stat: Filename too long“ (SD-77, erster Gerätetest)
+
+Livelog/`logpack.log` 07:49:55 und 08:21:54: `/ffs/sbin/tar: log/...: Cannot stat: Filename too long`, dazu
+`log/gps.log` bzw. `log/jitter.log: file changed as we read it` und `Error exit delayed from previous errors`, tar rc=2.
+logpack meldete `status=fehler`, die App fiel wie vorgesehen auf Einzeldateien zurück (139 Dateien, 13,4 MB ungepackt).
+
+- **Ursache:** tar durchläuft `mods/log` selbst; readdir von fs-dos liefert dort einen Eintrag „...“, den `stat()` mit
+  ENAMETOOLONG ablehnt. Welcher FAT-Eintrag das ist, ist offen (der Einzeldatei-Rückfall überspringt Namen mit „..“,
+  deshalb taucht er in keiner Liste auf). „file changed as we read it“ ist harmlos (rc 1, laufende Logs; tar packt die
+  Länge zum Zeitpunkt von stat).
+- **Fix (ACP, gesammelt):** `logpack.sh` baut die Dateiliste selbst über ksh-Muster `log/*`, `log/*/*`, `log/*/*/*`
+  (Muster treffen keine Namen mit führendem Punkt), lässt alles außer `[A-Za-z0-9._-]` aus und übergibt die Liste per
+  `-T`. `--ignore-failed-read`, wenn das tar es kann (zur Laufzeit geprüft). tar rc 2 gilt als Erfolg mit Warnung
+  (`warnung=` im Zustand, App → `export-fehler.txt`), Fehler nur bei rc ≥ 3, gzip-Fehler oder leerer Liste.
+  Ausgelassene und versteckte Namen (`ls -a`) stehen in `logpack.log` („nicht gepackt: …“): daraus lässt sich der
+  „...“-Eintrag beim nächsten Export identifizieren.
+- Der Wächter läuft jetzt komplett auf Prio 2 (`on -p 2 ksh logpack.sh watch` in boot.sh), damit auch Dateiliste,
+  ls und awk unter AA (10–22) und HMI (6–8) liegen.
+- Nebenbefund, nicht logpack: „WLAN direkt: Radio nicht gefunden“ (Scan 0 Treffer) passt zu `wlan.log`
+  `WLAN-Adressen: ip=` (leer): das Radio war in keinem WLAN, also auch nicht im Handy-Hotspot.
