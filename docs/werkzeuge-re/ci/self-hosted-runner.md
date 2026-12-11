@@ -205,7 +205,7 @@ build-blobs (2 Jobs), gst-qnx, qnx-probe, app-apk. Rückfall von Hand: Repo-Vari
   gegen `sizes.txt` desselben Pakets prüft, ist das unkritisch; Stabil-Freigabe baut ohnehin neu.
 
 **Laufzeiten (Lauf, ohne Wartezeit), GitHub → eigener Runner:** app-apk 3,8 → 3,5 min; build-sd 1,5 → 0,7 min;
-build-blobs 2,2 → 1,3 min; gst-qnx 2,9 → 3,3 min (4 statt 4 Kerne, langsamer wegen Swap/Cache kalt); qnx-probe 0,4 → 0,1 min.
+build-blobs 2,2 → 1,3 min; gst-qnx 2,9 → 3,3 min; qnx-probe 0,4 → 0,1 min.
 **Wartezeit bis Jobstart** auf eigenen Runnern 26–340 s, wenn viele Jobs gleichzeitig kommen (nur 4 JIT-Runner,
 je Job frischer Container); auf GitHub 2 s. Fazit: Die kleinen Workflows gewinnen höchstens Sekunden bis eine halbe
 Minute Laufzeit, verlieren bei Überlast Wartezeit. Nutzen: keine GitHub-Minuten, `/cache`-Warmhaltung (Gradle, Tool-Cache).
