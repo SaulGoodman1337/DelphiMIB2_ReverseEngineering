@@ -166,3 +166,14 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 | app-v1.0.40 (Kartenanzeige Paketstand/AA-Variante, flash.log-Zeilen bei Upload/Bestätigen/Rückfall) testen | SD-Paket, Radio und App pflegen | Daniel: Test ausstehend |
 | Release-Dateiname `mib2-sd-sd-64-20261207.zip` (doppeltes sd-) bei SD-64 belassen; ab dem nächsten Bau `mib2-sd-<tag>.zip` (d27d801) | SD-Paket, Radio und App pflegen | erledigt im Code, kein Test nötig |
 | Nächster SD-Bau (SD-65) nur auf Daniels Anweisung | SD-Paket, Radio und App pflegen | Daniel entscheidet über den Zeitpunkt |
+
+## Offene Punkte Radio-Tab (Owner: SD-Paket, Radio und App pflegen; übergeben 11.12.2026)
+
+| Punkt | Status | Owner | Nächster Schritt |
+|---|---|---|---|
+| Radio-Seite Auto > Radio (ACP main a9c0ff4, App 1.0.51) | gebaut im Quellcode, Prüfbau grün, nicht gebaut als Dev, nicht am Gerät getestet | App-Thread (Dev-Bau) | Dev-Bau auf Daniels Anweisung, dann Gerätetest |
+| aaradio v4 + aaapp v7 (HMI-Jar) | auf main, nicht in Dev-SD | Paket-Thread | Mit nächster Dev-SD mitnehmen |
+| Preset umbenennen/sortieren (AmFmPresetApi, Reflection auf setName) | nur aus Bytecode belegt | Radio-Thread | Gerätetest: Name bleibt nach Neustart, Reihenfolge im VW-Menü sichtbar |
+| Sprung ins VW-Radiomenü beim Senderwechsel über die App | ungeprüft | Radio-Thread | Gerätetest mit Log hmi-ext.log |
+| Startseite Auto: Radio ist erste Seite, SOUND-Taste öffnet Sound per Index | Index-Zuordnung für SOUND-Taste noch nicht angepasst | App-Thread | Index in MainActivity für Sound prüfen |
+| Frage an Daniel: Radio als Standardseite von Auto (ja/nein) | offen | Coordinator (Auswahlkachel) | Entscheidung einholen |
