@@ -304,7 +304,7 @@ features“). Read-only geht, weil ein unbekanntes ro_compat-Merkmal nur den Sch
 
 - Logs holen ohne Reparatur: per SSH `mount -o ro /dev/mmcblk0p3 /tmp/d` (notfalls `ro,noload`), die boot-*-Ordner nach
   `/var/log/aa-proxy-ml-boot<n>.log` kopieren, danach Log-Download.
-- Fix (buildroot main b7ec058, für Dongle-6 und ML-3): `/usr/sbin/userdata-fsfix` aus overlay_init vor dem Mount. Hat
+- Fix (buildroot main 009f5f7, für Dongle-6 und ML-3): `/usr/sbin/userdata-fsfix` aus overlay_init vor dem Mount. Hat
   userdata `orphan_file`/`orphan_present`, läuft `e2fsck -fy` (verarbeitet die Orphan-Datei, löscht ORPHAN_PRESENT) und
   danach `tune2fs -O ^orphan_file`. Sonst kostet es nur ein `tune2fs -l`. `/proc` wird dafür kurz eingehängt, weil overlay_init
   als init läuft. Dazu `BR2_PACKAGE_E2FSPROGS=y`, rootfs `-O ^64bit,^orphan_file`, genimage userdata `-O ^orphan_file`.
@@ -332,7 +332,7 @@ noch nicht sichtbar. Aus `ab-history.log` (Uhr 1970, ab-boot ohne RTC) folgt:
 
 Offen: Inhalt von `/data/ml-debug/` (erwartet: `n`, `boot-1..3` mit `kmsg.log`, `snap-*.txt`, `snap-fail.txt`). Fehlt das Verzeichnis
 auf p3, lief `S00ml-debuglog` nicht, dann ist `/data` im ML-Start nicht gemountet gewesen (`/data` Mount in overlay_init)
-oder es war nicht ML-2 (dongle-ml-1) aufgespielt. `userdata-fsfix` (c844ff0) mountet `/proc` und `/sys` bei Bedarf selbst.
+oder es war nicht ML-2 (dongle-ml-1) aufgespielt. `userdata-fsfix` (69c113f) mountet `/proc` und `/sys` bei Bedarf selbst.
 
 ### 10.5g Ursache des ML-1/ML-2-Fehlstarts gefunden: `CONFIG_COMPAT_32BIT_TIME` fehlte (11.12.2026)
 
@@ -354,7 +354,7 @@ panict mit **exakt dem Bericht von Daniel** (`left: 38, right: 4`, Datei `panic_
 Mit `CONFIG_COMPAT_32BIT_TIME=y`: der Watchdog-Thread läuft, der einzige verbleibende Fehler ist ein QEMU-Artefakt
 (`127.0.0.1` ohne `lo`). BusyBox `sleep` funktioniert auch ohne die Option (anderer Aufrufpfad), darum fiel es nirgends sonst auf.
 
-**Fix (buildroot main 79ad957, ML-3, nicht gebaut):** `CONFIG_COMPAT_32BIT_TIME=y` im Fragment. `savedefconfig`
+**Fix (buildroot main 051e282, ML-3, nicht gebaut):** `CONFIG_COMPAT_32BIT_TIME=y` im Fragment. `savedefconfig`
 lässt Default-Werte weg, deshalb steht die Zeile nicht in `kernel.config`; beim Bau gilt der Default y (geprüft:
 `olddefconfig` auf die gespeicherte Datei ergibt `=y`). Zusätzlich prüft `post-build.sh` im fertigen `.config`
 COMPAT_32BIT_TIME, FUTEX, EPOLL, TIMERFD, EVENTFD, SIGNALFD und INOTIFY_USER und bricht den Bau sonst ab.
@@ -393,7 +393,7 @@ Wer die leeren Verzeichnisse während des Baus entfernt, ist nicht gefunden: kei
 Beobachter wurde nicht gestartet (50 Minuten auf Daniels Hardware, vom Berechtigungssystem nicht freigegeben). Daniels Infra-Thread
 sollte prüfen, ob auf dem Host oder in der JIT-Vorlage etwas leere Verzeichnisse unter `/cache` löscht.
 
-**Fix (buildroot main df4b915, ML-3/Dongle-6, nicht gebaut):** die sieben Mountpunkte liegen als `.empty` im
+**Fix (buildroot main 2bfee99, ML-3/Dongle-6, nicht gebaut):** die sieben Mountpunkte liegen als `.empty` im
 `board/aaw1-cs317/rootfs_overlay` (gilt für 4.19 und Mainline, der Overlay-Schritt legt sie unabhängig vom Verlust an);
 `board/aaw1-cs317/check-rootfs-mountpoints.sh` läuft in `post-image.sh` und bricht den Bau ab, wenn das fertige
 `rootfs.ext4` eines von `proc sys mnt opt media tmp root run dev dev/pts dev/shm etc var` nicht hat. Test
