@@ -199,7 +199,9 @@ device supports Android Auto.“, App ohne Tunnel. Die `config.toml` auf /data s
 gesetzt, die Config aber neu angelegt. Die Image-eigene `config.toml` (Lower-Dir des /etc-Overlays) war immer die
 upstream-Vorlage aus `generate_config` mit `legacy = true` (upstream-Commit 0964803 „enable legacy by default“).
 Wann und wodurch die Datei auf /data neu entstand (Dongle-4, ML-1 oder Dongle-3), ist nicht belegt; dafür fehlt ein
-Log-Download nach dem Vorfall. Ein config.toml-Export von Daniel existiert nicht (Export 02.12. waren nur Logs).
+Log-Download nach dem Vorfall.
+**Nachtrag 11.12. (Test-Kernel-Thread, buildroot b7ec058):** Wahrscheinliche Ursache: ML-1 (Kernel 7.3.8) hat auf userdata
+das ext4-Merkmal ORPHAN_PRESENT (orphan_file, ro_compat 0x10000) stehen lassen; 4.19 hängt /data dann nicht ein. `overlay_init` legt die Overlays trotzdem an, mit Upper-Dir auf dem Root-Dateisystem: Die Config ist die Image-Vorlage, Kopplung und Einstellungen fehlen. Fix userdata-fsfix (e2fsck/tune2fs vor dem Mount), für Dongle-6 gesammelt. Ein config.toml-Export von Daniel existiert nicht (Export 02.12. waren nur Logs).
 
 **Technik legacy:** `legacy = true` schaltet vor das Accessory-Gadget eine MTP-Vorstufe (`run_mtp_stage`,
 VID 18d1/PID 4ee1). Der MIB2 kommt damit nicht klar. `usb_gadget_require_accessory_start` wird im Code nur
