@@ -192,3 +192,17 @@ Quelle: Thread „Golf-7-Steuergerät-Firmware sortieren und entschlüsseln“ (
 | Lenkhilfe 3Q0909144J: VCDS-Kennung „505“ ungeklärt | geparkt | README „Hinweise zur Zuordnung“ | Nicht in ODX-HW-Liste; ungeprüft |
 | Gateway Originaldatensatz V03935232TG 0001 fehlt | geparkt | README „Datensätze“ | Beschaffen, falls gebraucht |
 | Neuerer VCDS-Scan | offen (Frage an Daniel) | Scan 23.11.2026 ist der neueste gefundene | Daniel fragen, ob ein neuerer Scan existiert; Ordner `Fahrzeuge\Golf 7 GTD\VCDS` ist leer |
+
+## Offene Punkte mit Owner: VZE-Schild im Kombi (Stand 11.12.)
+
+| Punkt | Owner | Status / Frage an Daniel |
+|---|---|---|
+| Weg-Entscheidung: Emulator (WeAct-Responder, Empfehlung) oder Original-VZE-Kamera nachrüsten (500–1500 €) | VZE-Schild im Kombi pflegen | offen, Frage an Daniel (Entscheidungskarte zurückgezogen, nicht beantwortet) · `docs/kombi-vze-mfa/mfa-vze-schild-wege-stufenplan.md` |
+| Stufe 0: Auto-Scan Steuergerät 17 (Teilenummer, SW, lange Codierung, Anpassungskanäle) und 19 (Teilenummer, Verbauliste) | VZE-Schild im Kombi pflegen | offen, Daniel liefert Scan |
+| Stufe 0: Foto PR-Nummern-Aufkleber (Serviceheft oder Reserveradmulde) und Scheibe hinter dem Innenspiegel (Kamerafenster/Halter?) | VZE-Schild im Kombi pflegen | offen, Daniel liefert Fotos |
+| Diagnosewerkzeug: VCDS, OBDeleven, Carista oder keins? | VZE-Schild im Kombi pflegen | offen, Frage an Daniel |
+| Selbsteinbau oder Werkstatt (Verkleidung ab, zwei Leitungen am Kombi-CAN, Abschlusswiderstand) | VZE-Schild im Kombi pflegen | offen, Frage an Daniel |
+| Stufe 1: Kombi-Probe, VZE per Codierung einschalten (Codierung vorher sichern), Menüpunkt prüfen | VZE-Schild im Kombi pflegen | wartet auf Stufe 0 und Daniels Freigabe |
+| Stufe 2: Mitschnitt einer gebrauchten VZE-Kamera am Labornetzteil (CANable, Nur-Hören): CAN-ID bzw. BAP-Kennung, Botschaftsaufbau, CRC/Zähler | VZE-Schild im Kombi pflegen | offen, Kamera noch nicht beschafft |
+| Dekompilate DSI-TSD und VZEHandling (javap, Schildcode-Vokabular, 93 TSDSIGN-Codes) | VZE-Schild im Kombi pflegen | erledigt auf main (06.12.), `docs/kombi-vze-mfa/dekompilate-dsi-tsd/`. Offen: Kamera-Botschaft und Mapping-Tabelle (`getVzeMappingDescription`) nicht belegt, braucht Stufe 2 |
+| Teilenummern Golf-7-Frontkamera Vor-Facelift (5Q0/3Q0, Index mit VZE) und Pins Extended-CAN am Gateway (Vor-Facelift nicht verifiziert) | VZE-Schild im Kombi pflegen | offen, nur Facelift-Angaben aus fededim-Anleitung belegt, Notiz fehlt im Repo |
