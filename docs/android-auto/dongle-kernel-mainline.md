@@ -334,6 +334,39 @@ Offen: Inhalt von `/data/ml-debug/` (erwartet: `n`, `boot-1..3` mit `kmsg.log`, 
 auf p3, lief `S00ml-debuglog` nicht, dann ist `/data` im ML-Start nicht gemountet gewesen (`/data` Mount in overlay_init)
 oder es war nicht ML-2 (dongle-ml-1) aufgespielt. `userdata-fsfix` (c844ff0) mountet `/proc` und `/sys` bei Bedarf selbst.
 
+### 10.5g Ursache des ML-1/ML-2-Fehlstarts gefunden: `CONFIG_COMPAT_32BIT_TIME` fehlte (11.12.2026)
+
+Die zwei Panic-Berichte aus `/data/aa-proxy-rs/crashes` (Daniel, 11.12. 08:38) lauten identisch:
+`thread 'aa-proxy-watchdog'`, `library/std/src/sys/pal/unix/thread.rs:266`, `assertion left == right failed, left: 38, right: 4`.
+`std::thread::sleep` ruft glibc `nanosleep()` auf und erwartet bei einem Fehler `EINTR` (4). Der Kernel lieferte
+`ENOSYS` (38). Der Watchdog-Thread von aa-proxy-rs schläft als Erstes 2 s und stirbt damit ~3 s nach dem Start. Der
+Panic-Handler beendet den ganzen Prozess, aa-proxy-rs ist weg („aa-proxy-rs läuft nicht“ in `ab-history.log`), und
+ab-boot startet nach 90 s neu.
+
+**Ursache:** `kernel.config` entsteht aus `allnoconfig` + Fragment. `allnoconfig` beantwortet jede Bool-Option mit n,
+auch `COMPAT_32BIT_TIME` („default !64BIT || COMPAT“, arch/Kconfig). Ohne sie fehlen auf ARM32 die `*_time32`-Syscalls
+(nanosleep, clock_gettime, futex, ppoll, select, …). Das Userland (glibc 2.41, aa-proxy-rs) nutzt sie weiter.
+Das Fragment hatte `# CONFIG_COMPAT_32BIT_TIME is not set` im `kernel.config` stehen lassen.
+
+**Beleg (QEMU, 11.12.):** Kernel 7.3.8 `vexpress_defconfig` + ARCH_VIRT + virtio-blk, `qemu-system-arm -M virt -cpu cortex-a15`,
+Rootfs aus `dongle-ml-2` (200 MiB auf 256 MiB gestreckt), `init=/bin/sh`. Ohne die Option: `aa-proxy-rs --web-only`
+panict mit **exakt dem Bericht von Daniel** (`left: 38, right: 4`, Datei `panic_…_threadThreadId(4).txt`).
+Mit `CONFIG_COMPAT_32BIT_TIME=y`: der Watchdog-Thread läuft, der einzige verbleibende Fehler ist ein QEMU-Artefakt
+(`127.0.0.1` ohne `lo`). BusyBox `sleep` funktioniert auch ohne die Option (anderer Aufrufpfad), darum fiel es nirgends sonst auf.
+
+**Fix (buildroot main 79ad957, ML-3, nicht gebaut):** `CONFIG_COMPAT_32BIT_TIME=y` im Fragment. `savedefconfig`
+lässt Default-Werte weg, deshalb steht die Zeile nicht in `kernel.config`; beim Bau gilt der Default y (geprüft:
+`olddefconfig` auf die gespeicherte Datei ergibt `=y`). Zusätzlich prüft `post-build.sh` im fertigen `.config`
+COMPAT_32BIT_TIME, FUTEX, EPOLL, TIMERFD, EVENTFD, SIGNALFD und INOTIFY_USER und bricht den Bau sonst ab.
+Weitere `allnoconfig`-Lücken: Abgleich der Default-Optionen (`olddefconfig` ohne Vorgabe) gegen unsere Config für
+init/, kernel/, mm/, fs/, net/, arch/arm/, lib/ ergibt außer dieser Option nichts, was das Userland braucht
+(Rest: Tracing, Ftrace, SWAP, SECCOMP, KEYS, Namespaces, PM_SLEEP, KEXEC u. ä.).
+
+**Noch offen:** Warum auf p3 kein `ml-debug` liegt. In QEMU legt `S00ml-debuglog` aus dem ML-2-Rootfs
+`/data/ml-debug/boot-1/{info.txt,kmsg.log}` korrekt an. Läuft ML-2 auf Slot 1, müsste der Ordner existieren, die
+wahrscheinlichste Erklärung ist daher, dass `dongle-ml-1` auf Slot 1 liegt (Prüfung: `/tmp/s/etc/image-version`
+nach ro-Mount von `/dev/mmcblk0p1`).
+
 ### 10.6 Offen
 
 - **ML-2-Gerätetest** (Daniel): flashen, Dongle am Strom lassen bis zum Rückfall, dann Log-Download unter 4.19
