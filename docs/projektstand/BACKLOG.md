@@ -178,3 +178,17 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 | Sprung ins VW-Radiomenü beim Senderwechsel über die App | ungeprüft | Radio-Thread | Gerätetest mit Log hmi-ext.log |
 | Startseite Auto: Radio ist erste Seite, SOUND-Taste öffnet Sound per Index | Index-Zuordnung für SOUND-Taste noch nicht angepasst | App-Thread | Index in MainActivity für Sound prüfen |
 | Frage an Daniel: Radio als Standardseite von Auto (ja/nein) | offen | Coordinator (Auswahlkachel) | Entscheidung einholen |
+
+## G. Geparkt (Reorganisation 11.12., ohne Owner, bis Daniel das Thema wieder aufgreift)
+
+Quelle: Thread „Golf-7-Steuergerät-Firmware sortieren und entschlüsseln“ (06.–07.12.), Repo [Golf7GTD_Steuerger-te_Firmwarefiles](https://github.com/SaulGoodman1337/Golf7GTD_Steuerger-te_Firmwarefiles), Submodul `steuergeraete-firmware/` in AppConnect+.
+
+| Thema | Status | Verweis | Nächster Schritt |
+|---|---|---|---|
+| Motor 04L906026BS 7611: Flash-Blöcke Methode AA (LZSS + AES-128?) | geparkt | `entschluesselt/01_*/…/*_roh_verschluesselt.bin`, README „Nachsuche“ | Kein öffentliches Verfahren, alle 14 bekannten AES-Schlüssel getestet ohne Treffer. Nur über Auslesen des Bootloaders (Schlüssel dort) möglich. Offene Frage an Daniel: Ist ein Bench-/Bootmodus-Auslesen des Motorsteuergeräts machbar? |
+| Kombi 5G1920757A: Blöcke Methoden 11/01 (Continental?) | geparkt | `entschluesselt/17_*/…`, README „Nachsuche“ | Wie Motor. Offen: Welches Tool hat Daniel im Kopf (er sagte „es gibt eins“)? Antwort abwarten |
+| Kombi-Stand 6420 (im Auto) fehlt | geparkt | Firmware nur 6430 vorhanden | Nur bei Bedarf beschaffen |
+| Firmware fehlt für 08, 15, 16, 20, 47, 5F (Discover Media 3Q0035864A), A9, C0 | geparkt | Scan 23.11.2026, README | Beschaffung nur auf Daniels Wunsch |
+| Lenkhilfe 3Q0909144J: VCDS-Kennung „505“ ungeklärt | geparkt | README „Hinweise zur Zuordnung“ | Nicht in ODX-HW-Liste; ungeprüft |
+| Gateway Originaldatensatz V03935232TG 0001 fehlt | geparkt | README „Datensätze“ | Beschaffen, falls gebraucht |
+| Neuerer VCDS-Scan | offen (Frage an Daniel) | Scan 23.11.2026 ist der neueste gefundene | Daniel fragen, ob ein neuerer Scan existiert; Ordner `Fahrzeuge\Golf 7 GTD\VCDS` ist leer |
