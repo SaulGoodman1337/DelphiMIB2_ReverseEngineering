@@ -140,3 +140,15 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 | Funktionsatlas, Bibliotheken | offen | #6, #7 | – |
 | Release-Kandidaten reproduzierbar | offen | #24 | nach Merge der Branches |
 | Steuergeräte-Firmware Golf 7 GTD sortiert und entschlüsselt (06.12.) | erledigt, Reste offen | Repo [Golf7GTD_Steuerger-te_Firmwarefiles](https://github.com/SaulGoodman1337/Golf7GTD_Steuerger-te_Firmwarefiles), Submodul `steuergeraete-firmware/` in AppConnect+ | Offen: Motor 04L906026BS (Methode AA = LZSS+AES) und Kombi 5G1920757A (Methoden 11/01) bleiben verschlüsselt; Nachsuche 07.12.: kein öffentliches Verfahren, alle 14 bekannten VW_Flash-AES-Schlüssel und EDC17-XOR (nur für A1) getestet; nächster Schritt nur über Bootloader-Auslesen der Geräte (Schlüssel im Bootloader); Firmware fehlt für 08, 15, 16, 20, 47, A9, C0 und Kombi-Stand 6420; Original-Datensatz Gateway V03935232TG fehlt |
+
+## Offene Punkte mit Owner (Dongle-Latenz, Stand 11.12.)
+
+| Punkt | Owner | Status / Frage an Daniel |
+|---|---|---|
+| Dongle-3 (dongle-3-20261210, 0d111fa1) flashen, nach der Fahrt `logread` ziehen: Kanalbreite (`hostapd-start`), AA-Abbruch 08:39:46 (44 s) | Dongle-Image pflegen | Daniel: Flash + logread ausstehend |
+| Gegenprobe Handy-Ping (Dongle-3 mit 25 ms) gegen Dongle-4 (keepawake 0): `phone_rtt` am Dongle | Dongle-Image pflegen | nach Fahrt auswerten |
+| Dongle-4 bauen (0010 plain_link rd=, 0011 /sysinfo, Tune v3 keepawake 0) | Dongle-Image pflegen | Bau nur auf Daniels Auftrag |
+| App 1.0.52 (Retry, serialisiert, Live-Schalter, Systemwerte, Dev automatisch; ACP main 53f4e30) bauen | App-Thread | Bau nur auf Daniels Auftrag |
+| Upstream-PRs aa-proxy-rs 0002–0010 (0006 Keepawake optional) | Daniel | erst nach Gerätebestätigung |
+| Patchnummern: 0012–0015 Feature-Schalter (Abspeck-Thread), 0016+ Dongle-Latenz, 0020–0022 Boot-Thread | Dongle-Image pflegen | Absprache steht |
+| Latenz-Gesamtkette (Fable-Befund: Doze widerlegt, 75 ms im Handy) | Dongle-Image pflegen | Messung ausstehend |
