@@ -362,10 +362,50 @@ Weitere `allnoconfig`-Lücken: Abgleich der Default-Optionen (`olddefconfig` ohn
 init/, kernel/, mm/, fs/, net/, arch/arm/, lib/ ergibt außer dieser Option nichts, was das Userland braucht
 (Rest: Tracing, Ftrace, SWAP, SECCOMP, KEYS, Namespaces, PM_SLEEP, KEXEC u. ä.).
 
-**Noch offen:** Warum auf p3 kein `ml-debug` liegt. In QEMU legt `S00ml-debuglog` aus dem ML-2-Rootfs
-`/data/ml-debug/boot-1/{info.txt,kmsg.log}` korrekt an. Läuft ML-2 auf Slot 1, müsste der Ordner existieren, die
-wahrscheinlichste Erklärung ist daher, dass `dongle-ml-1` auf Slot 1 liegt (Prüfung: `/tmp/s/etc/image-version`
-nach ro-Mount von `/dev/mmcblk0p1`).
+**Warum kein `ml-debug` auf p3 liegt:** siehe §10.5h (zweiter Fehler, nur in ML-2).
+
+### 10.5h Zweiter Fehler: ML-2 hat kein /proc, /sys, /mnt, /opt, /media, dev/pts, dev/shm (11.12.2026)
+
+**Befund.** Daniel: Slot 1 trägt `dongle-ml-2-20261211 dev 1847dd5` (11.12. 09:12), ML-2 lief also tatsächlich. Trotzdem gibt es
+weder `/data/ml-debug` noch neue Einträge in `ab-history.log`. Die 6 Zeilen von `ab-history.log` stammen alle aus ML-1
+(Daniels erstem Test, der ab-boot noch ausführen konnte); ML-2 hat **nie** ab-boot oder S00ml-debuglog ausgeführt.
+
+`debugfs -R "ls /"` auf dem Rootfs aus `dongle-ml-2.swu` (sha 521258e4, direkt aus dem Actions-Artefakt entpackt):
+`lost+found bin boot data dev etc lib lib32 linuxrc root run sbin system tmp usr var`. Es fehlen `proc sys mnt opt media`
+sowie `dev/pts` und `dev/shm`. `dongle-5` (GitHub-Runner) und ML-1/Prüfbau 5 (GitHub-Runner) haben sie, ebenso ein
+**4.19-Prüfbau vom eigenen Runner** (Run 48656732849, `dongle-pruefbau-13`) hat sie **nicht**. Es hängt also am Bauort, nicht
+am Mainline-Board.
+
+**Folge im Gerät (QEMU, ML-2-Rootfs, Kernel 7.3.8 mit COMPAT_32BIT_TIME, `init=/etc/overlay_init`):**
+`mount: mounting proc on /proc failed`, `mounting sysfs on /sys failed`, dann `rcS: line 11: can't create /dev/fd/64:
+nonexistent directory`. `rcS` beginnt mit `exec 1> >(logger …)`, das `/dev/fd` (Link auf `/proc/self/fd`) braucht; die
+Shell bricht ab, **kein einziges S\*-Skript läuft** (kein S00ml-debuglog, S01ab-boot, S45aa-proxy-rs). Die Probestart-
+Zähler laufen deshalb nie ab: U-Boot fällt nach 3 Starts per bootcount zurück (Daniel sah das „bootete nicht, Rückfall ok“).
+Die Panic-Dateien in `/data/aa-proxy-rs/crashes` (pid 946/949) und die ab-history-Zeilen sind ML-1.
+
+**Ursache des Verlusts.** Im Build-Log von ML-2 laufen `skeleton-init-common`/`-sysv` mit den üblichen rsync-Zeilen durch;
+ein Probelauf auf Daniels Runner (ZFS-`/cache`, gleicher Container, gleiche Befehle) legt alle Verzeichnisse an. Im
+persistenten `output/aaw1-cs317-mainline-rt-nein/target` fehlen später aber **alle** leeren Verzeichnisse (auch `tmp`, `root`,
+`run`; `tmp` und `root` kommen im Image nur zurück, weil `system/device_table.txt` sie anlegt). Die Verzeichnisse aus dem
+Board-Overlay (`data` mit `.empty`) sind im Image vorhanden, weil der Overlay-Schritt erst kurz vor dem Image läuft.
+Wer die leeren Verzeichnisse während des Baus entfernt, ist nicht gefunden: keine cron/timer-Einträge im Runner-LXC
+(`systemd-tmpfiles-clean` lässt `/cache` unberührt, per Probe belegt), kein Skript mit `-empty` im Template, ein Bau mit
+Beobachter wurde nicht gestartet (50 Minuten auf Daniels Hardware, vom Berechtigungssystem nicht freigegeben). Daniels Infra-Thread
+sollte prüfen, ob auf dem Host oder in der JIT-Vorlage etwas leere Verzeichnisse unter `/cache` löscht.
+
+**Fix (buildroot main df4b915, ML-3/Dongle-6, nicht gebaut):** die sieben Mountpunkte liegen als `.empty` im
+`board/aaw1-cs317/rootfs_overlay` (gilt für 4.19 und Mainline, der Overlay-Schritt legt sie unabhängig vom Verlust an);
+`board/aaw1-cs317/check-rootfs-mountpoints.sh` läuft in `post-image.sh` und bricht den Bau ab, wenn das fertige
+`rootfs.ext4` eines von `proc sys mnt opt media tmp root run dev dev/pts dev/shm etc var` nicht hat. Test
+`tests/rootfs-mountpoints-test.sh` 11/11 (Negativkontrolle: das ML-2-Rootfs fällt durch, `dongle-5` besteht).
+
+**Beleg (QEMU):** ML-2-Rootfs plus diese Verzeichnisse (per `debugfs mkdir`), userdata mit orphan_file, Kernel mit COMPAT=y:
+`overlay_init` mountet `/data` und Overlays, `S00ml-debuglog` legt `/data/ml-debug/boot-1` an („eMMC-Log aktiv“), danach
+syslogd, klogd, dbus, aa-proxy-rs (`Starting aa-proxy-rs: OK`, **kein Panic**), dropbear, swupdate laufen durch.
+`wlan0 fehlt` ist QEMU.
+
+**Regel für ML-3:** Vor jedem ML-/Dongle-Release das gebaute Rootfs im QEMU-Rig vollständig booten (kein `init=/bin/sh`).
+Dieser zweite Fehler wäre dort aufgefallen.
 
 ### 10.6 Offen
 
