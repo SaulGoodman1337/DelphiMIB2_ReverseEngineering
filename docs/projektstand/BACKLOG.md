@@ -147,6 +147,7 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 
 | Punkt | Owner | Status / Frage an Daniel |
 |---|---|---|
+| **Dongle-Image (aa-proxy-rs, buildroot cs317, Boot, Latenz, A/B, Dongle-Releases): alleiniger Owner ist der Dongle-Thread (Reorganisation 11.12.).** Geschlossen: Threads „Dongle-Boot“, „Dongle-Image ausreizen“, „aa-proxy-Hacks“. Kernel bleibt beim Mainline-Thread, CI beim CI-Thread. Gesammelt für Dongle-6 (nicht gebaut, nur auf Daniels Wort): 0032 Kopplungs-Agent DisplayYesNo, /data-Fix (b7ec058, c844ff0), S38 Tune v7 5 GHz (15d5875), 0033 nur 5 GHz (71de24e), Mountpunkte (df4b915). ACP-Submodul df4b915. | Dongle-Image pflegen | Dongle-5 (dev) live; Pixel neu koppeln; Bau nur auf Daniels Wort |
 | Dongle-3 (dongle-3-20261210, 0d111fa1) flashen, nach der Fahrt `logread` ziehen: Kanalbreite (`hostapd-start`), AA-Abbruch 08:39:46 (44 s) | Dongle-Image pflegen | Daniel: Flash + logread ausstehend |
 | Gegenprobe Handy-Ping (Dongle-3 mit 25 ms) gegen Dongle-4 (keepawake 0): `phone_rtt` am Dongle | Dongle-Image pflegen | nach Fahrt auswerten |
 | Dongle-4 bauen (0010 plain_link rd=, 0011 /sysinfo, Tune v3 keepawake 0) | Dongle-Image pflegen | Bau nur auf Daniels Auftrag |
@@ -170,3 +171,53 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 | PC-Reste | `mib2-firmware-split\` (inkl. fs0-Dumps) und `re-push\` auf Daniels PC | von Daniel löschbar |
 | Screenshots App/AA | Platzhalter in `wiki/bilder/` im ACP-Repo | Daniel liefert Bilder |
 | Radio-Flash über Tunnel | gelöst (06.12.) | nichts |
+
+## Offene Punkte: SD-Paket, Radio und App (Owner „SD-Paket, Radio und App pflegen“, Stand 11.12.)
+
+Übergabe aus dem Thread „Paketversion eindeutig anzeigen“ (07.12.), der damit geschlossen wird.
+
+| Punkt | Owner | Status / Frage an Daniel |
+|---|---|---|
+| SD-64 (`sd-64-20261207`, RC58-AA7C + RC57) am Radio testen: Anzeige „Paketstand SD-64 · AA-Variante“ in boot.log, GEM und App; flash.log mit Einspielen, „Probelauf Start N“, Bestätigung | SD-Paket, Radio und App pflegen | Daniel: Test ausstehend |
+| app-v1.0.40 (Kartenanzeige Paketstand/AA-Variante, flash.log-Zeilen bei Upload/Bestätigen/Rückfall) testen | SD-Paket, Radio und App pflegen | Daniel: Test ausstehend |
+| Release-Dateiname `mib2-sd-sd-64-20261207.zip` (doppeltes sd-) bei SD-64 belassen; ab dem nächsten Bau `mib2-sd-<tag>.zip` (d27d801) | SD-Paket, Radio und App pflegen | erledigt im Code, kein Test nötig |
+| Nächster SD-Bau (SD-65) nur auf Daniels Anweisung | SD-Paket, Radio und App pflegen | Daniel entscheidet über den Zeitpunkt |
+
+## Offene Punkte Radio-Tab (Owner: SD-Paket, Radio und App pflegen; übergeben 11.12.2026)
+
+| Punkt | Status | Owner | Nächster Schritt |
+|---|---|---|---|
+| Radio-Seite Auto > Radio (ACP main a9c0ff4, App 1.0.51) | gebaut im Quellcode, Prüfbau grün, nicht gebaut als Dev, nicht am Gerät getestet | App-Thread (Dev-Bau) | Dev-Bau auf Daniels Anweisung, dann Gerätetest |
+| aaradio v4 + aaapp v7 (HMI-Jar) | auf main, nicht in Dev-SD | Paket-Thread | Mit nächster Dev-SD mitnehmen |
+| Preset umbenennen/sortieren (AmFmPresetApi, Reflection auf setName) | nur aus Bytecode belegt | Radio-Thread | Gerätetest: Name bleibt nach Neustart, Reihenfolge im VW-Menü sichtbar |
+| Sprung ins VW-Radiomenü beim Senderwechsel über die App | ungeprüft | Radio-Thread | Gerätetest mit Log hmi-ext.log |
+| Startseite Auto: Radio ist erste Seite, SOUND-Taste öffnet Sound per Index | Index-Zuordnung für SOUND-Taste noch nicht angepasst | App-Thread | Index in MainActivity für Sound prüfen |
+| Frage an Daniel: Radio als Standardseite von Auto (ja/nein) | offen | Coordinator (Auswahlkachel) | Entscheidung einholen |
+
+## G. Geparkt (Reorganisation 11.12., ohne Owner, bis Daniel das Thema wieder aufgreift)
+
+Quelle: Thread „Golf-7-Steuergerät-Firmware sortieren und entschlüsseln“ (06.–07.12.), Repo [Golf7GTD_Steuerger-te_Firmwarefiles](https://github.com/SaulGoodman1337/Golf7GTD_Steuerger-te_Firmwarefiles), Submodul `steuergeraete-firmware/` in AppConnect+.
+
+| Thema | Status | Verweis | Nächster Schritt |
+|---|---|---|---|
+| Motor 04L906026BS 7611: Flash-Blöcke Methode AA (LZSS + AES-128?) | geparkt | `entschluesselt/01_*/…/*_roh_verschluesselt.bin`, README „Nachsuche“ | Kein öffentliches Verfahren, alle 14 bekannten AES-Schlüssel getestet ohne Treffer. Nur über Auslesen des Bootloaders (Schlüssel dort) möglich. Offene Frage an Daniel: Ist ein Bench-/Bootmodus-Auslesen des Motorsteuergeräts machbar? |
+| Kombi 5G1920757A: Blöcke Methoden 11/01 (Continental?) | geparkt | `entschluesselt/17_*/…`, README „Nachsuche“ | Wie Motor. Offen: Welches Tool hat Daniel im Kopf (er sagte „es gibt eins“)? Antwort abwarten |
+| Kombi-Stand 6420 (im Auto) fehlt | geparkt | Firmware nur 6430 vorhanden | Nur bei Bedarf beschaffen |
+| Firmware fehlt für 08, 15, 16, 20, 47, 5F (Discover Media 3Q0035864A), A9, C0 | geparkt | Scan 23.11.2026, README | Beschaffung nur auf Daniels Wunsch |
+| Lenkhilfe 3Q0909144J: VCDS-Kennung „505“ ungeklärt | geparkt | README „Hinweise zur Zuordnung“ | Nicht in ODX-HW-Liste; ungeprüft |
+| Gateway Originaldatensatz V03935232TG 0001 fehlt | geparkt | README „Datensätze“ | Beschaffen, falls gebraucht |
+| Neuerer VCDS-Scan | offen (Frage an Daniel) | Scan 23.11.2026 ist der neueste gefundene | Daniel fragen, ob ein neuerer Scan existiert; Ordner `Fahrzeuge\Golf 7 GTD\VCDS` ist leer |
+
+## Offene Punkte mit Owner: VZE-Schild im Kombi (Stand 11.12.)
+
+| Punkt | Owner | Status / Frage an Daniel |
+|---|---|---|
+| Weg-Entscheidung: Emulator (WeAct-Responder, Empfehlung) oder Original-VZE-Kamera nachrüsten (500–1500 €) | VZE-Schild im Kombi pflegen | offen, Frage an Daniel (Entscheidungskarte zurückgezogen, nicht beantwortet) · `docs/kombi-vze-mfa/mfa-vze-schild-wege-stufenplan.md` |
+| Stufe 0: Auto-Scan Steuergerät 17 (Teilenummer, SW, lange Codierung, Anpassungskanäle) und 19 (Teilenummer, Verbauliste) | VZE-Schild im Kombi pflegen | offen, Daniel liefert Scan |
+| Stufe 0: Foto PR-Nummern-Aufkleber (Serviceheft oder Reserveradmulde) und Scheibe hinter dem Innenspiegel (Kamerafenster/Halter?) | VZE-Schild im Kombi pflegen | offen, Daniel liefert Fotos |
+| Diagnosewerkzeug: VCDS, OBDeleven, Carista oder keins? | VZE-Schild im Kombi pflegen | offen, Frage an Daniel |
+| Selbsteinbau oder Werkstatt (Verkleidung ab, zwei Leitungen am Kombi-CAN, Abschlusswiderstand) | VZE-Schild im Kombi pflegen | offen, Frage an Daniel |
+| Stufe 1: Kombi-Probe, VZE per Codierung einschalten (Codierung vorher sichern), Menüpunkt prüfen | VZE-Schild im Kombi pflegen | wartet auf Stufe 0 und Daniels Freigabe |
+| Stufe 2: Mitschnitt einer gebrauchten VZE-Kamera am Labornetzteil (CANable, Nur-Hören): CAN-ID bzw. BAP-Kennung, Botschaftsaufbau, CRC/Zähler | VZE-Schild im Kombi pflegen | offen, Kamera noch nicht beschafft |
+| Dekompilate DSI-TSD und VZEHandling (javap, Schildcode-Vokabular, 93 TSDSIGN-Codes) | VZE-Schild im Kombi pflegen | erledigt auf main (06.12.), `docs/kombi-vze-mfa/dekompilate-dsi-tsd/`. Offen: Kamera-Botschaft und Mapping-Tabelle (`getVzeMappingDescription`) nicht belegt, braucht Stufe 2 |
+| Teilenummern Golf-7-Frontkamera Vor-Facelift (5Q0/3Q0, Index mit VZE) und Pins Extended-CAN am Gateway (Vor-Facelift nicht verifiziert) | VZE-Schild im Kombi pflegen | offen, nur Facelift-Angaben aus fededim-Anleitung belegt, Notiz fehlt im Repo |
