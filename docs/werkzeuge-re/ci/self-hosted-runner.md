@@ -229,3 +229,29 @@ Testverfahren (ca. 10 min, ohne Release, harmlos): 1) JIT-Bereitstellung/Runner-
 `runner_name = GitHub Actions N`. 4) Dienst wieder starten, Variablen prüfen (zurück auf leer/gelöscht), nochmal
 `qnx-probe` → Runner `ghjit-sg1337-96x`. Unklar ist, ob der Dienst die Variablen **zurücksetzt**; sonst bleibt alles
 auf GitHub, bis jemand sie löscht.
+
+## 6. Zielzustand Runner und Workflow-Anbindung (11.12.2026, ACP main ac0e7c5)
+
+Vorgabe Daniel (Infrastruktur-Projekt): Label `gross` (2 parallel, je 8 vCPU, 12 GiB + 8 GiB Swap) für build-dongle
+und build-dongle-mainline, Label `klein` (3 parallel, je 2 vCPU, 4 GiB + 2 GiB Swap) für app-apk, build-sd,
+build-blobs, gst-qnx, qnx-probe. Der Runner-Dienst setzt die Repo-Variablen selbst:
+`CI_RUNNER_DONGLE` = `["self-hosted","gross"]` und `CI_RUNNER_KLEIN` = `["self-hosted","klein"]`. Ist der Dienst
+nicht bedienbar (Job wartet > 5 min), setzt er sie auf `"ubuntu-latest"`, startet wartende Läufe neu und stellt
+sie danach zurück. Die Vorlage enthält inzwischen u. a. gh, git-lfs, bc, i386-Libs, clang/lld/llvm-18,
+python3-setuptools, Temurin 17, Gradle 8.9, Android-SDK 34, `LANG=C.UTF-8`; das Buildroot-Docker-Image nicht.
+
+Umsetzung in den Workflows: `runs-on: ${{ fromJSON(vars.CI_RUNNER_KLEIN || '"ubuntu-latest"') }}` (klein) und
+`${{ fromJSON(vars.CI_RUNNER_DONGLE || '"ubuntu-latest"') }}` (Dongle). Ist die Variable nicht gesetzt, läuft alles
+auf GitHub (Fallback jetzt `ubuntu-latest` statt `self-hosted`; vorher hing ein Job ohne Runner in der Warteschlange).
+Prüflauf mit nicht gesetzten Variablen (qnx-probe, build-sd ohne Release, build-blobs auf Branch `ci/runner-vars`):
+alle drei grün auf `GitHub Actions N`, also trägt der Fallbackpfad. Der Pfad mit gesetzten Variablen wird erst
+getestet, wenn der Dienst sie setzt.
+
+Image-Cache (`.github/scripts/br-image.sh`): Datei `/cache/images/aaproxybr-<Hash aus Dockerfile + UID/GID>.tar.zst`;
+fehlt sie, wird gebaut und gesichert (`docker save | zstd`), alle Dateien anderer Staende werden gelöscht.
+
+Nicht im Repo: Hostnamen, IPs, Webhooks der Infrastruktur (öffentliches Repo).
+
+Offen, wartet auf Daniels Meldung: (4) Löschen der Test-Branches `ci/image-test`, `ci/klein`, `ci/klein-gh`,
+`ci/runner-probe`, `ci/self-hosted`, `ci/skel-probe` (**nicht** `ci/app-build`, `ci/dash-preview`) nach dem Backup-Bundle;
+(5) Rückfalltest mit `qnx-probe`: Dienst aus → muss auf GitHub laufen, Dienst an → muss auf `ghjit-*` laufen.
