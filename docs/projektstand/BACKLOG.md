@@ -147,6 +147,7 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 
 | Punkt | Owner | Status / Frage an Daniel |
 |---|---|---|
+| **Dongle-Image (aa-proxy-rs, buildroot cs317, Boot, Latenz, A/B, Dongle-Releases): alleiniger Owner ist der Dongle-Thread (Reorganisation 11.12.).** Geschlossen: Threads „Dongle-Boot“, „Dongle-Image ausreizen“, „aa-proxy-Hacks“. Kernel bleibt beim Mainline-Thread, CI beim CI-Thread. Gesammelt für Dongle-6 (nicht gebaut, nur auf Daniels Wort): 0032 Kopplungs-Agent DisplayYesNo, /data-Fix (b7ec058, c844ff0), S38 Tune v7 5 GHz (15d5875), 0033 nur 5 GHz (71de24e), Mountpunkte (df4b915). ACP-Submodul df4b915. | Dongle-Image pflegen | Dongle-5 (dev) live; Pixel neu koppeln; Bau nur auf Daniels Wort |
 | Dongle-3 (dongle-3-20261210, 0d111fa1) flashen, nach der Fahrt `logread` ziehen: Kanalbreite (`hostapd-start`), AA-Abbruch 08:39:46 (44 s) | Dongle-Image pflegen | Daniel: Flash + logread ausstehend |
 | Gegenprobe Handy-Ping (Dongle-3 mit 25 ms) gegen Dongle-4 (keepawake 0): `phone_rtt` am Dongle | Dongle-Image pflegen | nach Fahrt auswerten |
 | Dongle-4 bauen (0010 plain_link rd=, 0011 /sysinfo, Tune v3 keepawake 0) | Dongle-Image pflegen | Bau nur auf Daniels Auftrag |
