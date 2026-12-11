@@ -172,3 +172,60 @@ Kleine Workflows (App 3,2 min, SD 1,4 min, Blobs 1,1 min, gst 3 min, fw-vze 3 mi
 sie erst laden; Gewinn höchstens Sekunden, Risiko Mehrzeit. `fw-vze-weact.yml` hat zudem einen
 `pull_request`-Auslöser und darf ohnehin nicht auf eigene Runner.
 
+
+## 5. Kleine Workflows auf Vorlage „klein“ (11.12.2026, ACP main 6559c95)
+
+Auftrag Daniel (aus dem Infrastruktur-Projekt): build-sd, build-blobs, gst-qnx, app-apk auf
+`[self-hosted, klein]`, Image-Cache per `docker save/load` nach `/cache/images`, Rückfall prüfen.
+
+**Vorlage „klein“ (Prüflauf 48749752990, 09:59 MEZ):** 4 Kerne (nproc), 6 GiB RAM + **4 GiB Swap**, JDK 17
+(`JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64`), `ANDROID_HOME=/opt/android-sdk`, Gradle 8.9 in
+`/opt/gradle-8.9`, `GRADLE_USER_HOME=/cache/gradle`, `RUNNER_TOOL_CACHE=/cache/_tool`, clang-18/lld, gcc 14,
+bison/flex, i386-libc, `gh`, `bc`. Es fehlt: cmake, ninja, cargo, `unzip`-Wrapper stört nicht.
+
+**Umstellung:** `runs-on: ${{ fromJSON(vars.CI_RUNNER_KLEIN || '["self-hosted","klein"]') }}` in build-sd,
+build-blobs (2 Jobs), gst-qnx, qnx-probe, app-apk. Rückfall von Hand: Repo-Variable `CI_RUNNER_KLEIN` =
+`"ubuntu-latest"` (JSON-String mit Anführungszeichen). Dongle-Workflows: `CI_RUNNER_DONGLE`.
+- `.github/scripts/ensure-pkgs.sh`: installiert nur fehlende apt-Pakete (kein `apt-get update` mehr, wenn alles da ist).
+- app-apk: `setup-java`/`setup-gradle` nur auf GitHub-Runnern; eigener Runner nutzt JDK/Gradle/SDK der Vorlage.
+- build-sd: neue Eingabe `release` (ja/nein) für Prüfbauten ohne Release (ZIP als Artefakt).
+- Kein Workflow hat einen `pull_request`-Auslöser auf eigenen Runnern; Dispatcher lässt Fork-PRs ohnehin nicht zu.
+
+**Befunde auf Debian 13 (alle behoben):**
+1. `pip install` gesperrt (PEP 668) → build-blobs installiert `unicorn` mit `--break-system-packages --target $RUNNER_TEMP/pylib`.
+2. Keine Locale: `javac` fällt auf US-ASCII, Umlaute/° in `aacar/Component.java` scheitern → `LC_ALL=C.UTF-8` als Workflow-Env und `javac -encoding UTF-8` in `features/aa-hmi-ext/build.sh`. (Vorlage sollte zusätzlich `LANG=C.UTF-8` setzen.)
+3. Python 3.13 ohne `distutils` → GLib-2.56-`gdbus-codegen` bricht ab → `python3-setuptools` (liefert distutils) in gst-qnx; gehört in die Vorlage.
+
+**Ausgabe-Vergleich eigener Runner gegen ubuntu-latest (gleicher Quellstand):**
+- build-blobs (`aa-blobs`): alle Dateien **bytegleich** (Debian clang 18.1.8 = Ubuntu-Ergebnis).
+- build-sd: ZIP-Inhalt gleich bis auf Paketnummer/VERSION/SHA256SUMS, zufälliges `ssh/password` und die
+  **HMI-Jar** `TestInterface-H29.319.115.jar` (631 684 B hosted, 631 575 B eigener Runner): reine
+  Konstantenpool-Reihenfolge von javac (Patchstand OpenJDK 17.0.21 Debian gegenüber Temurin); keine `java/util/Objects`-
+  Aufrufe in beiden. Die Jar ist also zwischen Runnern **nicht bitgleich**, funktional gleich. Da boot.sh die Jar-Größe
+  gegen `sizes.txt` desselben Pakets prüft, ist das unkritisch; Stabil-Freigabe baut ohnehin neu.
+
+**Laufzeiten (Lauf, ohne Wartezeit), GitHub → eigener Runner:** app-apk 3,8 → 3,5 min; build-sd 1,5 → 0,7 min;
+build-blobs 2,2 → 1,3 min; gst-qnx 2,9 → 3,3 min (4 statt 4 Kerne, langsamer wegen Swap/Cache kalt); qnx-probe 0,4 → 0,1 min.
+**Wartezeit bis Jobstart** auf eigenen Runnern 26–340 s, wenn viele Jobs gleichzeitig kommen (nur 4 JIT-Runner,
+je Job frischer Container); auf GitHub 2 s. Fazit: Die kleinen Workflows gewinnen höchstens Sekunden bis eine halbe
+Minute Laufzeit, verlieren bei Überlast Wartezeit. Nutzen: keine GitHub-Minuten, `/cache`-Warmhaltung (Gradle, Tool-Cache).
+
+**Docker-Image-Cache (`.github/scripts/br-image.sh`, Punkt 6 der Anforderungen):** Schlüssel = Hash aus Dockerfile
++ UID/GID, Datei `/cache/images/aaproxybr-<key>.tar.zst` (≈ 200 MB, nur die 3 neuesten bleiben). Test (Lauf 48753419524):
+Bau + Sicherung 53 s, danach `docker rmi` und Laden aus dem Cache **5 s**. In build-dongle und build-dongle-mainline eingebaut
+(GitHub-Runner: weiter `docker-dev.sh build`).
+
+### Automatischer Rückfall auf GitHub (Daniels Dienst, >5 min offline) – Schnittstelle und Testverfahren
+
+Was die Workflows erwarten: `runs-on` wird **beim Einreihen des Jobs** aus den Repo-Variablen `CI_RUNNER_KLEIN` und
+`CI_RUNNER_DONGLE` berechnet (leer = eigene Runner). Der Dienst kann den Rückfall daher nur über diese Variablen
+(Wert `"ubuntu-latest"`, JSON) oder durch Abbrechen und Neustarten bereits wartender Läufe herbeiführen; ein
+bereits eingereihter Job mit Label `self-hosted` wechselt nie von selbst den Runner-Typ. Wie der Dienst es macht, kann ich
+von hier aus nicht prüfen (kein Zugriff auf Variablen-API/Dienst, Actions-Pfade sind für die Sitzung gesperrt).
+
+Testverfahren (ca. 10 min, ohne Release, harmlos): 1) JIT-Bereitstellung/Runner-Dienst anhalten, 0 Runner online.
+2) `qnx-probe` auf main starten (Actions → qnx-probe → Run workflow). 3) Erwartung: Job bleibt bis ca. 5 min
+`queued`; danach setzt der Dienst die Variablen (oder bricht ab und startet neu), der Job läuft mit
+`runner_name = GitHub Actions N`. 4) Dienst wieder starten, Variablen prüfen (zurück auf leer/gelöscht), nochmal
+`qnx-probe` → Runner `ghjit-sg1337-96x`. Unklar ist, ob der Dienst die Variablen **zurücksetzt**; sonst bleibt alles
+auf GitHub, bis jemand sie löscht.

@@ -48,3 +48,11 @@ Priorität: **P1** = großer Gewinn/Stabilität, **P2** = spürbar, **P3** = nic
 | `self-hosted`, `klein` | 2–3 kleine (4 Threads, 4–6 GiB) | build-sd, build-blobs, gst-qnx, app-apk (nach 8/9) |
 
 Die Workflows lesen die Labels aus Repo-Variablen (`CI_RUNNER_DONGLE` usw.); nach dem Umbau stelle ich sie um.
+
+## Nachtrag 11.12.2026 (nach Umstellung der kleinen Workflows)
+
+Neue Funde für die Vorlage „klein“: (a) `LANG=C.UTF-8`/`LC_ALL=C.UTF-8` setzen (javac fällt sonst auf US-ASCII),
+(b) `python3-setuptools` installieren (GLib 2.56 braucht `distutils`), (c) `python3-venv`/pipx bereitstellen oder
+PEP-668-Sperre per `PIP_BREAK_SYSTEM_PACKAGES=1` aufheben, (d) Docker-Image `aaproxybr` ist per Image-Cache nach
+`/cache/images` erledigt (Punkt 6, Wirkung 53 s → 5 s). Punkte 7 bis 9 sind in der Vorlage erfüllt (gh, i386, clang-18, JDK, Gradle, SDK).
+Offen: Wartezeit bis Jobstart 0,5 bis 6 min bei mehreren gleichzeitigen Jobs (nur 4 JIT-Runner), Punkte 2/3/4/5.
