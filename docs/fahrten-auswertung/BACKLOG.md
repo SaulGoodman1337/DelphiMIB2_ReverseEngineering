@@ -202,3 +202,14 @@ Stand 05.12. 21:00 MEZ. Diese Zeilen ersetzen bei Widerspruch ältere Zeilen obe
 | Uhr 2015 nach langer Standzeit | erklärt | hmi-ext.log Kombi-Zeit vs. boot.log | Plan S6, Entscheidung Daniel |
 | AA-Neuverbindungen | beobachten | 5 von 6 im Stand-Test, 1 in Fahrt | aa-proxy-Log bei nächstem Abbruch in Fahrt |
 | Nächstes SD-Paket (S1–S7) / App 1.0.32 (A1–A4) | **alle freigegebenen Bausteine fertig** (S1–S5, S7 in Warteschlange; A1/A2 gesammelt), S6 offen | Plan 05.12. | Bau nur auf Daniels Anweisung |
+
+## Geparkt: Thread „Fahrt-Logs 05.12.“ (11.12.2026, ohne Owner bis Daniel das Thema aufgreift)
+| Thema | Stand | Offen / Frage an Daniel |
+|---|---|---|
+| Telefon-Ton (RC58 guidduck nur unsol=1, btaudio v2 ohne Hook) | im Image (SD-64), 2 Mailbox-Anrufe OK | Bestätigung mit echtem Gespräch (Mailbox ist keine gute Referenz); `mods/log/btdts/` bei Fehler mitschicken |
+| S6 Uhrabgleich (Systemuhr nach langer Standzeit 2015) | nie beantwortet, nicht gebaut | Daniel: gewünscht? (aacar schreibt Kombi-Zeit nach /ramdisk, watch.sh stellt `date` wenn Jahr < 2020) |
+| A3/A4 der App-Planung (1.0.32+) | nicht begonnen, nicht freigegeben | Daniel: Umfang und Freigabe |
+| Podcast pausiert bei Navi-Ansagen | handyseitig bewiesen (media.log ohne `A vw=`) | nur Handy: Maps „nur Warnungen“ oder Podcast-App mit Ducking; im Radio nichts machbar |
+| HMI_LAT, Rückfahrlinien-Feinschliff, Kamera-/rvcdyn-Kalibrierfoto | HMI_LAT ohne Ergebnis, Linien Richtung bestätigt | „Feinheiten später“ (Daniel 05.12.) |
+| Test aalink/RC57 Controller-Wrapper | rewraps in aalink.log sichtbar, Sitzung 2+ ungeprüft | nächste Fahrt mit zwei AA-Sitzungen: `R ctl rewrap`, `S session`, kein „unexpected message on channel 0“ |
+| Quellen/Bau | RC57/58 + btaudio v2 in ACP main (`features/aa-rc/build.sh`, bitgleich), LLVM 18 nötig | CI-Lauf mit Tag liegt beim Paket-Thread |
