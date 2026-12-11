@@ -155,3 +155,18 @@ Status: **läuft** · **wartet auf Test** (Daniel am Radio) · **zurückgestellt
 | Patchnummern: 0012–0015 Feature-Schalter (Abspeck-Thread), 0016+ Dongle-Latenz, 0020–0022 Boot-Thread | Dongle-Image pflegen | Absprache steht |
 | Latenz-Gesamtkette (Fable-Befund: Doze widerlegt, 75 ms im Handy) | Dongle-Image pflegen | Messung ausstehend |
 | Offene Fragen an Daniel zu App ↔ Radio ohne MITM: nächsten APK-Bau anordnen; Pixel-Hotspot einrichten (festes Netz, „Kompatibilität erweitern“, Auto-Abschaltung aus) | offen, Freigabe Daniel | `docs/android-auto/app-radio-ohne-mitm.md` | Owner: SD-Paket, Radio und App pflegen |
+
+## Geparkt aus Thread "Alles nach main und bauen" (11.12.2026, ohne Owner)
+
+| Thema | Stand | Offen / Frage an Daniel |
+|---|---|---|
+| Research-Übernahme aus dem Projektordner ins RE-Repo | Kandidatenliste erstellt, nichts kopiert (Daniel 06.12.: vollständig durchsuchen, Doku statt Binaries, Firmware-Binaries ausgenommen) | Neuer Owner nötig; Bericht übernommen/nicht übernommen steht aus |
+| Workflow fw-vze-weact | rot, `firmware/vze-weact` fehlt im Repo | Quellen nachziehen oder Workflow deaktivieren |
+| Gepatchte OEM-Libs ohne Quell-Kette | CarPlay CP60/libAirPlay.RX/libScreenStream.CP1 und libautoreceiver .v7/.v62 liegen als Build-Deps in `build-deps/radio-patched/` | Patch-Ketten dokumentieren/automatisieren (optional) |
+| RC-Linien-PRs #91 #90 #81 #76 #74 #69 #68, #87, #92 (alt) und mib2patch #3–#7 | warten auf Daniels OK | Schließen/mergen entscheiden |
+| Alte Branches löschen (Altrepo, ACP: build-sd-umbau, cu8e5t, hqefem, n7xiz0, w0nksa, sd-paket) | Proxy blockiert Löschen | Daniel löscht per GitHub-Oberfläche |
+| `claude/`-Branch-Umbenennung | offen | Entscheidung Daniel |
+| Branch 3xeqnv (Widget) | übersprungen, ersetzt durch myoaqe (AC+ Kompakt) | nur ablegen |
+| PC-Reste | `mib2-firmware-split\` (inkl. fs0-Dumps) und `re-push\` auf Daniels PC | von Daniel löschbar |
+| Screenshots App/AA | Platzhalter in `wiki/bilder/` im ACP-Repo | Daniel liefert Bilder |
+| Radio-Flash über Tunnel | gelöst (06.12.) | nichts |
