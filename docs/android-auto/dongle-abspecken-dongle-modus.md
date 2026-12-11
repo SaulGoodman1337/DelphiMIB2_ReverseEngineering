@@ -234,3 +234,20 @@ gesetzt.
   `schema_and_config_drop_unbuilt_modes`). Nicht auf dem Gerät getestet.
 - Hinweis zum Diff: Die MITM-Hälfte von `proxy()` steht jetzt in einem `#[cfg(feature = "mitm")]`-Block, rustfmt
   hat sie dadurch neu eingerückt (große, aber rein formale Änderung in `src/mitm.rs`).
+
+## 8. Kopplungsdialog ohne „Koppeln“ (Dongle-5, 11.12. 07:52, Patch 0032)
+
+**Befund:** Pixel „Mit AndroidAuto-Dongle-72f495 koppeln?“, Code 687598, „Gib den Kopplungscode ein und tippe dann auf
+die Eingabetaste“, nur „Abbrechen“. Das ist Passkey Entry mit Eingabe am Dongle. Ein zweiter Versuch kurz danach klappte.
+
+**Ursache:** bluer (0.17, `Agent::capability()`) leitet die IO-Capability aus den gesetzten Funktionen ab:
+Tastatur = `request_passkey`/`request_pin_code`, Ja/Nein = `request_confirmation`/`request_authorization`/
+`authorize_service`. Der Agent aus 0030 hatte beide Arten, also „KeyboardDisplay“. Damit darf die Gegenseite eine
+Passkey-Eingabe am Dongle verlangen. Der Dongle beantwortete `RequestPasskey` mit 000000, das kann nie passen.
+Dass der zweite Versuch ging, passt dazu, dass je nach Seite, die die Kopplung anstößt (Dongle-Anstoß im dongle_mode
+oder Handy aus der Geräteliste), ein anderes Verfahren gewählt wird. Belegt ist das nicht (kein btmon-Mitschnitt).
+
+**Fix 0032 (buildroot 964eadb):** keine Tastatur-Funktionen mehr → „DisplayYesNo“. Beide Seiten DisplayYesNo ergibt immer
+Numeric Comparison: Handy zeigt Code und „Koppeln“, der Dongle bestätigt in `RequestConfirmation` selbst und setzt
+das Gerät auf vertraut. Alte Geräte mit Legacy-PIN (vor BT 2.1) koppeln damit nicht mehr; ohne Belang für Android.
+Serie 0001–0032 auf 35a266d gebaut, Lib-Tests 49/49. Nicht auf dem Gerät getestet. Für Dongle-6 gesammelt.
